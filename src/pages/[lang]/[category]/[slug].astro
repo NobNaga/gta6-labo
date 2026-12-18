@@ -25,6 +25,7 @@ const shareLabel = ja ? 'この記事をXでシェア' : 'Share this article on 
 const share = new URL('https://x.com/intent/tweet');
 share.searchParams.set('text', data.title + ' | GTA6 Labo');
 share.searchParams.set('url', new URL(guideUrl(post), Astro.site).href);
+share.searchParams.set('hashtags', 'GTA6,GTAⅥ');
 const date = (data.updatedDate ?? data.pubDate).toISOString().slice(0, 10);
 const tocTitle = ja ? '目次' : 'On this page';
 ---

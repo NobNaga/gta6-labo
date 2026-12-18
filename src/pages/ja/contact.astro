@@ -3,10 +3,12 @@ import Base from '../../layouts/Base.astro';
 import { marked } from 'marked';
 const html = marked.parse(`# お問い合わせ
 
-当サイトは匿名で運営しており、個別の連絡先は公開していません。
+お問い合わせは、Xの公式アカウント [@gta6labo](https://x.com/gta6labo) のダイレクトメッセージ、またはポストへの返信でお願いします。
 
-誤情報のご指摘や掲載内容へのご要望がある場合は、記事の内容を確認のうえ、必要に応じて修正します。定期的に記事の見直しも行っています。`);
+誤情報のご指摘や掲載内容へのご要望がある場合は、該当の記事URLを添えていただけると確認が早くなります。内容を確認のうえ、必要に応じて修正します。
+
+メールアドレスは公開していません。`);
 ---
-<Base title="お問い合わせ" description="お問い合わせについて。" lang="ja">
+<Base title="お問い合わせ" description="お問い合わせはXの公式アカウントで受け付けています。" lang="ja">
   <article set:html={html} />
 </Base>

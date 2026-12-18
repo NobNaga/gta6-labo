@@ -3,10 +3,12 @@ import Base from '../../layouts/Base.astro';
 import { marked } from 'marked';
 const html = marked.parse(`# Contact
 
-This site is run anonymously and we do not publish a direct contact address.
+Please contact us through our official X account [@gta6labo](https://x.com/gta6labo), by direct message or by replying to a post.
 
-If you spot an error, we review the article content and correct it when needed. Articles are also reviewed periodically.`);
+If you are reporting an error or requesting a change, including the article URL helps us check it faster. We review every report and correct articles when needed.
+
+We do not publish an email address.`);
 ---
-<Base title="Contact" description="About contacting us." lang="en">
+<Base title="Contact" description="Contact us through our official X account." lang="en">
   <article set:html={html} />
 </Base>
