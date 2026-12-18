@@ -3,12 +3,21 @@ interface Props {
   title: string;
   description: string;
   lang: 'ja' | 'en';
+  hero?: boolean;
 }
-const { title, description, lang } = Astro.props;
+const { title, description, lang, hero = false } = Astro.props;
 const t = lang === 'ja'
-  ? { home: 'トップ', howto: '操作方法・設定', basics: '基本情報', missions: 'ミッション', system: 'システム解説', news: 'ニュース', about: 'このサイトについて', unofficial: '当サイトは非公式ファンサイトです。Rockstar Games、Take-Two Interactiveとは関係ありません。' }
-  : { home: 'Home', howto: 'Controls & Settings', basics: 'Basics', missions: 'Missions', system: 'Systems', news: 'News', about: 'About', unofficial: 'This is an unofficial fan site. Not affiliated with Rockstar Games or Take-Two Interactive.' };
+  ? { howto: '操作方法・設定', basics: '基本情報', missions: 'ミッション', system: 'システム解説', news: 'ニュース', collectibles: '収集・やり込み', about: 'このサイトについて', tagline: '操作方法と攻略情報を、出典つきで分かりやすく。', unofficial: '当サイトは非公式ファンサイトです。Rockstar Games、Take-Two Interactiveとは関係ありません。' }
+  : { howto: 'Controls & Settings', basics: 'Basics', missions: 'Missions', system: 'Systems', news: 'News', collectibles: 'Collectibles', about: 'About', tagline: 'Controls, settings and guide info, clearly explained with sources.', unofficial: 'This is an unofficial fan site. Not affiliated with Rockstar Games or Take-Two Interactive.' };
 const base = `/${lang}`;
+const cats = [
+  { slug: 'howto', label: t.howto, icon: '🎮' },
+  { slug: 'basics', label: t.basics, icon: '📖' },
+  { slug: 'missions', label: t.missions, icon: '🎯' },
+  { slug: 'system', label: t.system, icon: '⚙️' },
+  { slug: 'collectibles', label: t.collectibles, icon: '💎' },
+  { slug: 'news', label: t.news, icon: '📰' },
+];
 ---
 <!doctype html>
 <html lang={lang}>
@@ -17,48 +26,78 @@ const base = `/${lang}`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | GTA6 Labo</title>
     <meta name="description" content={description} />
-    <link rel="alternate" hreflang="ja" href={`/ja/`} />
-    <link rel="alternate" hreflang="en" href={`/en/`} />
+    <meta property="og:title" content={title + ' | GTA6 Labo'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="https://gta6labo.com/assets/hero.svg" />
+    <link rel="alternate" hreflang="ja" href="/ja/" />
+    <link rel="alternate" hreflang="en" href="/en/" />
     <style>
-      :root { --bg:#0e0f13; --panel:#171a21; --text:#e8eaf0; --muted:#9aa3b2; --accent:#ffb340; }
+      :root {
+        --bg:#12081f; --bg2:#1b0f2e; --panel:#221539; --panel2:#2a1a45;
+        --text:#f5efff; --muted:#c3b3e6; --pink:#ff5da2; --cyan:#39d5e8; --orange:#ffb340;
+        --grad: linear-gradient(92deg, #ff5da2 0%, #ff8a5c 48%, #39d5e8 100%);
+      }
       * { box-sizing: border-box; }
-      body { margin:0; font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", sans-serif; background:var(--bg); color:var(--text); line-height:1.75; }
-      a { color: var(--accent); }
-      header { background:var(--panel); border-bottom:1px solid #262b36; }
-      .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
-      .site-title { font-size: 1.4rem; font-weight: 800; padding: 14px 0 4px; }
+      body { margin:0; font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", sans-serif; color:var(--text); line-height:1.75;
+        background: radial-gradient(1100px 480px at 85% -80px, rgba(255,93,162,.28), transparent 60%),
+                    radial-gradient(900px 420px at 8% 0, rgba(57,213,232,.16), transparent 55%),
+                    linear-gradient(180deg, var(--bg2), var(--bg) 340px); min-height:100vh; }
+      a { color: var(--cyan); }
+      .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+      header { position: sticky; top:0; z-index:10; backdrop-filter: blur(10px); background: rgba(18,8,31,.72); border-bottom:1px solid rgba(255,93,162,.25); }
+      .site-title { font-size: 1.5rem; font-weight: 900; letter-spacing:.02em; padding: 12px 0 2px; }
       .site-title a { color: var(--text); text-decoration: none; }
-      nav { display:flex; gap:16px; flex-wrap:wrap; padding: 8px 0 14px; font-size:.95rem; }
-      nav a { color: var(--muted); text-decoration:none; }
-      nav a:hover { color: var(--accent); }
-      main { padding: 24px 0 48px; }
-      h1 { font-size: 1.7rem; line-height:1.4; }
-      h2 { font-size: 1.25rem; margin-top: 2em; border-left: 4px solid var(--accent); padding-left: 10px; }
-      .card { background: var(--panel); border:1px solid #262b36; border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
-      .card a { text-decoration: none; font-weight: 700; }
+      .site-title .accent { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      nav { display:flex; gap:6px; flex-wrap:wrap; padding: 8px 0 12px; font-size:.92rem; }
+      nav a { color: var(--muted); text-decoration:none; padding: 4px 10px; border-radius: 999px; border:1px solid transparent; }
+      nav a:hover { color: var(--text); border-color: rgba(57,213,232,.5); background: rgba(57,213,232,.08); }
+      .lang-switch { float: right; font-size:.9rem; padding-top: 8px; }
+      .hero { margin: 22px 0 6px; border-radius: 18px; overflow: hidden; position: relative; border:1px solid rgba(255,93,162,.35); box-shadow: 0 18px 50px rgba(255,93,162,.18); }
+      .hero img { display:block; width:100%; height:auto; }
+      .hero .hero-text { position:absolute; left:0; right:0; bottom:0; padding: 44px 22px 16px; background: linear-gradient(180deg, transparent, rgba(10,4,20,.88)); }
+      .hero h1 { margin:0; font-size: clamp(1.5rem, 4.5vw, 2.3rem); line-height:1.3; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+      .hero p { margin: 6px 0 0; color: #ffe9f4; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
+      main { padding: 10px 0 48px; }
+      h1.page { font-size: 1.7rem; line-height:1.4; }
+      h2 { font-size: 1.25rem; margin-top: 2em; }
+      h2::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; background: var(--grad); margin-right:10px; }
+      .cats { display:grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap:10px; margin: 14px 0 6px; }
+      .cats a { display:block; text-align:center; padding: 14px 8px; border-radius: 14px; background: linear-gradient(180deg, var(--panel2), var(--panel)); border:1px solid rgba(195,179,230,.22); color: var(--text); text-decoration:none; font-weight:700; }
+      .cats a:hover { border-color: var(--pink); transform: translateY(-2px); }
+      .cats .icon { display:block; font-size: 1.5rem; margin-bottom: 4px; }
+      .card { background: linear-gradient(180deg, var(--panel2), var(--panel)); border:1px solid rgba(195,179,230,.22); border-radius: 14px; padding: 16px 20px; margin: 12px 0; transition: transform .12s ease, border-color .12s ease; }
+      .card:hover { transform: translateY(-2px); border-color: rgba(57,213,232,.55); }
+      .card a { text-decoration: none; font-weight: 800; color: var(--text); font-size: 1.06rem; }
+      .card a:hover { color: var(--pink); }
       .meta { color: var(--muted); font-size: .85rem; }
-      .sources { font-size: .9rem; background: var(--panel); border-radius: 10px; padding: 12px 18px; margin-top: 32px; }
-      footer { border-top:1px solid #262b36; color: var(--muted); font-size:.85rem; padding: 20px 0 40px; }
-      .lang-switch { float: right; font-size:.9rem; }
+      .badge { display:inline-block; font-size:.72rem; font-weight:800; color:#1b0f2e; background: var(--grad); border-radius: 999px; padding: 1px 9px; margin-right: 8px; vertical-align: 2px; }
+      .sources { font-size: .9rem; background: var(--panel); border:1px solid rgba(195,179,230,.2); border-radius: 12px; padding: 12px 18px; margin-top: 32px; }
+      table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+      th, td { border: 1px solid rgba(195,179,230,.3); padding: 7px 10px; text-align: left; }
+      th { background: rgba(255,93,162,.14); }
+      footer { border-top:1px solid rgba(255,93,162,.25); color: var(--muted); font-size:.85rem; padding: 20px 0 40px; }
     </style>
   </head>
   <body>
     <header>
       <div class="wrap">
-        <div class="site-title"><a href={base + '/'}>GTA6 Labo</a>
+        <div class="site-title"><a href={base + '/'}>GTA6 <span class="accent">Labo</span></a>
           <span class="lang-switch">{lang === 'ja' ? <a href="/en/">English</a> : <a href="/ja/">日本語</a>}</span>
         </div>
         <nav>
-          <a href={base + '/'}>{t.home}</a>
-          <a href={base + '/howto/'}>{t.howto}</a>
-          <a href={base + '/basics/'}>{t.basics}</a>
-          <a href={base + '/missions/'}>{t.missions}</a>
-          <a href={base + '/system/'}>{t.system}</a>
-          <a href={base + '/news/'}>{t.news}</a>
+          {cats.map(c => <a href={`${base}/${c.slug}/`}>{c.label}</a>)}
         </nav>
       </div>
     </header>
-    <main><div class="wrap"><slot /></div></main>
+    <main><div class="wrap">
+      {hero && (
+        <div class="hero">
+          <img src="/assets/hero.svg" alt="Vice City style neon beach city" />
+          <div class="hero-text"><h1>GTA6 Labo</h1><p>{t.tagline}</p></div>
+        </div>
+      )}
+      <slot />
+    </div></main>
     <footer><div class="wrap">
       <p>{t.unofficial}</p>
       <p><a href={base + '/about/'}>{t.about}</a></p>
