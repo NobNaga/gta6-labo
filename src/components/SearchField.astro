@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+import type { Lang } from '../guides';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const label = lang === 'ja' ? '攻略記事を検索' : 'Search guides';
+---
+<form class="search-field" role="search" action={`/${lang}/search/`}>
+  <Icon name="search" size={22} />
+  <input type="search" name="q" aria-label={label} placeholder={lang === 'ja' ? 'キーワードで攻略記事を検索' : 'Search guides by keyword'} />
+  <button type="submit" aria-label={label}><Icon name="arrow" size={22} /></button>
+</form>

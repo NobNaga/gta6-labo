@@ -1,0 +1,28 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Cards from '../../../components/Cards.astro';
+import Icon from '../../../components/Icon.astro';
+import { categories, guides, languages, slugs } from '../../../guides';
+
+export function getStaticPaths() {
+  return languages.flatMap(lang => slugs.map(category => ({
+    params: { lang, category }, props: { lang, category },
+  })));
+}
+const { lang, category } = Astro.props;
+const ja = lang === 'ja';
+const posts = (await guides(lang)).filter(p => p.data.category === category);
+const title = categories[category][lang];
+---
+<Base {lang} {title} description={ja ? `GTA6の${title}に関する記事一覧です。` : `GTA VI guides for ${title}.`} wide>
+  <nav class="crumbs" aria-label={ja ? 'パンくず' : 'Breadcrumb'}>
+    <a href={`/${lang}/`}>{ja ? 'ホーム' : 'Home'}</a><Icon name="next" size={15}/>{title}
+  </nav>
+  <h1 class="heading">{title}</h1>
+  {posts.length ? <Cards {posts} topLevel /> : (
+    <div class="empty">
+      <p>{ja ? 'このカテゴリの記事は準備中です。' : 'Guides in this category are coming soon.'}</p>
+      <a href={`/${lang}/`}>{ja ? '最新記事を見る' : 'Browse the latest guides'}</a>
+    </div>
+  )}
+</Base>

@@ -1,0 +1,88 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Cards from '../../../components/Cards.astro';
+import Icon from '../../../components/Icon.astro';
+import { languages, categories, guides, guideUrl } from '../../../guides';
+
+export async function getStaticPaths() {
+  const posts = (await Promise.all(languages.map(guides))).flat();
+  return posts.map(post => ({
+    params: { lang: post.collection, category: post.data.category, slug: post.id },
+    props: { post },
+  }));
+}
+const { post } = Astro.props;
+const { data, collection: lang } = post;
+const ja = lang === 'ja';
+const other = ja ? 'en' : 'ja';
+const translation = (await guides(other)).find(p => p.id === post.id);
+const alternate = translation ? guideUrl(translation) : `/${other}/`;
+const { Content, headings } = await render(post);
+const toc = headings.filter(h => h.depth === 2);
+const related = (await guides(lang)).filter(p => p.data.category === data.category && p.id !== post.id).slice(0, 3);
+const share = new URL('https://twitter.com/intent/tweet');
+share.searchParams.set('text', data.title + ' | GTA6 Labo');
+share.searchParams.set('url', new URL(guideUrl(post), Astro.site).href);
+const date = (data.updatedDate ?? data.pubDate).toISOString().slice(0, 10);
+const tocTitle = ja ? '目次' : 'On this page';
+---
+<Base title={data.title} description={data.description} {lang} {alternate} wide>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": data.title,
+    "description": data.description,
+    "datePublished": data.pubDate.toISOString(),
+    "dateModified": (data.updatedDate ?? data.pubDate).toISOString(),
+    "inLanguage": lang,
+    "image": data.image ? new URL(data.image, Astro.site).href : undefined,
+    "author": { "@type": "Organization", "name": "GTA6 Labo" },
+    "publisher": { "@type": "Organization", "name": "GTA6 Labo" }
+  }).replaceAll('<', '\\u003c')} />
+  <nav class="crumbs" aria-label={ja ? 'パンくず' : 'Breadcrumb'}>
+    <a href={`/${lang}/`}>{ja ? 'ホーム' : 'Home'}</a><Icon name="next" size={15}/>
+    <a href={`/${lang}/${data.category}/`}>{categories[data.category][lang]}</a>
+  </nav>
+  <article>
+    <h1>{data.draft && (ja ? '【下書き】' : '[Draft] ')}{data.title}</h1>
+    <div class="byline">{data.updatedDate ? (ja ? '更新日' : 'Updated') : (ja ? '公開日' : 'Published')} <time datetime={date}>{date.replaceAll('-', '.')}</time></div>
+    <div class="reading">
+      <aside>
+        {data.image && <img class="article-hero" src={data.image} alt="" />}
+        {toc.length > 1 && <nav class="toc" aria-label={tocTitle}>
+          <strong><Icon name="list"/>{tocTitle}</strong>
+          <ol>{toc.map(h => <li><a href={'#' + h.slug}>{h.text}</a></li>)}</ol>
+        </nav>}
+      </aside>
+      <div class="prose">
+        <Content />
+        {data.sources.length > 0 && <div class="sources">
+          <strong>{ja ? '出典' : 'Sources'}</strong>
+          <ul>{data.sources.map(s => <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>)}</ul>
+        </div>}
+        <div class="share"><a href={share.href} target="_blank" rel="noopener">{ja ? 'Xでシェア' : 'Share on X'}</a></div>
+      </div>
+    </div>
+  </article>
+  {related.length > 0 && <section class="related">
+    <h2>{ja ? '関連記事' : 'Related guides'}</h2>
+    <Cards posts={related} />
+  </section>}
+</Base>
+<script>
+  document.querySelectorAll('.prose table').forEach(table => {
+    const wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    const heading = table.previousElementSibling;
+    if (heading?.id) wrap.setAttribute('aria-labelledby', heading.id);
+    else wrap.setAttribute('aria-label', document.documentElement.lang === 'ja' ? '表' : 'Table');
+    wrap.setAttribute('role', 'region');
+    table.before(wrap);
+    wrap.appendChild(table);
+    new ResizeObserver(() => {
+      if (wrap.scrollWidth > wrap.clientWidth) wrap.tabIndex = 0;
+      else wrap.removeAttribute('tabindex');
+    }).observe(wrap);
+  });
+</script>

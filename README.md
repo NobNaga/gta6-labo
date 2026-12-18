@@ -11,8 +11,9 @@ GTA6（Grand Theft Auto VI）の攻略まとめサイト。日英対応の静的
 
 ## 記事の追加
 
-- 日本語: `src/content/ja/<slug>.md`（正本）
-- 英語: `src/content/en/<slug>.md`（同じslugで対訳）
-- frontmatter: title / description / pubDate / category（basics, howto, missions, system, collectibles, news）/ sources（出典リンク）
+[新規記事ガイドとコーディング規約](docs/design-principles.md) と [記事テンプレート](docs/article-template.md) を参照してください。
 
-運用ルールと引用ルールは `docs/` を参照。
+- `src/content/ja/<slug>.md` と `src/content/en/<slug>.md` に同じファイル名で追加します。
+- 新規原稿は `draft: true` で作成し、`npm run dev` で下書きを確認します。
+- `npm run build` と `npm run preview` で公開用ページを確認できます。下書きは本番ビルドから除外されます。
+- [運用ルール](docs/operations.md) に沿って承認後に公開します。

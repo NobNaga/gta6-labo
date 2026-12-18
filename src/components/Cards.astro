@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { categories, guideUrl, type Guide } from '../guides';
+interface Props { posts: Guide[]; searchable?: boolean; topLevel?: boolean }
+const { posts, searchable, topLevel } = Astro.props;
+const Title = topLevel ? 'h2' : 'h3';
+---
+<div class="cards">
+  {posts.map((post, i) => {
+    const { data, collection } = post;
+    const label = categories[data.category][collection];
+    const date = data.pubDate.toISOString().slice(0, 10);
+    return (
+      <a class="card" data-category={data.category} href={guideUrl(post)}
+        data-search={searchable ? [data.category, label, data.title, data.description].join(' ') : undefined}>
+        {data.image && <div class="cover"><img src={data.image} loading={i < 3 ? 'eager' : 'lazy'} alt="" /></div>}
+        <div class="summary">
+          <div class="metadata">
+            <span class="tag"><Icon name={data.category} size={17}/>{label}</span>
+            <time datetime={date}>{date.replaceAll('-', '.')}</time>
+          </div>
+          <Title>{data.draft && (collection === 'ja' ? '【下書き】' : '[Draft] ')}{data.title}</Title>
+        </div>
+      </a>
+    )
+  })}
+</div>
