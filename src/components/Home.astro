@@ -21,6 +21,7 @@ const keywords = ja ? ['ドリフト', '素手格闘', '手配度'] : ['Drifting
       <h1><span>GTA6</span> <strong>{ja ? '攻略ガイド' : 'Guides'}</strong></h1>
       <SearchField {lang} />
       <div class="keywords">
+        <a class="quick-link" href={`/${lang}/controls/`}><Icon name="howto" size={18}/>{ja ? '操作早見表' : 'Controls'}</a>
         {keywords.map(k => <a href={`/${lang}/search/?q=${encodeURIComponent(k)}`}><span>#</span>{k}</a>)}
       </div>
     </div>

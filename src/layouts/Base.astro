@@ -27,7 +27,11 @@ const t = ja ? {
   about: 'About', privacy: 'Privacy Policy', contact: 'Contact',
   disclaimer: 'This is an unofficial fan site. Not affiliated with Rockstar Games or Take-Two Interactive.'
 };
-const links = [{ href: base, label: t.home }, ...slugs.map(s => ({ href: base + s + '/', label: categories[s][lang] }))];
+const links = [
+  { href: base, label: t.home },
+  { href: base + 'controls/', label: ja ? '操作早見表' : 'Quick controls' },
+  ...slugs.map(s => ({ href: base + s + '/', label: categories[s][lang] })),
+];
 const current = (href: string) => Astro.url.pathname === href ? 'page' : href !== base && Astro.url.pathname.startsWith(href) ? 'location' : undefined;
 ---
 <!doctype html>
@@ -73,7 +77,7 @@ const current = (href: string) => Astro.url.pathname === href ? 'page' : href !=
       <div class="wrap bar">
         <a href={base} class="brand"><img src="/assets/sunset.svg" width="42" height="42" alt="" />GTA6<span>Labo</span></a>
         <nav class="main-nav" aria-label={t.menu}>
-          {links.slice(0,4).map(l => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+          {links.slice(0,5).map(l => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
         </nav>
         <div class="utilities">
           <a class="search-link" href={base + 'search/'} aria-label={t.search}><Icon name="search" size={22}/></a>

@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { articleData } from '../articleData';
 import { categories, slugs, guideUrl, type Guide, type Lang } from '../guides';
 
 interface Props {
@@ -51,12 +52,14 @@ const label = ja ? {
       const short = split > 0 ? title.slice(0, split) : title;
       return (
         <li data-category={data.category}
+          data-sections={search ? JSON.stringify(articleData(post).sections) : undefined}
           data-search={search ? [data.category, category, data.title, data.description].join(' ') : undefined}>
           <a class="guide-link" href={guideUrl(post)} title={data.title}>
             {mixed && <span class="guide-category">{category}</span>}
             {!related && data.image && <template><img width="64" height="48" alt="" loading="lazy" src={data.image} /></template>}
             <span class="guide-title">
               {data.draft && (ja ? '【下書き】' : '[Draft] ')}{short}{split > 0 && <span class="subtitle">{title.slice(split)}</span>}
+              {search && <span class="excerpt" hidden></span>}
             </span>
             {!related && <time datetime={date}>{date.replaceAll('-', '.')}</time>}
             <Icon name="next" size={17} />

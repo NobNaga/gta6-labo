@@ -3,6 +3,11 @@ import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import GuideList from '../../../components/GuideList.astro';
 import Icon from '../../../components/Icon.astro';
+import Platform from '../../../components/Platform.astro';
+import ArticleBody from '../../../components/ArticleBody.astro';
+import { articleData } from '../../../articleData';
+import { relatedGuides } from '../../../related';
+import { onFoot } from '../../../reference';
 import { languages, categories, guides, guideUrl } from '../../../guides';
 
 export async function getStaticPaths() {
@@ -20,7 +25,9 @@ const translation = (await guides(other)).find(p => p.id === post.id);
 const alternate = translation ? guideUrl(translation) : `/${other}/`;
 const { Content, headings } = await render(post);
 const toc = headings.filter(h => h.depth === 2);
-const related = (await guides(lang)).filter(p => p.data.category === data.category && p.id !== post.id).slice(0, 3);
+const related = relatedGuides(post, await guides(lang));
+const basic = onFoot(post);
+const controls = basic || articleData(post).tables.some(t => t.headers.includes('PS5') && t.headers.includes('Xbox'));
 const shareLabel = ja ? 'この記事をXでシェア' : 'Share this article on X';
 const share = new URL('https://x.com/intent/tweet');
 share.searchParams.set('text', data.title + ' | GTA6 Labo');
@@ -48,7 +55,10 @@ const tocTitle = ja ? '目次' : 'On this page';
   </nav>
   <article>
     <h1>{data.draft && (ja ? '【下書き】' : '[Draft] ')}{data.title}</h1>
-    <div class="byline">{data.updatedDate ? (ja ? '更新日' : 'Updated') : (ja ? '公開日' : 'Published')} <time datetime={date}>{date.replaceAll('-', '.')}</time></div>
+    <div class="byline">
+      <span>{data.updatedDate ? (ja ? '更新日' : 'Updated') : (ja ? '公開日' : 'Published')} <time datetime={date}>{date.replaceAll('-', '.')}</time></span>
+      {(controls || data.category === 'howto') && <a href={`/${lang}/controls/`}><Icon name="howto" size={18}/>{ja ? '操作早見表' : 'Controls reference'}</a>}
+    </div>
     <div class="reading">
       <aside>
         {data.image && <img class="article-hero" src={data.image} alt="" />}
@@ -58,7 +68,8 @@ const tocTitle = ja ? '目次' : 'On this page';
         </nav>}
       </aside>
       <div class="prose">
-        <Content />
+        {controls && <Platform {lang} />}
+        <ArticleBody {toc} {tocTitle} {basic} image={data.image}><Content /></ArticleBody>
         {data.sources.length > 0 && <div class="sources">
           <strong>{ja ? '出典' : 'Sources'}</strong>
           <ul>{data.sources.map(s => <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>)}</ul>

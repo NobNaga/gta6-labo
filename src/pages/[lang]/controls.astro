@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import Platform from '../../components/Platform.astro';
+import Icon from '../../components/Icon.astro';
+import { languages, guides } from '../../guides';
+import { reference } from '../../reference';
+
+export function getStaticPaths() {
+  return languages.map(lang => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props;
+const ja = lang === 'ja';
+const groups = reference(await guides(lang), lang);
+const title = ja ? '操作早見表' : 'Controls reference';
+const description = ja ? 'GTA6の徒歩・車・飛行機・戦闘などの操作をPS5とXboxの機種別に検索できます。' : 'Find GTA VI controls for PS5 and Xbox, from movement and driving to combat and aircraft.';
+const placeholder = ja ? '操作名・ボタンで検索' : 'Action or button';
+const all = ja ? 'すべて' : 'All';
+---
+<Base {lang} {title} {description} wide image="/assets/thumb-controls.webp">
+  <div class="reference">
+    <nav class="crumbs" aria-label={ja ? 'パンくず' : 'Breadcrumb'}>
+      <a href={`/${lang}/`}>{ja ? 'ホーム' : 'Home'}</a><Icon name="next" size={15}/>{title}
+    </nav>
+    <div class="reference-head">
+      <h1 class="heading">{title}</h1>
+      <Platform {lang} />
+    </div>
+    <div class="ref-filter" hidden>
+      <label><Icon name="search" size={20}/><input type="search" aria-label={placeholder} placeholder={placeholder} /></label>
+      <select aria-label={ja ? '操作の種類' : 'Control group'}>
+        <option value="">{all}</option>
+        {groups.map(group => <option value={group.id}>{group.label}</option>)}
+      </select>
+    </div>
+    <div class="ref-status"><span aria-live="polite"></span><button type="button" hidden>{ja ? '絞り込みを解除' : 'Clear filters'}</button></div>
+    <p class="ref-note">{ja ? '各攻略記事の操作を集約しています。個別の手順や設定条件は「解説」で確認できます。' : 'Collected from the guides. Follow each guide link for details and control settings.'}</p>
+    <p class="ref-empty" hidden>{ja ? '一致する操作がありません。機種やキーワードを変更してください。' : 'No matches. Try another platform or keyword.'}</p>
+    {groups.map(group => <section class="ref-group" id={group.id}>
+      <h2>{group.label}</h2>
+      {group.tables.map(table => <div class="ref-block" data-single={table.single ? 'ps5' : undefined}>
+        <div class="ref-head">
+          <h3>{table.heading || table.title}</h3>
+          <a href={table.href} aria-label={ja ? '解説を読む：' + table.title : 'Read guide — ' + table.title}>{ja ? '解説' : 'Guide'}<Icon name="next" size={16}/></a>
+        </div>
+        {table.single && <p class="single-notice">{ja ? '元記事に掲載されているのはPS5の操作のみです。' : 'The source guide only covers PS5 controls.'}</p>}
+        <div class="table-wrap">
+          <table aria-label={table.heading || table.title}>
+            <thead><tr>{table.headers.map(header => <th scope="col">{header}</th>)}</tr></thead>
+            <tbody>{table.rows.map(row => <tr>{row.map(cell => <td>{cell}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      </div>)}
+    </section>)}
+    <a class="ref-top" href="#main">{ja ? '早見表の先頭へ' : 'Back to controls'} ↑</a>
+  </div>
+</Base>
+
+<script>
+  import { setupReference } from '../../referenceFilter';
+  setupReference();
+</script>

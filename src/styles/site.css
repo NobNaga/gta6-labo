@@ -304,6 +304,10 @@ td + td, th + th { border-left: 1px solid #383b50; }
 :lang(en) .guide-category { width: 10em; }
 .guide-title { flex: 1; font-size: 1.06rem; font-weight: 700; }
 .guide-title .subtitle { color: #cbd0e1; font-weight: 400; font-size: .96em; }
+.excerpt, .search-hint { font-size: .94rem; font-weight: 400; color: var(--muted); }
+.excerpt { display: block; margin-top: 5px; line-height: 1.6; text-wrap: pretty; }
+.guide-link:hover .excerpt { color: var(--cyan); }
+.excerpt mark { border-radius: 3px; background: #60304b; color: #fff; font-weight: 700; }
 .guide-link svg { color: #aab1cb; }
 .guide-link:hover svg, .guide-link:focus-visible svg { color: var(--pink); }
 .more, .pager { justify-content: center; margin: 16px auto 0; }
@@ -352,4 +356,98 @@ td + td, th + th { border-left: 1px solid #383b50; }
 @media (forced-colors: active) {
   .image-toggle span { outline: 1px solid; }
   .image-toggle span::after { background: ButtonText; }
+}
+/* Article shortcuts and platform filters */
+.quick-link, .byline a { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.keywords .quick-link { color: var(--cyan); }
+.byline { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 18px; }
+.byline a { text-decoration: none; padding-block: 5px; }
+.mobile-toc { display: none; }
+.platform { display: inline-flex; align-items: stretch; gap: 3px; padding: 4px; border: 1px solid #42475f; background: var(--surface); border-radius: 12px; }
+.platform button { padding: 6px 19px; min-height: 38px; font-size: .95rem; font-weight: 700; line-height: 1.5; border-radius: 8px; }
+.platform button[aria-pressed=true] { background: var(--pink); color: #1a1022; }
+.platform button[aria-pressed=false]:hover { background: #34384c; }
+.prose .platform { margin-bottom: 16px; }
+.prose .platform + :is(h2,p) { margin-top: 0; }
+.prose > p:first-of-type { color: var(--ink); }
+.prose > p:first-of-type + h2 { margin-top: 1.15em; }
+[data-platform=ps5] table [data-device=xbox],
+[data-platform=xbox] table [data-device=ps5],
+[data-platform=xbox] .ref-block[data-single=ps5] .table-wrap { display: none; }
+@media (forced-colors: active) {
+  .platform button[aria-pressed=true] { outline: 2px solid; }
+}
+@media (max-width: 1140px) {
+  .main-nav { gap: 18px; }
+  .bar { gap: 22px; }
+}
+@media (max-width: 1000px) {
+  .keywords { gap: 0 12px; }
+}
+@media (max-width: 760px) {
+  .bar { gap: 6px; }
+  .keywords { gap: 0 10px; font-size: .84rem; }
+  .keywords .quick-link { gap: 4px; }
+  .reading aside:has(.toc) { display: none; }
+  .reading aside:not(:has(.toc)) { float: right; width: 27%; margin-left: 12px; }
+  .mobile-toc { display: block; margin-block: 20px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); padding: 0 16px; }
+  .mobile-toc summary { cursor: pointer; padding-block: 10px; font-weight: 700; }
+  .mobile-toc summary::marker { color: var(--pink); }
+  .mobile-toc summary span { margin-left: 10px; color: var(--muted); font-size: .85em; }
+  .mobile-toc a { display: block; color: var(--ink); text-decoration: none; padding-block: 5px; }
+  .mobile-toc ol { margin: 2px 0 14px; }
+  .mobile-toc li { margin: 0; }
+  .prose .platform { display: flex; }
+  .platform button { flex: 1; }
+  .byline { margin-bottom: 12px; }
+  .byline + .reading { clear: both; }
+  .prose > p:first-of-type { margin-top: 0; }
+}
+@media (max-width: 430px) {
+  .keywords { justify-content: space-between; column-gap: 5px; }
+}
+
+/* Controls reference */
+.reference { max-width: 900px; margin-inline: auto; }
+.reference-head, .ref-head, .ref-status { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; }
+.reference-head .heading { margin: 0; }
+.reference-head { margin-bottom: 18px; }
+.ref-filter { display: grid; grid-template-columns: minmax(0,1fr) minmax(10em,25%); gap: 10px; }
+@media (min-height: 600px) {
+  .ref-filter { position: sticky; top: var(--bar); z-index: 2; padding-block: 8px; background: var(--bg); }
+  .ref-group, .ref-head a { scroll-margin-top: 65px; }
+}
+.ref-filter label, .ref-filter select { border: 1px solid #494e65; border-radius: 10px; padding-inline: 14px; min-height: 48px; }
+.ref-filter label { display: flex; gap: 9px; align-items: center; color: #43485c; background: white; }
+.ref-filter label:focus-within { outline: 3px solid var(--cyan); }
+.ref-filter select { background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.ref-filter input { width: 100%; min-width: 0; outline: none; color-scheme: light; color: #18192c; border: none; padding: 0; background: none; }
+.ref-status { min-height: 42px; color: var(--muted); font-size: .93rem; }
+.ref-status button { padding-block: 6px; color: var(--cyan); }
+.ref-note { color: var(--muted); font-size: .92rem; margin: 0; }
+.ref-empty { padding: 18px; border: 1px dashed var(--line); border-radius: 12px; }
+.ref-group { margin-top: 32px; }
+.ref-head { flex-wrap: nowrap; margin-block: 16px 8px; }
+.ref-head h3 { font-size: 1.08rem; color: #edeff8; }
+.ref-head a { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; font-size: .93rem; font-weight: 700; flex: none; padding-block: 7px; }
+.ref-block .table-wrap { margin: 0; }
+.ref-block .table-wrap table { table-layout: fixed; overflow-wrap: anywhere; }
+.ref-block td:not(:first-child) { color: #dbe1f1; }
+.ref-block .table-wrap th { min-width: auto; }
+.single-notice { color: var(--gold); font-size: .92rem; margin: 0 0 10px; }
+.ref-top { display: inline-block; margin-top: 30px; padding-block: 8px; }
+@media (max-width: 620px) {
+  .reference-head .platform { display: flex; width: 100%; }
+  .reference-head { margin-bottom: 12px; }
+  .ref-filter { grid-template-columns: minmax(0,1fr) 34%; gap: 7px; }
+  .ref-filter label, .ref-filter select { padding-inline: 7px; min-height: 46px; min-width: 0; }
+  .ref-filter label { gap: 5px; }
+  .ref-filter input::placeholder { font-size: .875rem; }
+  .ref-group { margin-top: 22px; }
+  .ref-head { margin-top: 8px; margin-bottom: 4px; }
+  :root:not([data-platform=ps5]):not([data-platform=xbox]) .ref-block .table-wrap table:has(th:nth-child(4)) { min-width: 470px; }
+}
+@media (max-width: 367px) {
+  .ref-filter { grid-template-columns: 1fr; }
+  .ref-group, .ref-head a { scroll-margin-top: 118px; }
 }

@@ -11,6 +11,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "astro": "^5.0.0",
-    "marked": "^18.4.2"
+    "marked": "^18.4.2",
+    "parse5": "^8.1.1"
   }
 }

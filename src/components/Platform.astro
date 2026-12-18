@@ -1,0 +1,50 @@
+---
+import type { Lang } from '../guides';
+interface Props { lang: Lang }
+const ja = Astro.props.lang === 'ja';
+---
+<div class="platform" role="group" aria-label={ja ? '機種の選択' : 'Choose platform'} hidden>
+  <button type="button" data-device="both" aria-pressed="true">{ja ? '両方' : 'Both'}</button>
+  <button type="button" data-device="ps5" aria-pressed="false">PS5</button>
+  <button type="button" data-device="xbox" aria-pressed="false">Xbox</button>
+</div>
+<script>
+  const key = 'gta6labo:platform';
+  const control = document.querySelector<HTMLElement>('.platform')!;
+  const options = control.querySelectorAll<HTMLButtonElement>('button');
+
+  // Only device columns are switched. Notes and non-control tables remain visible.
+  for (const table of document.querySelectorAll<HTMLTableElement>('table')) {
+    const labels = Array.from(table.tHead?.rows[0]?.cells ?? [], c => c.textContent?.trim().toLowerCase());
+    if (!labels.includes('ps5') || !labels.includes('xbox')) continue;
+    for (const row of table.rows) {
+      const ps = row.cells[labels.indexOf('ps5')];
+      const xbox = row.cells[labels.indexOf('xbox')];
+      if (!ps || !xbox) continue;
+      ps.dataset.device = 'ps5';
+      xbox.dataset.device = 'xbox';
+      if (/^(同じ|同左|same)$/i.test(xbox.textContent?.trim() ?? '')) {
+        xbox.textContent = ps.textContent?.replace(/\bL2\b/g,'LT').replace(/\bR2\b/g,'RT') ?? '';
+      }
+    }
+  }
+  function select(value: string) {
+    const device = value === 'ps5' || value === 'xbox' ? value : 'both';
+    document.documentElement.dataset.platform = device;
+    options.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.device === device)));
+    document.dispatchEvent(new CustomEvent('platformchange'));
+  }
+  function restore() {
+    let device = 'both';
+    try { device = localStorage.getItem(key) ?? 'both'; } catch { /* Storage disabled. */ }
+    select(device);
+  }
+  options.forEach(button => button.addEventListener('click', () => {
+    const device = button.dataset.device!;
+    try { localStorage.setItem(key, device); } catch { /* Keep the choice on this page. */ }
+    select(device);
+  }));
+  restore();
+  window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+  control.hidden = false;
+</script>

@@ -1,0 +1,32 @@
+---
+import { parseFragment } from 'parse5';
+import type { ArticleTable } from '../articleData';
+interface Props {
+  toc: { slug: string; text: string }[];
+  tocTitle: string;
+  image?: string;
+  basic?: ArticleTable;
+}
+const { toc, tocTitle, image, basic } = Astro.props;
+const html = await Astro.slots.render('default');
+const blocks = parseFragment(html, { sourceCodeLocationInfo: true }).childNodes.filter(n => 'tagName' in n);
+const firstTable = blocks.findIndex(n => n.nodeName === 'table');
+const introEnd = firstTable >= 0 && firstTable < 4 ? firstTable : Math.max(0, blocks.findIndex(n => n.nodeName === 'p'));
+const list = blocks.find(n => n.nodeName === 'ul');
+const replaceList = basic && list && 'childNodes' in list &&
+  list.childNodes.filter(n => n.nodeName === 'li').length === basic.rows.length ? list.sourceCodeLocation : null;
+const split = replaceList?.endOffset ?? blocks[introEnd]?.sourceCodeLocation?.endOffset ?? 0;
+// Only split the rendered slot between top-level Markdown blocks.
+const showToc = toc.length > 1 && split > 0;
+---
+<Fragment set:html={html.slice(0, replaceList?.startOffset ?? split)} />
+{basic && replaceList && <table aria-label={basic.heading}>
+  <thead><tr>{basic.headers.map(header => <th scope="col">{header}</th>)}</tr></thead>
+  <tbody>{basic.rows.map(row => <tr>{row.map(cell => <td>{cell}</td>)}</tr>)}</tbody>
+</table>}
+{showToc && <details class="mobile-toc">
+  <summary>{tocTitle}<span>{toc.length}</span></summary>
+  <nav aria-label={tocTitle}><ol>{toc.map(h => <li><a href={'#' + h.slug}>{h.text}</a></li>)}</ol></nav>
+  {image && <img src={image} alt="" loading="lazy" />}
+</details>}
+<Fragment set:html={html.slice(split)} />

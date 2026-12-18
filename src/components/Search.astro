@@ -12,5 +12,7 @@ const title = ja ? '記事検索' : 'Search guides';
 <Base {lang} {title} description={title} wide>
   <h1 class="heading">{title}</h1>
   <SearchField {lang} />
+  <p class="search-hint">{ja ? '記事の本文や操作表も検索できます。スペースで複数のキーワードを指定できます。' : 'Search titles, guide text and tables. Separate keywords with spaces.'}</p>
+  <a class="quick-link" href={`/${lang}/controls/`}>{ja ? '機種別の操作早見表へ' : 'Browse controls by platform'} →</a>
   <GuideList {posts} {lang} mode="search" />
 </Base>

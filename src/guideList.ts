@@ -1,10 +1,8 @@
+import { normalize, searchIndex, showExcerpt } from './search';
+
 const PAGE_SIZE = 12;
 const HOME_SIZE = 6;
 const IMAGE_KEY = 'gta6labo:showImages';
-
-function normalize(text: string) {
-  return text.normalize('NFKC').toLowerCase().trim();
-}
 
 export function setupGuideList(root: HTMLElement) {
   const ja = document.documentElement.lang === 'ja';
@@ -17,19 +15,31 @@ export function setupGuideList(root: HTMLElement) {
   const empty = root.querySelector<HTMLElement>('.empty');
   const more = root.querySelector<HTMLButtonElement>('.more');
   const pager = root.querySelector<HTMLElement>('.pager');
-  const rows = Array.from(root.querySelectorAll<HTMLElement>('.guide-rows > li'), row => ({
-    row, text: normalize(row.dataset.search ?? ''),
+  const list = root.querySelector<HTMLElement>('.guide-rows')!;
+  const rows = Array.from(list.querySelectorAll<HTMLElement>(':scope > li'), row => ({
+    row, lookup: search ? searchIndex(row) : null, score: 0,
   }));
   let page = 1;
   let images = false;
   try { images = localStorage.getItem(IMAGE_KEY) === '1'; } catch { /* Storage is optional. */ }
 
   function render() {
-    const terms = normalize(search?.value ?? '').split(/\s+/);
+    const terms = normalize(search?.value ?? '').split(/\s+/).filter(Boolean);
     const selected = category?.value;
-    const matches = rows.filter(({ row, text }) =>
-      (!selected || row.dataset.category === selected) && terms.every(term => text.includes(term))
-    );
+    const matches = rows.filter(item => {
+      if (!item.lookup) return !selected || item.row.dataset.category === selected;
+      const hit = item.lookup(terms);
+      if (!hit) return false;
+      item.score = hit.score;
+      const excerpt = item.row.querySelector<HTMLElement>('.excerpt')!;
+      showExcerpt(excerpt, hit.excerpt, terms);
+      item.row.querySelector('a')!.hash = hit.id;
+      return true;
+    });
+    if (search) {
+      matches.sort((a, b) => b.score - a.score);
+      for (const { row } of matches) list.append(row);
+    }
     const total = matches.length;
     const pages = Math.max(1, Math.ceil((total - (home ? HOME_SIZE : 0)) / PAGE_SIZE) + (home ? 1 : 0));
     page = Math.min(Math.max(1, page), pages);
