@@ -9,6 +9,7 @@ const schema = z.object({
   category: z.enum(['basics', 'howto', 'missions', 'system', 'collectibles', 'news']),
   sources: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
   draft: z.boolean().default(false),
+  image: z.string().optional(),
 });
 
 export const collections = {

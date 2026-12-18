@@ -10,6 +10,7 @@ const posts = (await getCollection(lang)).filter(p => !p.data.draft && p.data.ca
   {posts.length === 0 && <p>{lang === 'ja' ? '記事は準備中です。' : 'Articles coming soon.'}</p>}
   {posts.map(p => (
     <div class="card">
+      {p.data.image && <a href={'/' + lang + '/' + category + '/' + p.id + '/'}><img class="thumb" src={p.data.image} alt="" loading="lazy" /></a>}
       <a href={'/' + lang + '/' + category + '/' + p.id + '/'}>{p.data.title}</a>
       <div class="meta">{p.data.pubDate.toISOString().slice(0,10)}</div>
       <p>{p.data.description}</p>

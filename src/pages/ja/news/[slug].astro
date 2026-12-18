@@ -14,6 +14,7 @@ const srcLabel = lang === 'ja' ? '出典' : 'Sources';
 <Base title={post.data.title} description={post.data.description} lang={lang}>
   <h1>{post.data.title}</h1>
   <p class="meta">{post.data.pubDate.toISOString().slice(0,10)}</p>
+  {post.data.image && <img class="article-hero" src={post.data.image} alt="" />}
   <Content />
   {post.data.sources.length > 0 && (
     <div class="sources"><strong>{srcLabel}</strong><ul>

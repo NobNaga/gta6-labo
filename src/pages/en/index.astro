@@ -20,6 +20,7 @@ const cats = lang === 'ja'
   <h2>{latest}</h2>
   {posts.map(p => (
     <div class="card">
+      {p.data.image && <a href={'/' + lang + '/' + p.data.category + '/' + p.id + '/'}><img class="thumb" src={p.data.image} alt="" loading="lazy" /></a>}
       <div class="meta"><span class="badge">{p.data.category}</span>{p.data.pubDate.toISOString().slice(0,10)}</div>
       <a href={'/' + lang + '/' + p.data.category + '/' + p.id + '/'}>{p.data.title}</a>
       <p>{p.data.description}</p>
