@@ -172,6 +172,13 @@ const cats = [
         .card p { font-size: .95rem; }
         .hero .hero-text { padding: 34px 12px 10px; }
       }
+
+      /* no-crop images: show the whole picture */
+      .hero img { height: auto !important; object-fit: initial; }
+      .thumb { height: auto !important; object-fit: initial; }
+      .article-hero { max-height: none !important; object-fit: initial; }
+      .card a:visited { color: var(--text); }
+      .meta .badge { margin-right: 8px; }
     </style>
   </head>
   <body>
