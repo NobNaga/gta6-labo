@@ -125,7 +125,7 @@ footer { color: var(--muted); border-top: 1px solid var(--line); padding-block: 
 .keywords span { color: var(--pink); margin-right: .2em; }
 .keywords a:hover { text-decoration: underline; }
 section > h2, .list-tools h2, .heading, .narrow h2, .prose h2 { display: flex; align-items: center; gap: 14px; }
-section > h2::before, .list-tools h2::before, .heading::before, .narrow h2::before, .prose h2::before {
+section > h2::before, .list-tools h2::before, .library-head h2::before, .heading::before, .narrow h2::before, .prose h2::before {
   content: ""; width: 5px; flex: none; height: .94em; transform: skew(-16deg); background: var(--pink); box-shadow: 7px 0 var(--pink); margin: 0 5px 0 3px;
 }
 

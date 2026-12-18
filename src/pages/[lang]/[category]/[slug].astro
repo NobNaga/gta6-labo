@@ -53,10 +53,13 @@ const tocTitle = ja ? '目次' : 'On this page';
     <a href={`/${lang}/`}>{ja ? 'ホーム' : 'Home'}</a><Icon name="next" size={15}/>
     <a href={`/${lang}/${data.category}/`}>{categories[data.category][lang]}</a>
   </nav>
-  <article>
+  <article data-guide-id={data.draft ? undefined : post.id}>
     <h1>{data.draft && (ja ? '【下書き】' : '[Draft] ')}{data.title}</h1>
     <div class="byline">
       <span>{data.updatedDate ? (ja ? '更新日' : 'Updated') : (ja ? '公開日' : 'Published')} <time datetime={date}>{date.replaceAll('-', '.')}</time></span>
+      {!data.draft && <button type="button" class="save-guide" hidden aria-pressed="false">
+        <Icon name="bookmark" size={17}/><span>{ja ? '保存' : 'Save'}</span>
+      </button>}
       {(controls || data.category === 'howto') && <a href={`/${lang}/controls/`}><Icon name="howto" size={18}/>{ja ? '操作早見表' : 'Controls reference'}</a>}
     </div>
     <div class="reading">

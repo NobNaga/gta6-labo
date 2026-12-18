@@ -1,5 +1,6 @@
 ---
 import '../styles/site.css';
+import '../styles/library.css';
 import Icon from '../components/Icon.astro';
 import { categories, slugs, type Lang } from '../guides';
 interface Props {
@@ -40,10 +41,13 @@ const current = (href: string) => Astro.url.pathname === href ? 'page' : href !=
     <meta charset="utf-8" />
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JHHY98BYVG"></script>
-    <script>
+    <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      const cleanLocation = new URL(location.href);
+      cleanLocation.searchParams.delete('q');
+      gtag('set', { page_location: cleanLocation.href, page_referrer: document.referrer.split('?')[0] });
       gtag('config', 'G-JHHY98BYVG');
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -80,11 +84,14 @@ const current = (href: string) => Astro.url.pathname === href ? 'page' : href !=
           {links.slice(0,5).map(l => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
         </nav>
         <div class="utilities">
+          <a class="library-link" href={base + 'saved/'} aria-label={ja ? 'お気に入りと履歴' : 'Saved and recent'} title={ja ? 'お気に入りと履歴' : 'Saved and recent'} aria-current={current(base + 'saved/')}><Icon name="bookmark" size={21}/></a>
           <a class="search-link" href={base + 'search/'} aria-label={t.search}><Icon name="search" size={22}/></a>
           <a class="language" href={alternate} hreflang={other} lang={other}><Icon name="globe" size={18}/>{ja ? 'English' : '日本語'}</a>
           <button class="menu-trigger" popovertarget="menu" aria-label={t.menu}><Icon name="menu" size={23}/></button>
         </div>
         <nav id="menu" popover="auto" aria-label={t.menu}>
+          <a href={base + 'search/'}>{t.search}<Icon name="search" size={16}/></a>
+          <a href={base + 'saved/'}>{ja ? 'お気に入りと履歴' : 'Saved and recent'}<Icon name="bookmark" size={16}/></a>
           {links.map(l => <a href={l.href} aria-current={current(l.href)}>{l.label}<Icon name="next" size={16}/></a>)}
         </nav>
       </div>
@@ -101,5 +108,11 @@ const current = (href: string) => Astro.url.pathname === href ? 'page' : href !=
       </div>
       <p>{t.disclaimer}</p>
     </div></footer>
+    <script>
+      import { setupLibrary } from '../library';
+      import { setupPopularity } from '../popularity';
+      setupLibrary();
+      setupPopularity();
+    </script>
   </body>
 </html>

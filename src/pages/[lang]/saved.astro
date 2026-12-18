@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import LibraryList from '../../components/LibraryList.astro';
+import { languages, guides } from '../../guides';
+
+export function getStaticPaths() {
+  return languages.map(lang => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props;
+const posts = await guides(lang);
+const ja = lang === 'ja';
+const title = ja ? 'お気に入りと履歴' : 'Saved and recent';
+const description = ja ? '保存した記事・操作と最近見た記事を、このブラウザで確認できます。' : 'Find your saved guides, controls and reading history on this browser.';
+---
+<Base {lang} {title} {description} wide>
+  <div class="saved-page">
+    <nav class="crumbs" aria-label={ja ? 'パンくず' : 'Breadcrumb'}>
+      <a href={`/${lang}/`}>{ja ? 'ホーム' : 'Home'}</a><Icon name="next" size={15}/>{title}
+    </nav>
+    <h1 class="heading">{title}</h1>
+    <p class="device-note">{ja ? '保存先はこのブラウザです。サイトデータを消去すると、保存内容も削除されます。' : 'Saved in this browser. Clearing site data removes your saved items.'}</p>
+    <noscript>{ja ? 'ご利用にはJavaScriptを有効にしてください。' : 'Enable JavaScript to view your library.'}</noscript>
+    <a class="my-controls-link" href={`/${lang}/controls/?saved=1`}>
+      <Icon name="star"/>{ja ? 'マイ操作早見表' : 'My controls'}<Icon name="next" size={17}/>
+    </a>
+    <LibraryList {posts} {lang} mode="saved" />
+    <LibraryList {posts} {lang} mode="recent" />
+    <label class="history-setting"><input type="checkbox" checked />{ja ? 'このブラウザに閲覧履歴を残す' : 'Keep history in this browser'}</label>
+  </div>
+</Base>

@@ -32,8 +32,14 @@ const all = ja ? 'すべて' : 'All';
         {groups.map(group => <option value={group.id}>{group.label}</option>)}
       </select>
     </div>
-    <div class="ref-status"><span aria-live="polite"></span><button type="button" hidden>{ja ? '絞り込みを解除' : 'Clear filters'}</button></div>
-    <p class="ref-note">{ja ? '各攻略記事の操作を集約しています。個別の手順や設定条件は「解説」で確認できます。' : 'Collected from the guides. Follow each guide link for details and control settings.'}</p>
+    <div class="ref-status">
+      <span aria-live="polite"></span>
+      <button class="saved-only" type="button" aria-pressed="false" hidden>
+        <Icon name="star" size={17}/>{ja ? 'マイ操作早見表' : 'My controls'} <span class="saved-count"></span>
+      </button>
+      <button class="ref-reset" type="button" hidden>{ja ? '絞り込みを解除' : 'Clear filters'}</button>
+    </div>
+    <p class="ref-note">{ja ? '操作名の☆を押すと、このブラウザのマイ操作早見表に保存できます。' : 'Select a star to save an action to My controls in this browser.'}</p>
     <p class="ref-empty" hidden>{ja ? '一致する操作がありません。機種やキーワードを変更してください。' : 'No matches. Try another platform or keyword.'}</p>
     {groups.map(group => <section class="ref-group" id={group.id}>
       <h2>{group.label}</h2>
@@ -46,7 +52,14 @@ const all = ja ? 'すべて' : 'All';
         <div class="table-wrap">
           <table aria-label={table.heading || table.title}>
             <thead><tr>{table.headers.map(header => <th scope="col">{header}</th>)}</tr></thead>
-            <tbody>{table.rows.map(row => <tr>{row.map(cell => <td>{cell}</td>)}</tr>)}</tbody>
+            <tbody>{table.rows.map(row => <tr data-action={table.href + '|' + row[0]}>
+              {row.map((cell, i) => <td>
+                {i === 0 && <button class="action-star" type="button" aria-pressed="false"
+                  aria-label={(ja ? '操作を保存　' : 'Save action — ') + table.heading + ' / ' + cell}
+                  hidden><Icon name="star" size={18}/></button>}
+                {cell}
+              </td>)}
+            </tr>)}</tbody>
           </table>
         </div>
       </div>)}

@@ -16,18 +16,18 @@ const related = mode === 'related';
 const mixed = home || search;
 const available = slugs.filter(s => posts.some(p => p.data.category === s));
 const label = ja ? {
-  all: '全カテゴリ', filter: 'カテゴリで絞り込む', images: '画像表示', results: '検索結果',
+  all: '全攻略', filter: 'カテゴリで絞り込む', images: '画像表示', results: '検索結果',
   more: 'もっと見る', prev: '前へ', next: '次へ', pages: '記事一覧のページ',
   empty: '一致する記事がありません。別のキーワードをお試しください。'
 } : {
-  all: 'All categories', filter: 'Filter by category', images: 'Images', results: 'Results',
+  all: 'All guides', filter: 'Filter by category', images: 'Images', results: 'Results',
   more: 'Show more', prev: 'Previous', next: 'Next', pages: 'Guide pages',
   empty: 'No matches. Try another keyword.'
 };
 ---
 <div class="guide-list" data-mode={mode} tabindex="-1">
   {!related && <div class="list-tools">
-    {home && <h2>{ja ? '最新記事' : 'Latest guides'}</h2>}
+    {home && <h2>{ja ? '最新攻略' : 'Latest guides'}</h2>}
     {search && <h2>{label.results}</h2>}
     <span class="list-count" aria-live="polite" aria-atomic="true">{ja ? `全${posts.length}件` : `${posts.length} guides`}</span>
     <div class="list-actions" hidden>

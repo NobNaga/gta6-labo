@@ -1,0 +1,50 @@
+---
+import { guideUrl, type Guide, type Lang } from '../guides';
+import Icon from './Icon.astro';
+interface Props {
+  posts: Guide[];
+  lang: Lang;
+  mode: 'saved' | 'recent' | 'popular';
+  compact?: boolean;
+}
+const { posts, lang, mode, compact = false } = Astro.props;
+const ja = lang === 'ja';
+const titles = ja ? { saved: '保存した記事', recent: '最近見た記事', popular: '人気記事' }
+                  : { saved: 'Saved articles', recent: 'Recently viewed', popular: 'Popular articles' };
+const empty = ja ? {
+  saved: '記事タイトルの下にある「保存」を押すと、ここに追加されます。',
+  recent: '記事を開くと、直近の5件がここに表示されます。',
+  popular: '閲覧データを集計中です。'
+} : {
+  saved: 'Use Save below an article title to add it here.',
+  recent: 'Your last five articles will appear here.',
+  popular: 'Collecting views for this period.'
+};
+---
+<section class="library" data-library={mode} data-compact={compact || undefined} hidden>
+  <div class="library-head">
+    <h2>{titles[mode]}</h2>
+    {mode === 'popular' && <div class="period" role="group" aria-label={ja ? '集計期間' : 'Time period'}>
+      <button type="button" data-days="7" aria-pressed="true">{ja ? '週間' : '7 days'}</button>
+      <button type="button" data-days="30" aria-pressed="false">{ja ? '月間' : '30 days'}</button>
+    </div>}
+    {mode === 'recent' && (compact
+      ? <a href={`/${lang}/saved/`}>{ja ? 'お気に入りと履歴' : 'Saved and recent'}</a>
+      : <button type="button" class="clear-recent">{ja ? '履歴を消去' : 'Clear history'}</button>)}
+  </div>
+  <p class="library-empty" role="status">{empty[mode]}</p>
+  <ol hidden>
+    {posts.filter(p => !p.data.draft).map(post => (
+      <li data-id={post.id} hidden>
+        <a href={guideUrl(post)} title={post.data.title}>
+          {mode === 'popular' && <span class="rank"></span>}
+          <span>{post.data.title.replace(ja ? /^GTA6の/ : /^GTA (6|VI) /, '')}</span>
+          {mode !== 'saved' && <Icon name="next" size={16} />}
+        </a>
+        {mode === 'saved' && <button type="button" class="unsave" aria-label={(ja ? '保存を解除　' : 'Remove ') + post.data.title}>
+          <Icon name="bookmark" />
+        </button>}
+      </li>
+    ))}
+  </ol>
+</section>

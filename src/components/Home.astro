@@ -3,11 +3,14 @@ import Base from '../layouts/Base.astro';
 import { categories, guides, slugs, type Lang } from '../guides';
 import GuideList from './GuideList.astro';
 import SearchField from './SearchField.astro';
+import LibraryList from './LibraryList.astro';
 import Icon from './Icon.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ja = lang === 'ja';
 const posts = await guides(lang);
+const articles = posts.filter(post => post.data.category !== 'news');
+const news = posts.filter(post => post.data.category === 'news');
 const counts = new Map(slugs.map(s => [s, posts.filter(p => p.data.category === s).length]));
 const title = ja ? 'GTA6攻略まとめ' : 'GTA VI Guide Hub';
 const desc = ja ? 'GTA6の操作方法・設定・攻略情報をまとめる非公式ファンサイトです。' : 'An unofficial fan hub for GTA VI controls, settings and guides.';
@@ -26,9 +29,26 @@ const keywords = ja ? ['ドリフト', '素手格闘', '手配度'] : ['Drifting
       </div>
     </div>
   </div>
-  <section class="latest">
-    <GuideList {posts} {lang} mode="home" />
-  </section>
+  <div class="home-feeds">
+    <section class="latest">
+      <GuideList posts={articles} {lang} mode="home" />
+    </section>
+    {news.length > 0 && <section class="news-feed">
+      <div class="library-head">
+        <h2>{ja ? '最新ニュース' : 'Latest news'}</h2>
+        <a href={`/${lang}/news/`}>{ja ? 'すべて見る' : 'All news'} →</a>
+      </div>
+      <ul>{news.slice(0, 4).map(({ id, data }) => (
+        <li>
+          <a href={`/${lang}/news/${id}/`}>
+            <time datetime={data.pubDate.toISOString().slice(0, 10)}>{data.pubDate.toISOString().slice(0, 10).replaceAll('-', '.')}</time>
+            <span>{data.title}</span>
+          </a>
+        </li>
+      ))}</ul>
+    </section>}
+  </div>
+  <LibraryList {posts} {lang} mode="popular" />
   <section class="browse">
     <h2>{ja ? 'カテゴリから探す' : 'Browse by category'}</h2>
     <div class="categories">
@@ -39,4 +59,5 @@ const keywords = ja ? ['ドリフト', '素手格闘', '手配度'] : ['Drifting
       </a>)}
     </div>
   </section>
+  <LibraryList {posts} {lang} mode="recent" compact />
 </Base>

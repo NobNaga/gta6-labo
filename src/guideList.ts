@@ -1,4 +1,5 @@
 import { normalize, searchIndex, showExcerpt } from './search';
+import { zeroResults } from './searchMetrics';
 
 const PAGE_SIZE = 12;
 const HOME_SIZE = 6;
@@ -9,6 +10,7 @@ export function setupGuideList(root: HTMLElement) {
   const home = root.dataset.mode === 'home';
   const input = document.querySelector<HTMLInputElement>('.search-field input[name=q]');
   const search = root.dataset.mode === 'search' ? input : null;
+  const track = search ? zeroResults(search, 'articles') : null;
   const category = root.querySelector('select');
   const toggle = root.querySelector<HTMLButtonElement>('.image-toggle');
   const count = root.querySelector<HTMLElement>('.list-count')!;
@@ -41,6 +43,7 @@ export function setupGuideList(root: HTMLElement) {
       for (const { row } of matches) list.append(row);
     }
     const total = matches.length;
+    track?.(total === 0);
     const pages = Math.max(1, Math.ceil((total - (home ? HOME_SIZE : 0)) / PAGE_SIZE) + (home ? 1 : 0));
     page = Math.min(Math.max(1, page), pages);
     const start = home ? 0 : (page - 1) * PAGE_SIZE;
