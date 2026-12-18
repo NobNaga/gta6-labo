@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { marked } from 'marked';
+const html = marked.parse(`# Contact
+
+For corrections or requests about our articles, please reach out via reply or DM on X (formerly Twitter).
+
+- X: [@osuofosu2k](https://x.com/osuofosu2k)
+
+We review all messages and update articles when needed. Please note we may not be able to reply to every message.`);
+---
+<Base title="Contact" description="How to contact us." lang="en">
+  <article set:html={html} />
+</Base>

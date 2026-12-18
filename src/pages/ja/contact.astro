@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { marked } from 'marked';
+const html = marked.parse(`# お問い合わせ
+
+誤情報のご指摘、掲載内容へのご要望などは、X（旧Twitter）のアカウント宛てのリプライまたはDMでご連絡ください。
+
+- X: [@osuofosu2k](https://x.com/osuofosu2k)
+
+内容を確認のうえ、必要に応じて記事を修正します。すべてのご連絡への返信をお約束するものではありません。`);
+---
+<Base title="お問い合わせ" description="お問い合わせ方法について。" lang="ja">
+  <article set:html={html} />
+</Base>

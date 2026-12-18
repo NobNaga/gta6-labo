@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const lang = 'ja';
+const posts = (await getCollection(lang)).filter(p => !p.data.draft);
+const index = posts.map(p => ({ title: p.data.title, description: p.data.description, url: '/' + lang + '/' + p.data.category + '/' + p.id + '/', category: p.data.category }));
+---
+<Base title="記事検索" description="記事検索" lang="ja">
+  <h1 class="page">記事検索</h1>
+  <input id="q" type="search" placeholder="キーワードを入力" style="width:100%;padding:12px;border-radius:10px;border:1px solid rgba(195,179,230,.4);background:#221539;color:#f5efff;font-size:1rem" />
+  <div id="results"></div>
+  <script define:vars={{ index }}>
+    const q = document.getElementById('q');
+    const box = document.getElementById('results');
+    function render(list) {
+      box.innerHTML = list.map(p => '<div class="card"><div class="meta">' + p.category + '</div><a href="' + p.url + '">' + p.title + '</a><p>' + p.description + '</p></div>').join('');
+    }
+    render(index);
+    q.addEventListener('input', () => {
+      const v = q.value.trim().toLowerCase();
+      render(v ? index.filter(p => (p.title + p.description + p.category).toLowerCase().includes(v)) : index);
+    });
+  </script>
+</Base>

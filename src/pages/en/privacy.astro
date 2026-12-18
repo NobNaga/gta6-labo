@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { marked } from 'marked';
+const html = marked.parse(`# Privacy Policy
+
+## Advertising
+This site may use third-party advertising services. Ad providers may use cookies to serve ads based on your interests. You can disable cookies in your browser settings.
+
+## Analytics
+This site may use analytics tools that collect traffic data anonymously via cookies. This data does not identify individuals.
+
+## Disclaimer
+This is an unofficial fan site. While we strive for accuracy, we do not guarantee the accuracy or completeness of the information. We are not responsible for any damages arising from the use of this site. Game details may change with updates.
+
+## Copyright
+All game titles and related assets belong to their respective rights holders. Article texts on this site are written originally, and quotations are credited with sources.`);
+---
+<Base title="Privacy Policy" description="Privacy policy of this site." lang="en">
+  <article set:html={html} />
+</Base>

@@ -7,8 +7,8 @@ interface Props {
 }
 const { title, description, lang, hero = false } = Astro.props;
 const t = lang === 'ja'
-  ? { howto: '操作方法・設定', basics: '基本情報', missions: 'ミッション', system: 'システム解説', news: 'ニュース', collectibles: '収集・やり込み', about: 'このサイトについて', tagline: '操作方法と攻略情報を、出典つきで分かりやすく。', unofficial: '当サイトは非公式ファンサイトです。Rockstar Games、Take-Two Interactiveとは関係ありません。' }
-  : { howto: 'Controls & Settings', basics: 'Basics', missions: 'Missions', system: 'Systems', news: 'News', collectibles: 'Collectibles', about: 'About', tagline: 'Controls, settings and guide info, clearly explained with sources.', unofficial: 'This is an unofficial fan site. Not affiliated with Rockstar Games or Take-Two Interactive.' };
+  ? { search: '検索', privacy: 'プライバシーポリシー', contact: 'お問い合わせ', howto: '操作方法・設定', basics: '基本情報', missions: 'ミッション', system: 'システム解説', news: 'ニュース', collectibles: '収集・やり込み', about: 'このサイトについて', tagline: '操作方法と攻略情報を、出典つきで分かりやすく。', unofficial: '当サイトは非公式ファンサイトです。Rockstar Games、Take-Two Interactiveとは関係ありません。' }
+  : { search: 'Search', privacy: 'Privacy Policy', contact: 'Contact', howto: 'Controls & Settings', basics: 'Basics', missions: 'Missions', system: 'Systems', news: 'News', collectibles: 'Collectibles', about: 'About', tagline: 'Controls, settings and guide info, clearly explained with sources.', unofficial: 'This is an unofficial fan site. Not affiliated with Rockstar Games or Take-Two Interactive.' };
 const base = `/${lang}`;
 const cats = [
   { slug: 'howto', label: t.howto, icon: '🎮' },
@@ -85,6 +85,9 @@ const cats = [
       table { border-collapse: collapse; width: 100%; margin: 12px 0; }
       th, td { border: 1px solid rgba(195,179,230,.3); padding: 7px 10px; text-align: left; }
       th { background: rgba(255,93,162,.14); }
+      .crumbs { font-size:.85rem; color: var(--muted); margin: 14px 0 4px; }
+      .share { margin: 26px 0 6px; }
+      .share a { display:inline-block; background:#000; color:#fff; border:1px solid rgba(255,255,255,.35); padding: 7px 16px; border-radius:999px; text-decoration:none; font-weight:700; }
       .thumb { display:block; width:100%; height:180px; object-fit:cover; border-radius:10px; margin-bottom:10px; }
       .article-hero { display:block; width:100%; height:auto; border-radius:14px; margin: 14px 0 20px; border:1px solid rgba(255,93,162,.3); }
       footer { border-top:1px solid rgba(255,93,162,.25); color: var(--muted); font-size:.85rem; padding: 20px 0 40px; }
@@ -98,6 +101,7 @@ const cats = [
         </div>
         <nav>
           {cats.map(c => <a href={`${base}/${c.slug}/`}>{c.label}</a>)}
+          <a href={base + '/search/'}>🔍 {t.search}</a>
         </nav>
       </div>
     </header>
@@ -112,7 +116,7 @@ const cats = [
     </div></main>
     <footer><div class="wrap">
       <p>{t.unofficial}</p>
-      <p><a href={base + '/about/'}>{t.about}</a></p>
+      <p><a href={base + '/about/'}>{t.about}</a> · <a href={base + '/privacy/'}>{t.privacy}</a> · <a href={base + '/contact/'}>{t.contact}</a></p>
     </div></footer>
   </body>
 </html>
