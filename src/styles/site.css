@@ -165,8 +165,30 @@ section > h2::before, .list-tools h2::before, .heading::before, .narrow h2::befo
 .toc a { display: block; padding: 7px 0 7px 4px; line-height: 1.6; }
 .sources { margin-top: 2em; font-size: 1rem; }
 .sources ul { margin-block: .5em 0; }
-.share a { margin-top: 22px; display: inline-block; background: black; border-radius: 8px; padding: 8px 20px; border: 1px solid #81869e; color: white; text-decoration: none; }
-.share a:hover { border-color: var(--pink); }
+.share { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 32px; }
+.share::before, .share::after {
+  content: "";
+  height: 1px;
+  flex: 0 1 110px;
+  background: linear-gradient(to right, transparent, #676984);
+}
+.share::after { transform: scaleX(-1); }
+.share a {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid #8689a0;
+  background: #000;
+  color: #fff;
+  transition: border-color .15s, box-shadow .15s;
+}
+.share a:is(:hover, :focus-visible, :active) {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 4px #ff74a321, 0 0 20px #ff74a32b;
+}
 .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid #41455b; margin-block: 18px; }
 table { border-spacing: 0; width: 100%; font-size: 1rem; line-height: 1.65; }
 th, td { padding: 12px 15px; text-align: left; }
