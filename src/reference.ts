@@ -1,5 +1,5 @@
 import { articleData, type ArticleTable } from './articleData';
-import { guideUrl, type Guide, type Lang } from './guides';
+import { guideUrl, hasSpoilers, type Guide, type Lang } from './guides';
 
 const groups = [
   { id: 'foot', ja: '徒歩・基本', en: 'On foot', guides: ['controls-and-settings','first-person','character-switch'] },
@@ -38,7 +38,7 @@ export function reference(posts: Guide[], lang: Lang) {
     if (group.id === 'other') slugs.push(...posts.map(p => p.id).filter(id => !assigned.has(id)));
     const tables = slugs.flatMap(slug => {
       const post = byId.get(slug);
-      if (!post) return [];
+      if (!post || hasSpoilers(post)) return [];
       let entries = articleData(post).tables.filter(table =>
         (table.headers.includes('PS5') && table.headers.includes('Xbox')) ||
         (slug === 'melee-combat' && ['Input','入力'].includes(table.headers[1]))

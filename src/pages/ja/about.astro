@@ -1,10 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
-const lang = 'ja';
 ---
-<Base title="このサイトについて" description="GTA6 Laboについてのご案内です。" lang={lang}>
-  <h1>{lang === 'ja' ? 'このサイトについて' : 'About this site'}</h1>
-  <p>{lang === 'ja'
-    ? 'GTA6 Laboは、Grand Theft Auto VIの攻略情報を扱う非公式ファンサイトです。インターネット上の記事や公式発表、SNSの情報を集め、事実を確認したうえで独自の言葉でまとめています。文章や画像の転載は行わず、出典を明示します。'
-    : 'GTA6 Labo is an unofficial fan site covering Grand Theft Auto VI. We gather information from articles, official announcements and social media, verify the facts, and rewrite everything in our own words with sources cited. We do not copy text or images from other sites.'}</p>
+<Base title="このサイトについて" description="GTA6 Laboの編集方針とお問い合わせ先です。" lang="ja">
+  <h1>このサイトについて</h1>
+  <p>GTA6 Laboは、Grand Theft Auto VIの操作方法や攻略情報を日本語と英語で紹介する非公式ファンサイトです。</p>
+  <h2>編集方針</h2>
+  <p>公式発表やプレイで得た情報をもとに、手順や注意点を独自の言葉でまとめます。必要に応じて、記事の末尾に公式ページなどの参考リンクを掲載します。文章を引用する場合は引用元を明記します。</p>
+  <p>アップデートや機種の違いにより、掲載内容と実際の動作が異なる場合があります。お気づきの点は、記事のURLを添えて<a href="/ja/contact/">お問い合わせ</a>ください。</p>
 </Base>

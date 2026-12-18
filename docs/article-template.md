@@ -5,7 +5,8 @@ pubDate: 2026-12-19
 category: howto
 # updatedDate: 2026-12-20
 # image: /assets/thumb-example.webp
-sources: []
+# sources は任意。直接引用を除き、参考リンクが不要ならこの行も削除できます。
+# spoiler: true  # missions は既定で有効。ほかのカテゴリで展開を伏せたいときだけ追加します。
 draft: true
 ---
 

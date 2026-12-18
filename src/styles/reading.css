@@ -1,0 +1,57 @@
+.review-note {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px;
+  color: var(--muted); margin: 0 0 18px; font-size: .93rem;
+}
+.review-note strong { color: var(--cyan); }
+.spoiler > summary {
+  padding: 16px 20px; list-style: none; cursor: pointer;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px;
+  border-radius: var(--radius); background: var(--surface); border: 1px solid #494050;
+}
+.spoiler > summary::-webkit-details-marker { display: none; }
+.spoiler > summary:hover { border-color: var(--gold); }
+.spoiler[open] > summary { margin-bottom: 22px; }
+.spoiler-label { color: var(--gold); font-weight: 700; }
+.spoiler-message { font-size: .95rem; color: var(--muted); }
+.spoiler-action {
+  margin-left: auto; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--pink); color: var(--bg); padding: 8px 16px; gap: 6px;
+  border-radius: 9px; font-weight: 700;
+}
+.spoiler-action svg { transform: rotate(90deg); }
+.spoiler[open] .spoiler-action svg { transform: rotate(-90deg); }
+.spoiler[open] .spoiler-action { background: #303449; color: var(--ink); }
+.spoiler:not([open]) .spoiler-action span:nth-child(2),
+.spoiler[open] .spoiler-action span:first-child { display: none; }
+@media (max-width: 620px) {
+  .spoiler > summary { display: grid; padding: 16px; gap: 6px; }
+  .spoiler-action { margin: 8px 0 0; }
+}
+
+.table-tools {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  column-gap: 10px; color: var(--muted); font-size: .9rem; line-height: 1.5;
+}
+.table-tools button { min-height: 42px; color: var(--cyan); font-weight: 700; }
+.table-tools button:hover { text-decoration: underline; }
+.table-tools:not([hidden]) + .table-wrap { margin-top: 0; }
+.table-wrap { scroll-padding-top: 4em; }
+.compact-table {
+  overflow: auto;
+  max-height: min(var(--table-limit, 28rem), 60vh);
+  max-height: min(var(--table-limit, 28rem), 60svh);
+  scrollbar-color: #9299b7 #22263b;
+}
+.compact-table thead { position: sticky; top: 0; z-index: 1; }
+.compact-table thead th { box-shadow: 0 1px #51566e; }
+.table-wrap .numbered th:first-child { width: 3em; min-width: 0; }
+.numbered :is(td,th):first-child { text-align: center; padding-inline: 6px; }
+@media (max-width: 480px) {
+  .table-wrap .numbered th { min-width: 0; }
+  .table-wrap .numbered { overflow-wrap: anywhere; }
+  .table-wrap .numbered :is(td,th) { padding-block: 10px; }
+}
+@media print {
+  .table-tools { display: none; }
+  .compact-table { max-height: none; overflow: visible; }
+}

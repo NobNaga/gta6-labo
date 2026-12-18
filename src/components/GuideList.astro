@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { articleData } from '../articleData';
-import { categories, slugs, guideUrl, type Guide, type Lang } from '../guides';
+import { categories, slugs, guideUrl, hasSpoilers, type Guide, type Lang } from '../guides';
 
 interface Props {
   posts: Guide[];
@@ -35,7 +35,7 @@ const label = ja ? {
         <option value="">{label.all}</option>
         {available.map(s => <option value={s}>{categories[s][lang]}</option>)}
       </select>}
-      {posts.some(p => p.data.image) && <button type="button" class="image-toggle" role="switch" aria-checked="false">
+      {posts.some(p => p.data.image && !hasSpoilers(p)) && <button type="button" class="image-toggle" role="switch" aria-checked="false">
         {label.images}<span aria-hidden="true"></span>
       </button>}
     </div>
@@ -44,6 +44,7 @@ const label = ja ? {
   <ul class="guide-rows" role="list">
     {posts.map(post => {
       const { data } = post;
+      const spoiler = hasSpoilers(post);
       const category = categories[data.category][lang];
       const date = data.pubDate.toISOString().slice(0, 10);
       // Keep the article heading intact. Only shorten the repeated prefix and subtitle in indexes.
@@ -51,12 +52,12 @@ const label = ja ? {
       const split = title.search(ja ? /｜/ : / \| |: /);
       const short = split > 0 ? title.slice(0, split) : title;
       return (
-        <li data-category={data.category}
+        <li data-category={data.category} data-spoiler={spoiler || undefined}
           data-sections={search ? JSON.stringify(articleData(post).sections) : undefined}
           data-search={search ? [data.category, category, data.title, data.description].join(' ') : undefined}>
           <a class="guide-link" href={guideUrl(post)} title={data.title}>
             {mixed && <span class="guide-category">{category}</span>}
-            {!related && data.image && <template><img width="64" height="48" alt="" loading="lazy" src={data.image} /></template>}
+            {!related && !spoiler && data.image && <template><img width="64" height="48" alt="" loading="lazy" src={data.image} /></template>}
             <span class="guide-title">
               {data.draft && (ja ? '【下書き】' : '[Draft] ')}{short}{split > 0 && <span class="subtitle">{title.slice(split)}</span>}
               {search && <span class="excerpt" hidden></span>}

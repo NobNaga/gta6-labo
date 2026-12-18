@@ -1,0 +1,89 @@
+// Run on the actual static output before Cloudflare publishes it. No network access needed.
+import { readFileSync, readdirSync } from 'node:fs';
+import { parse } from 'parse5';
+
+const read = path => readFileSync('dist/' + path, 'utf8');
+const files = new Set(readdirSync('dist', { recursive: true, withFileTypes: true })
+  .filter(entry => entry.isFile())
+  .map(entry => (entry.parentPath + '/' + entry.name).replaceAll('\\', '/').replace(/^dist\//, '')));
+const origin = 'https://gta6labo.com';
+const pages = new Map();
+const links = [];
+const problems = new Set();
+const sitemap = [...files].filter(file => /^sitemap-\d+\.xml$/.test(file)).map(read).join('');
+const articles = JSON.parse(read('article-ids.json'));
+const fail = (page, reason) => problems.add(page + '  ' + reason);
+
+function walk(node, visit) {
+  if (node.tagName) visit(node, Object.fromEntries(node.attrs.map(a => [a.name, a.value])));
+  for (const child of node.childNodes ?? []) walk(child, visit);
+  if (node.content) walk(node.content, visit);
+}
+
+for (const file of files) {
+  if (!/^(ja|en)\/.*index\.html$/.test(file)) continue;
+  const path = '/' + file.slice(0, -10);
+  const ids = new Set();
+  const actions = new Set();
+  const html = read(file);
+  let titles = 0;
+  let noindex = false;
+  let guide;
+  pages.set(path, ids);
+  walk(parse(html), ({ tagName }, attrs) => {
+    if (attrs.id) {
+      if (ids.has(attrs.id)) fail(path, 'IDが重複しています #' + attrs.id);
+      ids.add(attrs.id);
+    }
+    if (attrs['data-action']) {
+      const key = attrs['data-action'];
+      if (actions.has(key)) fail(path, '操作の保存キーが重複しています ' + key);
+      actions.add(key);
+    }
+    if (tagName === 'h1') titles++;
+    if (tagName === 'article') guide = attrs['data-guide-id'];
+    if (attrs.name === 'robots') noindex = attrs.content.includes('noindex');
+    if (tagName === 'img' && !attrs.src) fail(path, '画像のパスが空です');
+    if (attrs.href !== undefined) links.push([path, attrs.href]);
+    if (attrs.src) links.push([path, attrs.src]);
+    if (attrs.property === 'og:image' || attrs.name === 'twitter:image') links.push([path, attrs.content]);
+  });
+  if (titles !== 1) fail(path, 'H1は1件必要です');
+  if (guide && /【要編集】|最初に結論と、操作できる条件を書きます。|\/assets\/thumb-example\.webp/.test(html)) {
+    fail(path, 'テンプレートの仮文または仮画像が残っています');
+  }
+  const utility = /^\/(ja|en)\/(saved|search)\/$/.test(path);
+  if (noindex !== utility || sitemap.includes('<loc>' + origin + path + '</loc>') === utility) {
+    fail(path, '検索対象の設定とサイトマップを確認してください');
+  }
+  if (path.split('/').length === 5) {
+    const [, lang, , slug] = path.split('/');
+    if (!guide || guide !== slug || !articles[lang]?.includes(slug)) fail(path, '記事IDまたは公開設定を確認してください');
+    const other = path.replace(/^\/(ja|en)\//, lang === 'ja' ? '/en/' : '/ja/');
+    if (!files.has(other.slice(1) + 'index.html')) fail(path, '対訳の公開状態・カテゴリを確認してください ' + other);
+  }
+}
+for (const [page, value] of links) {
+  if (!value?.trim()) { fail(page, 'リンクが空です'); continue; }
+  try {
+    const url = new URL(value, origin + page);
+    if (url.origin !== origin) continue;
+    const path = decodeURIComponent(url.pathname).replace(/index\.html$/, '');
+    const key = path.endsWith('/') ? path : path + '/';
+    if (pages.has(key)) {
+      const id = decodeURIComponent(url.hash.slice(1));
+      if (id && !pages.get(key).has(id)) fail(page, '見出しがありません ' + value);
+    } else if (!files.has(path.slice(1)) && !files.has(key.slice(1) + 'index.html')) {
+      fail(page, 'リンク先または画像がありません ' + value);
+    }
+  } catch {
+    fail(page, 'URLの形式を確認してください ' + value);
+  }
+}
+if (!pages.size) throw new Error('公開ページが見つかりません');
+if (problems.size) {
+  for (const problem of problems) console.error(problem);
+  process.exitCode = 1;
+} else {
+  console.log('Checked ' + pages.size + ' pages, ' + links.length + ' references and the sitemap.');
+}

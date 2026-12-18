@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import '../styles/library.css';
+import '../styles/reading.css';
 import Icon from '../components/Icon.astro';
 import { categories, slugs, type Lang } from '../guides';
 interface Props {
@@ -15,6 +16,7 @@ interface Props {
 const { title, description, lang, wide = false, article = false, image } = Astro.props;
 const socialImage = new URL(image || '/assets/hero.webp', Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const noindex = /^\/(ja|en)\/(saved|search)\/?$/.test(Astro.url.pathname);
 const ja = lang === 'ja';
 const base = '/' + lang + '/';
 const other = ja ? 'en' : 'ja';
@@ -54,6 +56,7 @@ const current = (href: string) => Astro.url.pathname === href ? 'page' : href !=
     <link rel="icon" href="/assets/sunset.svg" />
     <title>{title} | GTA6 Labo</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex,follow" />}
     <link rel="canonical" href={canonical} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={socialImage} />

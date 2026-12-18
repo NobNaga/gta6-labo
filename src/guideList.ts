@@ -34,8 +34,11 @@ export function setupGuideList(root: HTMLElement) {
       if (!hit) return false;
       item.score = hit.score;
       const excerpt = item.row.querySelector<HTMLElement>('.excerpt')!;
-      showExcerpt(excerpt, hit.excerpt, terms);
-      item.row.querySelector('a')!.hash = hit.id;
+      const protectedGuide = item.row.hasAttribute('data-spoiler');
+      showExcerpt(excerpt, protectedGuide && terms.length
+        ? (ja ? 'ネタバレを含むため本文は非表示です' : 'Preview hidden to avoid spoilers')
+        : hit.excerpt, terms);
+      item.row.querySelector('a')!.hash = protectedGuide ? '' : hit.id;
       return true;
     });
     if (search) {

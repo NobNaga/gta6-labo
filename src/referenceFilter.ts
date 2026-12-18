@@ -64,6 +64,7 @@ export function setupReference() {
       ? (ja ? '保存した操作はまだありません。「マイ操作早見表」をもう一度押して、一覧の☆から追加してください。' : 'Nothing saved yet. Turn off My controls and select a star to save an action.')
       : noMatch;
     reset.hidden = !input.value && !select.value && !onlySaved;
+    root.dispatchEvent(new Event('rowschange'));
   }
   const params = new URLSearchParams(location.search);
   onlySaved = params.get('saved') === '1';

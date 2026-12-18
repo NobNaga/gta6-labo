@@ -8,7 +8,7 @@ import ArticleBody from '../../../components/ArticleBody.astro';
 import { articleData } from '../../../articleData';
 import { relatedGuides } from '../../../related';
 import { onFoot } from '../../../reference';
-import { languages, categories, guides, guideUrl } from '../../../guides';
+import { languages, categories, guides, guideUrl, hasSpoilers } from '../../../guides';
 
 export async function getStaticPaths() {
   const posts = (await Promise.all(languages.map(guides))).flat();
@@ -20,6 +20,10 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { data, collection: lang } = post;
 const ja = lang === 'ja';
+const protectedGuide = hasSpoilers(post);
+const Body = protectedGuide ? 'details' : 'div';
+const review = data.review;
+const checked = review?.date.toISOString().slice(0, 10);
 const other = ja ? 'en' : 'ja';
 const translation = (await guides(other)).find(p => p.id === post.id);
 const alternate = translation ? guideUrl(translation) : `/${other}/`;
@@ -62,30 +66,49 @@ const tocTitle = ja ? '目次' : 'On this page';
       </button>}
       {(controls || data.category === 'howto') && <a href={`/${lang}/controls/`}><Icon name="howto" size={18}/>{ja ? '操作早見表' : 'Controls reference'}</a>}
     </div>
-    <div class="reading">
-      <aside>
-        {data.image && <img class="article-hero" src={data.image} alt="" />}
-        {toc.length > 1 && <nav class="toc" aria-label={tocTitle}>
-          <strong><Icon name="list"/>{tocTitle}</strong>
-          <ol>{toc.map(h => <li><a href={'#' + h.slug}>{h.text}</a></li>)}</ol>
-        </nav>}
-      </aside>
-      <div class="prose">
-        {controls && <Platform {lang} />}
-        <ArticleBody {toc} {tocTitle} {basic} image={data.image}><Content /></ArticleBody>
-        {data.sources.length > 0 && <div class="sources">
-          <strong>{ja ? '出典' : 'Sources'}</strong>
-          <ul>{data.sources.map(s => <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>)}</ul>
-        </div>}
-        <div class="share">
-          <a href={share.href} target="_blank" rel="noopener" aria-label={shareLabel} title={shareLabel}>
-            {/* X logo from https://about.x.com/en/who-we-are/brand-toolkit */}
-            <svg width="23" height="24" viewBox="0 0 1200 1227" fill="currentColor" aria-hidden="true">
-              <path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z" />
-            </svg>
-          </a>
+    {review && checked && <p class="review-note">
+      <strong>{review.method === 'official'
+        ? (ja ? '公式情報と照合' : 'Checked against official information')
+        : (ja ? '実機で確認' : 'Tested in game')}</strong>
+      <span>{review.scope}</span>
+      {review.platform && <span>{review.platform}</span>}
+      <time datetime={checked}>{checked.replaceAll('-', '.')}</time>
+    </p>}
+    <Body class={protectedGuide ? 'spoiler' : undefined} data-nosnippet={protectedGuide || undefined}>
+      {protectedGuide && <summary>
+        <span class="spoiler-label">{ja ? 'ネタバレ注意' : 'Spoiler warning'}</span>
+        <span class="spoiler-message">{ja ? 'ストーリーの展開を含みます' : 'This guide reveals story details'}</span>
+        <span class="spoiler-action">
+          <span>{ja ? '攻略を見る' : 'Show guide'}</span>
+          <span>{ja ? '攻略を閉じる' : 'Hide guide'}</span>
+          <Icon name="next" size={18} />
+        </span>
+      </summary>}
+      <div class="reading">
+        <aside>
+          {data.image && <img class="article-hero" src={data.image} alt="" />}
+          {toc.length > 1 && <nav class="toc" aria-label={tocTitle}>
+            <strong><Icon name="list"/>{tocTitle}</strong>
+            <ol>{toc.map(h => <li><a href={'#' + h.slug}>{h.text}</a></li>)}</ol>
+          </nav>}
+        </aside>
+        <div class="prose">
+          {controls && <Platform {lang} />}
+          <ArticleBody {toc} {tocTitle} {basic} image={data.image}><Content /></ArticleBody>
+          {data.sources.length > 0 && <div class="sources">
+            <strong>{ja ? '出典' : 'Sources'}</strong>
+            <ul>{data.sources.map(s => <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>)}</ul>
+          </div>}
         </div>
       </div>
+    </Body>
+    <div class="share">
+      <a href={share.href} target="_blank" rel="noopener" aria-label={shareLabel} title={shareLabel}>
+        {/* X logo from https://about.x.com/en/who-we-are/brand-toolkit */}
+        <svg width="23" height="24" viewBox="0 0 1200 1227" fill="currentColor" aria-hidden="true">
+          <path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z" />
+        </svg>
+      </a>
     </div>
   </article>
   {related.length > 0 && <section class="related">
@@ -94,18 +117,6 @@ const tocTitle = ja ? '目次' : 'On this page';
   </section>}
 </Base>
 <script>
-  document.querySelectorAll('.prose table').forEach(table => {
-    const wrap = document.createElement('div');
-    wrap.className = 'table-wrap';
-    const heading = table.previousElementSibling;
-    if (heading?.id) wrap.setAttribute('aria-labelledby', heading.id);
-    else wrap.setAttribute('aria-label', document.documentElement.lang === 'ja' ? '表' : 'Table');
-    wrap.setAttribute('role', 'region');
-    table.before(wrap);
-    wrap.appendChild(table);
-    new ResizeObserver(() => {
-      if (wrap.scrollWidth > wrap.clientWidth) wrap.tabIndex = 0;
-      else wrap.removeAttribute('tabindex');
-    }).observe(wrap);
-  });
+  import { setupTables } from '../../../tables';
+  setupTables('.prose table');
 </script>
