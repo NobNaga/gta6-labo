@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import Cards from '../../../components/Cards.astro';
+import GuideList from '../../../components/GuideList.astro';
 import Icon from '../../../components/Icon.astro';
 import { languages, categories, guides, guideUrl } from '../../../guides';
 
@@ -67,7 +67,7 @@ const tocTitle = ja ? '目次' : 'On this page';
   </article>
   {related.length > 0 && <section class="related">
     <h2>{ja ? '関連記事' : 'Related guides'}</h2>
-    <Cards posts={related} />
+    <GuideList posts={related} {lang} mode="related" />
   </section>}
 </Base>
 <script>

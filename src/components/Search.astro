@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { guides, type Lang } from '../guides';
 import SearchField from './SearchField.astro';
-import Cards from './Cards.astro';
+import GuideList from './GuideList.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ja = lang === 'ja';
@@ -12,34 +12,5 @@ const title = ja ? '記事検索' : 'Search guides';
 <Base {lang} {title} description={title} wide>
   <h1 class="heading">{title}</h1>
   <SearchField {lang} />
-  <h2 class="result-count" aria-live="polite">{ja ? 'すべての記事' : 'All guides'}</h2>
-  <p id="empty" hidden>{ja ? '別のキーワードをお試しください。' : 'Try another keyword.'}</p>
-  <Cards {posts} searchable />
+  <GuideList {posts} {lang} mode="search" />
 </Base>
-<script>
-  const input = document.querySelector<HTMLInputElement>('input[name=q]')!;
-  const cards = document.querySelectorAll<HTMLElement>('.card');
-  const count = document.querySelector<HTMLElement>('.result-count')!;
-  const empty = document.getElementById('empty')!;
-  const normalize = (text: string) => text.normalize('NFKC').toLowerCase().trim();
-  const index = [...cards].map(card => ({ card, text: normalize(card.dataset.search ?? '') }));
-  function filter() {
-    const terms = normalize(input.value).split(/\s+/);
-    let total = 0;
-    for (const { card, text } of index) {
-      card.hidden = !terms.every(t => text.includes(t));
-      if (!card.hidden) total++;
-    }
-    count.textContent = document.documentElement.lang === 'ja' ? `検索結果（${total}件）` : `${total} result${total === 1 ? '' : 's'}`;
-    empty.hidden = total !== 0;
-  }
-  input.value = new URLSearchParams(location.search).get('q') ?? '';
-  filter();
-  input.addEventListener('input', () => {
-    filter();
-    const url = new URL(location.href);
-    if (input.value) url.searchParams.set('q', input.value);
-    else url.searchParams.delete('q');
-    history.replaceState(null, '', url);
-  });
-</script>

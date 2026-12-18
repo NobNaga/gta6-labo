@@ -1,0 +1,79 @@
+---
+import Icon from './Icon.astro';
+import { categories, slugs, guideUrl, type Guide, type Lang } from '../guides';
+
+interface Props {
+  posts: Guide[];
+  lang: Lang;
+  mode: 'home' | 'category' | 'search' | 'related';
+}
+const { posts, lang, mode } = Astro.props;
+const ja = lang === 'ja';
+const home = mode === 'home';
+const search = mode === 'search';
+const related = mode === 'related';
+const mixed = home || search;
+const available = slugs.filter(s => posts.some(p => p.data.category === s));
+const label = ja ? {
+  all: '全カテゴリ', filter: 'カテゴリで絞り込む', images: '画像表示', results: '検索結果',
+  more: 'もっと見る', prev: '前へ', next: '次へ', pages: '記事一覧のページ',
+  empty: '一致する記事がありません。別のキーワードをお試しください。'
+} : {
+  all: 'All categories', filter: 'Filter by category', images: 'Images', results: 'Results',
+  more: 'Show more', prev: 'Previous', next: 'Next', pages: 'Guide pages',
+  empty: 'No matches. Try another keyword.'
+};
+---
+<div class="guide-list" data-mode={mode} tabindex="-1">
+  {!related && <div class="list-tools">
+    {home && <h2>{ja ? '最新記事' : 'Latest guides'}</h2>}
+    {search && <h2>{label.results}</h2>}
+    <span class="list-count" aria-live="polite" aria-atomic="true">{ja ? `全${posts.length}件` : `${posts.length} guides`}</span>
+    <div class="list-actions" hidden>
+      {home && <select aria-label={label.filter}>
+        <option value="">{label.all}</option>
+        {available.map(s => <option value={s}>{categories[s][lang]}</option>)}
+      </select>}
+      {posts.some(p => p.data.image) && <button type="button" class="image-toggle" role="switch" aria-checked="false">
+        {label.images}<span aria-hidden="true"></span>
+      </button>}
+    </div>
+  </div>}
+  {search && <p class="empty" hidden>{label.empty}</p>}
+  <ul class="guide-rows" role="list">
+    {posts.map(post => {
+      const { data } = post;
+      const category = categories[data.category][lang];
+      const date = data.pubDate.toISOString().slice(0, 10);
+      // Keep the article heading intact. Only shorten the repeated prefix and subtitle in indexes.
+      const title = data.title.replace(ja ? /^GTA6の(?=.+)/ : /^GTA (?:6|VI) (?=.+)/, '');
+      const split = title.search(ja ? /｜/ : / \| |: /);
+      const short = split > 0 ? title.slice(0, split) : title;
+      return (
+        <li data-category={data.category}
+          data-search={search ? [data.category, category, data.title, data.description].join(' ') : undefined}>
+          <a class="guide-link" href={guideUrl(post)} title={data.title}>
+            {mixed && <span class="guide-category">{category}</span>}
+            {!related && data.image && <template><img width="64" height="48" alt="" loading="lazy" src={data.image} /></template>}
+            <span class="guide-title">
+              {data.draft && (ja ? '【下書き】' : '[Draft] ')}{short}{split > 0 && <span class="subtitle">{title.slice(split)}</span>}
+            </span>
+            {!related && <time datetime={date}>{date.replaceAll('-', '.')}</time>}
+            <Icon name="next" size={17} />
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+  {home && <button class="more" type="button" hidden>{label.more} <span></span><Icon name="next" size={16}/></button>}
+  {!home && !related && <nav class="pager" aria-label={label.pages} hidden>
+    <button type="button" value="-1">{label.prev}</button>
+    <span></span>
+    <button type="button" value="1">{label.next}</button>
+  </nav>}
+</div>
+
+<script>
+  import { setupGuideList } from '../guideList';
+  document.querySelectorAll<HTMLElement>('.guide-list:not([data-mode=related])').forEach(setupGuideList);
+</script>

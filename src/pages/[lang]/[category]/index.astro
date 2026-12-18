@@ -1,6 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import Cards from '../../../components/Cards.astro';
+import GuideList from '../../../components/GuideList.astro';
 import Icon from '../../../components/Icon.astro';
 import { categories, guides, languages, slugs } from '../../../guides';
 
@@ -19,7 +19,7 @@ const title = categories[category][lang];
     <a href={`/${lang}/`}>{ja ? 'ホーム' : 'Home'}</a><Icon name="next" size={15}/>{title}
   </nav>
   <h1 class="heading">{title}</h1>
-  {posts.length ? <Cards {posts} topLevel /> : (
+  {posts.length ? <GuideList {posts} {lang} mode="category" /> : (
     <div class="empty">
       <p>{ja ? 'このカテゴリの記事は準備中です。' : 'Guides in this category are coming soon.'}</p>
       <a href={`/${lang}/`}>{ja ? '最新記事を見る' : 'Browse the latest guides'}</a>
