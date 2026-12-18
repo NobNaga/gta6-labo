@@ -26,6 +26,16 @@ const cats = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | GTA6 Labo</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, 'https://gta6labo.com').href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "GTA6 Labo",
+      "url": "https://gta6labo.com/",
+      "inLanguage": ["ja", "en"],
+      "description": description
+    })} />
     <meta property="og:title" content={title + ' | GTA6 Labo'} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="https://gta6labo.com/assets/hero.webp" />

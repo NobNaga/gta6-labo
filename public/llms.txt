@@ -1,0 +1,15 @@
+# GTA6 Labo
+
+> Unofficial fan-made Grand Theft Auto VI (GTA6) guide hub in Japanese and English. It curates controls, settings, basics, missions, systems and collectibles information, rewritten in original wording with sources cited on every article. Not affiliated with Rockstar Games or Take-Two Interactive.
+
+## Main sections
+
+- [操作方法・設定 (Japanese)](https://gta6labo.com/ja/howto/): Controls and recommended settings
+- [Controls & Settings (English)](https://gta6labo.com/en/howto/): Controls and recommended settings
+- [基本情報 (Japanese)](https://gta6labo.com/ja/basics/): Release info, editions, platforms
+- [Basics (English)](https://gta6labo.com/en/basics/): Release info, editions, platforms
+
+## Notes
+
+- Every article lists its information sources at the bottom.
+- Japanese is the primary language; English pages are translations of the same content.

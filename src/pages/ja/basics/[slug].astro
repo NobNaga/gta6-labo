@@ -12,6 +12,18 @@ const lang = 'ja';
 const srcLabel = lang === 'ja' ? '出典' : 'Sources';
 ---
 <Base title={post.data.title} description={post.data.description} lang={lang}>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": post.data.title,
+    "description": post.data.description,
+    "datePublished": post.data.pubDate.toISOString(),
+    "dateModified": (post.data.updatedDate ?? post.data.pubDate).toISOString(),
+    "inLanguage": lang,
+    "image": post.data.image ? 'https://gta6labo.com' + post.data.image : undefined,
+    "author": { "@type": "Organization", "name": "GTA6 Labo" },
+    "publisher": { "@type": "Organization", "name": "GTA6 Labo" }
+  })} />
   <h1>{post.data.title}</h1>
   <p class="meta">{post.data.pubDate.toISOString().slice(0,10)}</p>
   {post.data.image && <img class="article-hero" src={post.data.image} alt="" />}
