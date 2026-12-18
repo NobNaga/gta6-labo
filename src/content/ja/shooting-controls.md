@@ -2,6 +2,7 @@
 title: "GTA6の射撃操作まとめ｜武器ホイール・肩越し視点・車内射撃のボタン"
 description: "GTA6の射撃はL2で狙ってR2で撃つだけではありません。武器ホイールの開き方、肩の切り替え、スコープのズーム、車の中から撃つときのボタンの違いまで、PS5とXboxのデフォルト操作でまとめます。"
 pubDate: 2026-12-19
+image: /assets/thumb-shooting-controls.webp
 category: howto
 sources: []
 draft: false

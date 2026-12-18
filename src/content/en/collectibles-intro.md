@@ -1,0 +1,42 @@
+---
+title: "GTA 6 Collectibles Overview | Every Type, Totals and What 100% Actually Needs"
+description: "GTA 6 hides cards, WAiNK scans, underwater discoveries, meditation spots and much more across Leonida. The good news: 100% completion only asks for a share of most sets. Here is every type, its total and its requirement."
+pubDate: 2026-12-19
+image: /assets/thumb-collectibles-intro.webp
+category: collectibles
+sources: []
+draft: false
+---
+
+The short version: GTA 6 has a huge number of collectible types, but **100% completion reportedly only requires part of most sets**. Studying 100 of 255 animals is enough, and 300 of 397 stunts is the target. You can check everything at any time under Progress in the pause menu.
+
+## The main collectibles and their requirements
+
+| Collectible | Reported total | Reported requirement for 100% |
+| --- | --- | --- |
+| Collectible cards | 480 cards in 18 sets | Complete 15 sets |
+| WAiNK scans (landmarks, curiosities, sculptures and more) | About 108 | 100 scans |
+| Underwater discoveries | 33 | All 33 |
+| Kenton's treasure sets (shipwrecks) | 7 sets | 5 sets |
+| Animals studied | 255 species | 100 species |
+| Vehicles scanned | 277 models | 200 models |
+| Stunts | 397 | 300 |
+| Magazines, books and comics | 34 | 30 |
+| Meditation spots | 18 | 15 |
+| Cocaine flamingos | 125 | 100 |
+| Bret's Target Decks | 15 hunts | All 15 |
+
+Counts vary slightly between guides and may shift with updates, so treat these numbers as a guide rather than gospel.
+
+## How to make steady progress
+
+- **Scan as you go.** Whenever you see a new vehicle or landmark, pull out your phone and scan it. Vehicle and WAiNK counts fill up almost on their own.
+- **Keep binoculars handy.** Animals count when studied, no kill needed. City dogs and cats count by breed, so easy entries are everywhere from the start.
+- **Save the underwater set for later.** The underwater discoveries are one of the few sets required in full. Wait until you have scuba gear and a metal detector from the relevant mission before committing to them.
+- **Do not panic about missables.** Everything the 100% checklist needs reportedly stays available in free roam after the story. Push the plot forward first if you prefer.
+
+## When it does not work
+
+- If you cannot find your progress, open the pause menu, then Map, then Progress and the Collections sections. Each type shows how many you still need.
+- If a scan will not register, change your distance and angle. Small targets often need you to stand closer.
+- Some cards and reads sit in early areas. Coming back after later chapters, when you have faster ways to travel, makes cleanup far less tedious.

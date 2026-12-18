@@ -2,6 +2,7 @@
 title: "GTA6の泳ぎ方と潜水まとめ｜ボート操作とスキューバ装備の使い方"
 description: "GTA6では泳ぐだけでなく潜水もできます。R1で潜り、×で浮上する基本操作から、スキューバ装備の入手と酸素の管理、ボートの操作まで、PS5とXboxのデフォルト操作でまとめます。"
 pubDate: 2026-12-19
+image: /assets/thumb-swimming-and-boats.webp
 category: howto
 sources: []
 draft: false
