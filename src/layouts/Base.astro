@@ -179,6 +179,15 @@ const cats = [
       .article-hero { max-height: none !important; object-fit: initial; }
       .card a:visited { color: var(--text); }
       .meta .badge { margin-right: 8px; }
+
+      /* fit whole image inside the screen, no cropping, no overflow */
+      .hero img { max-height: 46vh; object-fit: contain !important; background: #0a0414; }
+      .thumb { max-height: 34vh; object-fit: contain !important; background: #0a0414; }
+      .article-hero { max-height: 52vh; object-fit: contain !important; background: #0a0414; }
+      @media (max-width: 640px) {
+        .thumb { max-height: 30vh; }
+        .article-hero { max-height: 44vh; }
+      }
     </style>
   </head>
   <body>
