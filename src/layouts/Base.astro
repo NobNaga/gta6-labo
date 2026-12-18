@@ -161,7 +161,7 @@ const cats = [
     <header>
       <div class="wrap">
         <div class="site-title"><a href={base + '/'}>GTA6 <span class="accent">Labo</span></a>
-          <span class="lang-switch"><a class="x-link" href="https://x.com/osuofosu2k" target="_blank" rel="noopener">𝕏 @osuofosu2k</a> · {lang === 'ja' ? <a href="/en/">English</a> : <a href="/ja/">日本語</a>}</span>
+          <span class="lang-switch">{lang === 'ja' ? <a href="/en/">English</a> : <a href="/ja/">日本語</a>}</span>
         </div>
         <nav>
           {cats.map(c => <a href={`${base}/${c.slug}/`}>{c.label}</a>)}

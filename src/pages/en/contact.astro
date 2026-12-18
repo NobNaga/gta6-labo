@@ -3,12 +3,10 @@ import Base from '../../layouts/Base.astro';
 import { marked } from 'marked';
 const html = marked.parse(`# Contact
 
-For corrections or requests about our articles, please reach out via reply or DM on X (formerly Twitter).
+This site is run anonymously and we do not publish a direct contact address.
 
-- X: [@osuofosu2k](https://x.com/osuofosu2k)
-
-We review all messages and update articles when needed. Please note we may not be able to reply to every message.`);
+If you spot an error, we review the article content and correct it when needed. Articles are also reviewed periodically.`);
 ---
-<Base title="Contact" description="How to contact us." lang="en">
+<Base title="Contact" description="About contacting us." lang="en">
   <article set:html={html} />
 </Base>

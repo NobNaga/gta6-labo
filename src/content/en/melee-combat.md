@@ -4,9 +4,7 @@ description: "GTA 6 fistfights are more than mashing Square. Grab throws change 
 pubDate: 2026-12-19
 image: /assets/thumb-melee.webp
 category: howto
-sources:
-  - label: "osuofosu on X: GTA6 melee cheat sheet (Japanese)"
-    url: "https://x.com/osuofosu2k/status/2127891102103662738"
+sources: []
 draft: false
 ---
 
@@ -41,4 +39,4 @@ Lucia also starts from a front grab with R2 held; the stick direction picks the 
 - Down-diagonal + Square: leg sweep
 - After a sweep, choose your follow-up: down + Square to take the arm, or release the stick and mash Square for strikes
 
-Learn the grab into directional throw first and every street fight opens up. A one-page cheat sheet version is posted on X for checking mid-game.
+Learn the grab into directional throw first and every street fight opens up.
