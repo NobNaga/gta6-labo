@@ -29,7 +29,7 @@ share.searchParams.set('hashtags', 'GTA6,GTAⅥ');
 const date = (data.updatedDate ?? data.pubDate).toISOString().slice(0, 10);
 const tocTitle = ja ? '目次' : 'On this page';
 ---
-<Base title={data.title} description={data.description} {lang} {alternate} wide>
+<Base title={data.title} description={data.description} image={data.image} {lang} {alternate} article wide>
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "Article",
