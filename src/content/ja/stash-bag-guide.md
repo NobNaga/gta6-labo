@@ -2,7 +2,6 @@
 title: "GTA6のスタッシュバッグ活用ガイド｜保管・売却の最適手順"
 description: "強盗で集めた盗品を入れるスタッシュバッグの仕組みを解説します。持ち運びの上限、車のトランクへの保管、買い取り業者への売却手順、失う条件まで、正攻法の手順をまとめます。"
 pubDate: 2026-12-19
-image: /assets/thumb-stash-bag-guide.webp
 category: system
 related: [money-making, wanted-escape]
 sources: []

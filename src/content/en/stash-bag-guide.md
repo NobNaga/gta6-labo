@@ -2,7 +2,6 @@
 title: "GTA6 Stash Bag Guide | How to Store and Sell Loot the Safe Way"
 description: "How the stash bag works in GTA6: it holds loot from robberies and is worth nothing until a fence buys it. Carry limits, trunk storage, the best selling routine, and what makes you lose a bag."
 pubDate: 2026-12-19
-image: /assets/thumb-stash-bag-guide.webp
 category: system
 related: [money-making, wanted-escape]
 sources: []
