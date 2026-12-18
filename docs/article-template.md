@@ -5,6 +5,8 @@ pubDate: 2026-12-19
 category: howto
 # updatedDate: 2026-12-20
 # image: /assets/thumb-example.webp
+# 専用画像なしなら image 行を省略。共通画像が自動で付きます。
+# 専用画像は public/assets/ に実ファイルを登録し、GitHub上で表示を確認。Base64文字列のまま保存しません。
 # sources は任意。直接引用を除き、参考リンクが不要ならこの行も削除できます。
 # spoiler: true  # missions は既定で有効。ほかのカテゴリで展開を伏せたいときだけ追加します。
 draft: true

@@ -1,6 +1,10 @@
 // Run on the actual static output before Cloudflare publishes it. No network access needed.
 import { readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'parse5';
+import sharp from 'sharp';
+
+// The fallback must work even if every published article currently has its own image.
+await sharp('dist/assets/guide-default.webp').raw().toBuffer();
 
 const read = path => readFileSync('dist/' + path, 'utf8');
 const files = new Set(readdirSync('dist', { recursive: true, withFileTypes: true })

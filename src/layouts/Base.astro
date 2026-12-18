@@ -3,7 +3,7 @@ import '../styles/site.css';
 import '../styles/library.css';
 import '../styles/reading.css';
 import Icon from '../components/Icon.astro';
-import { categories, slugs, type Lang } from '../guides';
+import { categories, defaultGuideImage, slugs, type Lang } from '../guides';
 interface Props {
   title: string;
   description: string;
@@ -41,6 +41,13 @@ const current = (href: string) => Astro.url.pathname === href ? 'page' : href !=
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
+    <script define:vars={{ defaultGuideImage }}>
+      document.addEventListener('error', event => {
+        const img = event.target;
+        if (img instanceof HTMLImageElement && img.matches('.article-hero, .mobile-toc img, .guide-link img')
+          && img.getAttribute('src') !== defaultGuideImage) img.src = defaultGuideImage;
+      }, true);
+    </script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JHHY98BYVG"></script>
     <script is:inline>

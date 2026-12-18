@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { existsSync } from 'node:fs';
+import sharp from 'sharp';
 
 export const languages = ['ja', 'en'] as const;
 export type Lang = typeof languages[number];
@@ -19,17 +19,25 @@ export function hasSpoilers(post: Guide) {
   return post.data.spoiler ?? post.data.category === 'missions';
 }
 
-const warned = new Set<string>();
-function publicGuide(post: Guide): Guide {
-  // Editors sometimes commit Markdown before the optional thumbnail. Recheck on each build.
-  const image = post.data.image;
-  if (image?.startsWith('/assets/') && !existsSync('public' + image)) {
-    if (!warned.has(image)) {
-      console.warn('[thumbnail] ' + image + ' が未登録です。記事の画像を省略し、共有には共通画像を使用します。');
-      warned.add(image);
-    }
-    post = { ...post, data: { ...post.data, image: undefined } };
-  }
+export const defaultGuideImage = '/assets/guide-default.webp';
+const images = new Map<string, Promise<string>>();
+function guideImage(src?: string) {
+  if (!src) return defaultGuideImage;
+  if (!src.startsWith('/assets/')) return src;
+  // Decode each file once per build. A text file containing Base64 can have a .webp extension.
+  const cached = images.get(src);
+  if (cached && !import.meta.env.DEV) return cached;
+  const checked = sharp('public' + src).raw().toBuffer().then(() => src).catch(() => {
+    console.warn('[thumbnail] ' + src + ' が未登録か画像として読み込めません。共通画像を使用します。');
+    return defaultGuideImage;
+  });
+  images.set(src, checked);
+  return checked;
+}
+
+async function publicGuide(post: Guide): Promise<Guide> {
+  const image = await guideImage(post.data.image);
+  post = { ...post, data: { ...post.data, image } };
   // Keep story details out of titles, link tooltips, saved lists and share text.
   if (!hasSpoilers(post)) return post;
   const title = post.data.title.split(/｜| \| /)[0].trim();
@@ -41,8 +49,8 @@ function publicGuide(post: Guide): Guide {
 
 export async function guides(lang: Lang) {
   const preview = import.meta.env.DEV && import.meta.env.MODE === 'development';
-  return (await getCollection(lang)).filter(p => preview || !p.data.draft)
-    .map(publicGuide)
+  const posts = (await getCollection(lang)).filter(p => preview || !p.data.draft);
+  return (await Promise.all(posts.map(publicGuide)))
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id));
 }
 export const guideUrl = (p: Guide) => `/${p.collection}/${p.data.category}/${p.id}/`;
