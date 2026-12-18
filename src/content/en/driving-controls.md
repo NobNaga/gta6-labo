@@ -4,11 +4,7 @@ description: "Every GTA 6 vehicle control in one place. The handbrake moved to C
 pubDate: 2026-12-19
 image: /assets/thumb-driving.webp
 category: howto
-sources:
-  - label: "GTA Top Driving Tips"
-    url: "https://gta-top.com/en/guides/gta-6-driving-tips"
-  - label: "GTADB Driving tips"
-    url: "https://gtadb.io/gta-6/guides/driving-tips"
+sources: []
 draft: false
 ---
 

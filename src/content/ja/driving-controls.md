@@ -4,13 +4,7 @@ description: "GTA6の車両操作をまとめた。ハンドブレーキは×ボ
 pubDate: 2026-12-19
 image: /assets/thumb-driving.webp
 category: howto
-sources:
-  - label: "GTA6 Land 操作一覧"
-    url: "https://gta6land.com/ja/guides/gta-6-controls"
-  - label: "GTA Top Driving Tips"
-    url: "https://gta-top.com/en/guides/gta-6-driving-tips"
-  - label: "GTADB Driving tips"
-    url: "https://gtadb.io/gta-6/guides/driving-tips"
+sources: []
 draft: false
 ---
 

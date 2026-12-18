@@ -4,7 +4,7 @@ description: "GTA6（Grand Theft Auto VI）の発売日、対応機種、価格�
 pubDate: 2026-12-19
 image: /assets/thumb-basics.webp
 category: basics
-sources:
+sources: []
   - label: "Rockstar Games 公式サイト（GTA VI）"
     url: "https://www.rockstargames.com/VI"
 ---

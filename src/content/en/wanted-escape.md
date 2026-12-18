@@ -4,9 +4,7 @@ description: "How to clear your wanted level in GTA 6: what the star colors mean
 pubDate: 2026-12-19
 image: /assets/thumb-wanted.webp
 category: system
-sources:
-  - label: "Game8 GTA6 Wanted guide (Japanese)"
-    url: "https://game8.jp/gta6/843904"
+sources: []
 draft: false
 ---
 

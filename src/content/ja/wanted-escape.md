@@ -4,9 +4,7 @@ description: "GTA6の手配度の消し方を解説する。星の色の意味�
 pubDate: 2026-12-19
 image: /assets/thumb-wanted.webp
 category: system
-sources:
-  - label: "ゲームエイト GTA6 手配度の消し方"
-    url: "https://game8.jp/gta6/843904"
+sources: []
 draft: false
 ---
 

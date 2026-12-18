@@ -4,7 +4,7 @@ description: "GTA6の素手格闘は□連打だけではない。つかみか�
 pubDate: 2026-12-19
 image: /assets/thumb-melee.webp
 category: howto
-sources:
+sources: []
   - label: "osuofosu（X）GTA6 素手格闘 早見表"
     url: "https://x.com/osuofosu2k/status/2127891102103662738"
 draft: false

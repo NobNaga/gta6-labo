@@ -4,7 +4,7 @@ description: "GTA 6 fistfights are more than mashing Square. Grab throws change 
 pubDate: 2026-12-19
 image: /assets/thumb-melee.webp
 category: howto
-sources:
+sources: []
   - label: "osuofosu on X: GTA6 melee cheat sheet (Japanese)"
     url: "https://x.com/osuofosu2k/status/2127891102103662738"
 draft: false

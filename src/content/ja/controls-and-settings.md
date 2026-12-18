@@ -4,9 +4,7 @@ description: "GTA6の基本操作（PS5/Xbox）と、最初に見直したいお
 pubDate: 2026-12-19
 image: /assets/thumb-controls.webp
 category: howto
-sources:
-  - label: "GAMEX - GTA6 操作方法とおすすめ設定"
-    url: "https://gamex.jp/gta6/controls"
+sources: []
 ---
 
 ## まず押さえたい操作の変更点

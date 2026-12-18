@@ -4,7 +4,7 @@ description: "A sourced summary of GTA VI's release date, platforms, pricing and
 pubDate: 2026-12-19
 image: /assets/thumb-basics.webp
 category: basics
-sources:
+sources: []
   - label: "Rockstar Games official site (GTA VI)"
     url: "https://www.rockstargames.com/VI"
 ---

@@ -4,9 +4,7 @@ description: "GTA VI's basic controls on PS5 and Xbox, plus the settings worth a
 pubDate: 2026-12-19
 image: /assets/thumb-controls.webp
 category: howto
-sources:
-  - label: "GAMEX - GTA6 Controls and Recommended Settings (Japanese)"
-    url: "https://gamex.jp/gta6/controls"
+sources: []
 ---
 
 ## The big change: how you sprint
