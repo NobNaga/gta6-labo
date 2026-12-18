@@ -117,6 +117,18 @@ const cats = [
         .share a { padding: 9px 18px; }
         .crumbs { font-size: .78rem; word-break: break-all; }
       }
+
+      /* image sizing & readability */
+      .hero img { height: 300px; object-fit: cover; object-position: center; }
+      .thumb { height: 170px; }
+      .article-hero { max-height: 340px; object-fit: cover; }
+      .card p, article p { color: #e9e1f9; }
+      .meta { color: #d3c6f2; }
+      @media (max-width: 640px) {
+        .hero img { height: 180px; }
+        .thumb { height: 130px; }
+        .article-hero { max-height: 220px; }
+      }
     </style>
   </head>
   <body>
