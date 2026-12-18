@@ -1,0 +1,67 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  lang: 'ja' | 'en';
+}
+const { title, description, lang } = Astro.props;
+const t = lang === 'ja'
+  ? { home: 'トップ', howto: '操作方法・設定', basics: '基本情報', missions: 'ミッション', system: 'システム解説', news: 'ニュース', about: 'このサイトについて', unofficial: '当サイトは非公式ファンサイトです。Rockstar Games、Take-Two Interactiveとは関係ありません。' }
+  : { home: 'Home', howto: 'Controls & Settings', basics: 'Basics', missions: 'Missions', system: 'Systems', news: 'News', about: 'About', unofficial: 'This is an unofficial fan site. Not affiliated with Rockstar Games or Take-Two Interactive.' };
+const base = `/${lang}`;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | GTA6 Labo</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" hreflang="ja" href={`/ja/`} />
+    <link rel="alternate" hreflang="en" href={`/en/`} />
+    <style>
+      :root { --bg:#0e0f13; --panel:#171a21; --text:#e8eaf0; --muted:#9aa3b2; --accent:#ffb340; }
+      * { box-sizing: border-box; }
+      body { margin:0; font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN", sans-serif; background:var(--bg); color:var(--text); line-height:1.75; }
+      a { color: var(--accent); }
+      header { background:var(--panel); border-bottom:1px solid #262b36; }
+      .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+      .site-title { font-size: 1.4rem; font-weight: 800; padding: 14px 0 4px; }
+      .site-title a { color: var(--text); text-decoration: none; }
+      nav { display:flex; gap:16px; flex-wrap:wrap; padding: 8px 0 14px; font-size:.95rem; }
+      nav a { color: var(--muted); text-decoration:none; }
+      nav a:hover { color: var(--accent); }
+      main { padding: 24px 0 48px; }
+      h1 { font-size: 1.7rem; line-height:1.4; }
+      h2 { font-size: 1.25rem; margin-top: 2em; border-left: 4px solid var(--accent); padding-left: 10px; }
+      .card { background: var(--panel); border:1px solid #262b36; border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+      .card a { text-decoration: none; font-weight: 700; }
+      .meta { color: var(--muted); font-size: .85rem; }
+      .sources { font-size: .9rem; background: var(--panel); border-radius: 10px; padding: 12px 18px; margin-top: 32px; }
+      footer { border-top:1px solid #262b36; color: var(--muted); font-size:.85rem; padding: 20px 0 40px; }
+      .lang-switch { float: right; font-size:.9rem; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="site-title"><a href={base + '/'}>GTA6 Labo</a>
+          <span class="lang-switch">{lang === 'ja' ? <a href="/en/">English</a> : <a href="/ja/">日本語</a>}</span>
+        </div>
+        <nav>
+          <a href={base + '/'}>{t.home}</a>
+          <a href={base + '/howto/'}>{t.howto}</a>
+          <a href={base + '/basics/'}>{t.basics}</a>
+          <a href={base + '/missions/'}>{t.missions}</a>
+          <a href={base + '/system/'}>{t.system}</a>
+          <a href={base + '/news/'}>{t.news}</a>
+        </nav>
+      </div>
+    </header>
+    <main><div class="wrap"><slot /></div></main>
+    <footer><div class="wrap">
+      <p>{t.unofficial}</p>
+      <p><a href={base + '/about/'}>{t.about}</a></p>
+    </div></footer>
+  </body>
+</html>

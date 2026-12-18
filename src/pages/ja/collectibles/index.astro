@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+const lang = 'ja'; const category = 'collectibles';
+const posts = (await getCollection(lang)).filter(p => !p.data.draft && p.data.category === category)
+  .sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<Base title={category + ' | GTA6 Labo'} description={category} lang={lang}>
+  <h1>{category}</h1>
+  {posts.length === 0 && <p>{lang === 'ja' ? '記事は準備中です。' : 'Articles coming soon.'}</p>}
+  {posts.map(p => (
+    <div class="card">
+      <a href={'/' + lang + '/' + category + '/' + p.id + '/'}>{p.data.title}</a>
+      <div class="meta">{p.data.pubDate.toISOString().slice(0,10)}</div>
+      <p>{p.data.description}</p>
+    </div>
+  ))}
+</Base>

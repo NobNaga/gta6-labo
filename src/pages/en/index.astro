@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const lang = 'en';
+const posts = (await getCollection(lang)).filter(p => !p.data.draft)
+  .sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const title = lang === 'ja' ? 'GTA6攻略まとめ - GTA6 Labo' : 'GTA VI Guide Hub - GTA6 Labo';
+const desc = lang === 'ja' ? 'GTA6の操作方法・設定・攻略情報を、出典を確認して分かりやすくまとめる非公式ファンサイトです。' : 'An unofficial fan hub curating GTA VI controls, settings and guide info with verified sources.';
+const latest = lang === 'ja' ? '最新記事' : 'Latest articles';
+---
+<Base title={title} description={desc} lang={lang}>
+  <h1>{lang === 'ja' ? 'GTA6攻略まとめ' : 'GTA VI Guide Hub'}</h1>
+  <p>{desc}</p>
+  <h2>{latest}</h2>
+  {posts.map(p => (
+    <div class="card">
+      <a href={'/' + lang + '/' + p.data.category + '/' + p.id + '/'}>{p.data.title}</a>
+      <div class="meta">{p.data.pubDate.toISOString().slice(0,10)} / {p.data.category}</div>
+      <p>{p.data.description}</p>
+    </div>
+  ))}
+</Base>

@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+const lang = 'ja';
+---
+<Base title="About | GTA6 Labo" description="About GTA6 Labo" lang={lang}>
+  <h1>{lang === 'ja' ? 'このサイトについて' : 'About this site'}</h1>
+  <p>{lang === 'ja'
+    ? 'GTA6 Laboは、Grand Theft Auto VIの攻略情報を扱う非公式ファンサイトです。インターネット上の記事や公式発表、SNSの情報を集め、事実を確認したうえで独自の言葉でまとめています。文章や画像の転載は行わず、出典を明示します。'
+    : 'GTA6 Labo is an unofficial fan site covering Grand Theft Auto VI. We gather information from articles, official announcements and social media, verify the facts, and rewrite everything in our own words with sources cited. We do not copy text or images from other sites.'}</p>
+</Base>

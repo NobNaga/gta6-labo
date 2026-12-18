@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+export async function getStaticPaths() {
+  const lang = 'en'; const category = 'collectibles';
+  const posts = (await getCollection(lang)).filter(p => p.data.category === category);
+  return posts.map(p => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const lang = 'en';
+const srcLabel = lang === 'ja' ? '出典' : 'Sources';
+---
+<Base title={post.data.title} description={post.data.description} lang={lang}>
+  <h1>{post.data.title}</h1>
+  <p class="meta">{post.data.pubDate.toISOString().slice(0,10)}</p>
+  <Content />
+  {post.data.sources.length > 0 && (
+    <div class="sources"><strong>{srcLabel}</strong><ul>
+      {post.data.sources.map(s => <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>)}
+    </ul></div>
+  )}
+</Base>
