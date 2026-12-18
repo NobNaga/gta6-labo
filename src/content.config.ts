@@ -16,6 +16,7 @@ const schema = z.object({
     method: z.enum(['official', 'playtest']),
     date: z.coerce.date(),
     scope: z.string().trim().min(1),
+    version: z.string().trim().min(1).optional(),
     platform: z.enum(['PS5', 'Xbox Series X|S', 'PS5 + Xbox Series X|S']).optional(),
   }).refine(r => r.method !== 'playtest' || !!r.platform, '実機で確認した機種を指定してください').optional(),
   spoiler: z.boolean().optional(),

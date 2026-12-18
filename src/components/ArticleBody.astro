@@ -25,8 +25,10 @@ const showToc = toc.length > 1 && split > 0;
   <tbody>{basic.rows.map(row => <tr>{row.map(cell => <td>{cell}</td>)}</tr>)}</tbody>
 </table>}
 {showToc && <details class="mobile-toc">
-  <summary>{tocTitle}<span>{toc.length}</span></summary>
-  <nav aria-label={tocTitle}><ol>{toc.map(h => <li><a href={'#' + h.slug}>{h.text}</a></li>)}</ol></nav>
-  {image && <img src={image} alt="" loading="lazy" />}
+  <summary>{tocTitle === 'On this page' ? 'Contents' : tocTitle}<span>{toc.length}</span></summary>
+  <nav aria-label={tocTitle}>
+    <ol>{toc.map(h => <li><a href={'#' + h.slug}>{h.text}</a></li>)}</ol>
+    {image && <img src={image} alt="" loading="lazy" />}
+  </nav>
 </details>}
 <Fragment set:html={html.slice(split)} />

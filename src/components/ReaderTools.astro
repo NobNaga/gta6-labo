@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import '../styles/reader.css';
+import type { Lang } from '../guides';
+interface Props { lang: Lang }
+const ja = Astro.props.lang === 'ja';
+const find = ja ? '記事内検索' : 'Find in article';
+const size = ja ? '文字サイズ' : 'Text size';
+---
+<div class="reader-tabs" hidden>
+  <details class="find-in">
+    <summary><Icon name="search" size={17}/>{ja ? find : 'Find'}</summary>
+    <div class="find-panel">
+      <input type="search" aria-label={find} placeholder={ja ? 'キーワード' : 'Find text'} />
+      <output aria-live="polite"></output>
+      <button type="button" aria-label={ja ? '前の一致' : 'Previous match'} value="-1"><Icon name="next" size={17}/></button>
+      <button type="button" aria-label={ja ? '次の一致' : 'Next match'} value="1"><Icon name="next" size={17}/></button>
+      <button type="button" aria-label={ja ? '検索を閉じる' : 'Close search'} value="close"><Icon name="close" size={17}/></button>
+    </div>
+  </details>
+  <details class="type-size">
+    <summary><Icon name="font" size={18}/>{size}</summary>
+    <div class="size-panel" role="group" aria-label={size}>
+      {['small','normal','large'].map((key,i) => <button type="button" value={key}>
+        {(ja ? ['小','標準','大'] : ['Small','Default','Large'])[i]}
+      </button>)}
+    </div>
+  </details>
+</div>
+<script>
+  import { setupReader } from '../reader';
+  setupReader();
+</script>
