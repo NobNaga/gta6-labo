@@ -1,6 +1,7 @@
 ---
 title: "GTA6のトロフィー一覧｜全55個の条件と取り逃し注意"
 description: "GTA6のトロフィーはPS5で全55個（プラチナ1、ゴールド2、シルバー6、ブロンズ46）です。全トロフィーの名称、グレード、獲得条件と、取り逃しに注意したいトロフィーをまとめます。Xboxでは同じ内容が実績になります。"
+image: /assets/thumb-trophy-list.webp
 pubDate: 2026-12-19T23:55:00+09:00
 category: basics
 related: [beginner-tips, collectibles-intro, mission-chapter1-list]
