@@ -1,7 +1,7 @@
 ---
 title: "GTA6 Hidden Controls: Flip a Car, Auto-Drive and Leave the Engine Running [PS5/Xbox]"
 description: "GTA6 has plenty of controls the game never explains. Flip an overturned car, get out with the engine running, and use cinematic auto-drive, all in one PS5 and Xbox cheat sheet."
-pubDate: 2026-12-19
+pubDate: 2026-12-19T09:06:00+09:00
 category: howto
 related: [driving-controls, controls-and-settings, shooting-controls]
 sources: []

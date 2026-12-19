@@ -1,7 +1,7 @@
 ---
 title: "GTA6 Money Methods Ranked by Dollars Per Minute (Early Game, Chapters 1-2)"
 description: "Early-game money methods in GTA6 ranked by dollars per minute: the Apollo warehouse, the parrot job, selling cars to Moses, store robberies and more. Figures are reported estimates."
-pubDate: 2026-12-19
+pubDate: 2026-12-19T09:05:00+09:00
 category: basics
 related: [money-making, stash-bag-guide]
 sources: []

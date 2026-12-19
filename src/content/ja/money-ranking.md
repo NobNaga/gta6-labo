@@ -1,7 +1,7 @@
 ---
 title: "GTA6のお金稼ぎ効率ランキング｜序盤を分速で比べる"
 description: "GTA6の序盤の稼ぎ方を「分速」で順位付けします。アポロ倉庫、オウム、モーゼスへの車売却、店舗強盗などを、1回あたりの金額と所要時間から比べます。数値は報道ベースの目安です。"
-pubDate: 2026-12-19
+pubDate: 2026-12-19T09:05:00+09:00
 category: basics
 related: [money-making, stash-bag-guide]
 sources: []
