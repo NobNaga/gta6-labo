@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 288" width="480" height="288">
+  <defs>
+    <radialGradient id="a"><stop stop-color="#bf9bff" stop-opacity=".29"/><stop offset="1" stop-color="#0c0e1b"/></radialGradient>
+    <pattern id="b" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" stroke="#bf9bff" opacity=".16" fill="none"/></pattern>
+  </defs>
+  <path fill="#101324" d="M0 0h480v288H0z"/>
+  <path fill="url(#a)" d="M0 0h480v288H0z"/>
+  <path fill="url(#b)" d="M0 0h480v288H0z"/>
+  <g stroke="#bf9bff" fill="none">
+    <circle cx="240" cy="144" r="111" opacity=".6" stroke-dasharray="1 6" stroke-width="4"/>
+    <path d="M10 144h120m220 0h120M240 0v36m0 216v36" opacity=".44" stroke-width="2"/>
+    <circle cx="240" cy="144" r="96" fill="#101423" fill-opacity=".7"/>
+    <path d="M3 6l5 6-5 6m6-12 5 6-5 6m6-12 5 6-5 6" transform="translate(168 72) scale(6)" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

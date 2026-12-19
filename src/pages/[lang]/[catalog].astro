@@ -1,0 +1,115 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import CatalogImage from '../../components/CatalogImage.astro';
+import { languages } from '../../guides';
+import { catalog as getCatalog, type Catalog } from '../../catalog';
+import '../../styles/catalog.css';
+export function getStaticPaths() {
+  return languages.flatMap(lang => (['vehicles','weapons'] as Catalog[]).map(catalog =>
+    ({ params: { lang, catalog }, props: { lang, catalog } })));
+}
+const { lang, catalog } = Astro.props;
+const cars = catalog === 'vehicles';
+const ja = lang === 'ja';
+const { fields, categories, items } = await getCatalog(catalog,lang);
+const title = cars ? (ja ? '車両図鑑' : 'Vehicles') : (ja ? '武器図鑑' : 'Weapons');
+const other = cars ? 'weapons' : 'vehicles';
+const otherText = cars ? (ja ? '武器図鑑' : 'Weapons') : (ja ? '車両図鑑' : 'Vehicles');
+const description = cars ? (ja ? 'GTA6の乗り物を種類別に検索。速度・加速・路面ごとの扱いやすさを比較できます。' : 'Browse selected GTA VI vehicles by class and compare speed, acceleration and handling.')
+  : (ja ? 'GTA6の武器を種類別に検索。威力・射程・価格などを比較できます。' : 'Browse selected GTA VI weapons and compare damage, range and price.');
+const search = cars ? (ja ? '車名・メーカー' : 'Vehicle name') : (ja ? '武器名で検索' : 'Weapon name');
+const picture = ja ? '図鑑' : 'Grid';
+const list = ja ? 'リスト' : 'List';
+const compare = ja ? '比較' : 'Compare';
+const saved = ja ? 'お気に入り' : 'Favorites';
+const location = cars ? (ja ? '出現場所の例' : 'Where to look') : (ja ? '入手先の例' : 'Where to find');
+---
+<Base {lang} {title} {description} wide image="/assets/guide-default.webp">
+  <nav class="crumbs" aria-label={ja ? 'パンくず' : 'Breadcrumb'}>
+    <a href={`/${lang}/`}>{ja ? 'ホーム' : 'Home'}</a><Icon name="next" size={15}/>{title}
+  </nav>
+  <div class="catalog" data-kind={catalog} data-view="list">
+    <div class="catalog-top">
+      <h1 class="heading">{title}</h1>
+      <a href={`/${lang}/${other}/`}>{otherText}<Icon name="next" size={17}/></a>
+    </div>
+    <div class="catalog-filters" hidden>
+      <div class="cat-strip" role="group" aria-label={ja ? '種類' : 'Category'}>
+        <button data-group="" type="button"><Icon name="grid" size={26}/>{ja ? 'すべて' : 'All'}</button>
+        {categories.map(g => <button data-group={g.id} type="button">
+          <CatalogImage media={g.media} small />{g.label}
+        </button>)}
+      </div>
+      <div class="catalog-query">
+        <label><Icon name="search" size={19}/><input type="search" placeholder={search} aria-label={search} /></label>
+        <select aria-label={ja ? '並び順' : 'Sort by'}>
+          <option value="">{ja ? '標準順' : 'Default'}</option>
+          {fields.map(({key,label}) => <option value={key}>{label}{key === 'price' ? ' ↑' : ' ↓'}</option>)}
+          <option value="name">{ja ? '名前順' : 'A–Z'}</option>
+        </select>
+        <button type="button" class="cat-saved" aria-label={saved} title={saved}><Icon name="star" size={18}/><span>0</span></button>
+      </div>
+      <div class="cat-line">
+        <output aria-live="polite"></output>
+        <div class="view-choice">
+          <button type="button" data-mode="list"><Icon name="list" size={16}/>{list}</button>
+          <button type="button" data-mode="grid"><Icon name="grid" size={15}/>{picture}</button>
+        </div>
+      </div>
+    </div>
+    <div class="cat-note">{cars
+      ? (ja ? 'カテゴリの絵はイメージ画像です。' : 'Class illustrations are not in-game models.')
+      : (ja ? 'アイコンは武器の種類を表します。' : 'Icons represent weapon classes.')}
+      <details><summary>{ja ? '数値の見方' : 'About the stats'}</summary>
+        <p>{cars
+          ? (ja ? '陸上車両の速度・加速・舗装路と悪路での操作性を10点満点の参考値で表示します。速度の単位はkm/hではありません。' : 'Ground vehicles have speed, acceleration and handling ratings out of 10. Speed is a rating, not a measured mph value.')
+          : (ja ? '威力・射程は10点満点の参考値です。価格はゲーム内の通常価格の目安で、店舗や進行状況で品揃えが変わります。' : 'Damage and range are ratings out of 10. Regular in-game prices are indicative. Stock can vary by store and story progress.')}</p>
+        <p>{ja ? '掲載は一部です。攻略資料に基づく参考値で、当サイトでの実機検証は未実施です。未確認・対象外は「—」で表示します。' : 'This selection is based on published guides. We have not tested these values in game. A dash means unknown or not applicable.'}</p>
+      </details>
+    </div>
+    <div class="catalog-empty" hidden>
+      <p></p><button type="button">{ja ? '絞り込みを解除' : 'Clear filters'}</button>
+    </div>
+    <ul class="catalog-items" role="list">
+      {items.map(row => <li data-id={row.id} data-category={row.category} data-alias={row.alias}
+        data-stats={JSON.stringify(row.values.map(v=>v.raw))}>
+        <div class="cat-main">
+          <CatalogImage media={row.media}/>
+          <div class="cat-name"><small>{row.label}</small><h2>{row.name}</h2></div>
+          <div class="cat-quick">{row.values.map((value,i) =>
+            <span hidden={i !== 0}><small>{fields[i].label}</small><b>{value.display}</b></span>)}</div>
+          <button class="cat-open" type="button" aria-label={(ja ? '詳細　' : 'Details for ') + row.name} hidden><Icon name="next" size={17}/></button>
+        </div>
+        <div class="cat-buttons" hidden>
+          <button class="cat-star" type="button" aria-label={saved + ' ' + row.name}><Icon name="star" size={18}/></button>
+          <button class="cat-pick" type="button" aria-label={compare + ' ' + row.name}>{compare}</button>
+        </div>
+        <div class="cat-info">
+          <dl>{fields.map(({label,key},i) => <div>
+            <dt>{label}</dt><dd>{row.values[i].display}</dd>
+            {key !== 'price' && key !== 'capacity' && <div class="cat-meter" aria-hidden="true"><span style={`width:${(row.values[i].raw ?? 0)*10}%`}></span></div>}
+          </div>)}
+          <div><dt>{location}</dt><dd>{row.location || '—'}</dd></div></dl>
+          <a href={row.guide}>{ja ? '操作ガイド' : 'Controls'} <Icon name="next" size={15}/></a>
+        </div>
+      </li>)}
+    </ul>
+    <div class="cat-tray" hidden>
+      <button class="cat-clear" type="button">{ja ? '選択解除' : 'Clear'}</button>
+      <span role="status"></span>
+      <button class="cat-compare" type="button">{ja ? '比較する' : 'Compare'}</button>
+    </div>
+    <dialog aria-labelledby="catalog-dialog-title">
+      <div class="cat-dialog-title"><h2 id="catalog-dialog-title"></h2>
+        <button type="button" aria-label={ja ? '閉じる' : 'Close'}><Icon name="close"/></button>
+      </div>
+      <div class="cat-columns"></div>
+      <p>{ja ? '参考値です。「—」は未確認または対象外です。' : 'Indicative stats. A dash means unavailable.'}</p>
+    </dialog>
+  </div>
+</Base>
+<script>
+  import { setupCatalog } from '../../catalogClient';
+  setupCatalog();
+</script>

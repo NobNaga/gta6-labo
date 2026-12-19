@@ -1,0 +1,22 @@
+[
+  {"id":"ff-50","category":"sniper","name":"Fairview FF-50","alias":"フェアビュー","price":3975,"damage":8.5,"range":8.5,"capacity":5,"location":{"ja":"アミュネーション（拡張品揃え）","en":"Ammu-Nation (expanded stock)"}},
+  {"id":"duke-556","category":"assault","name":"Duke 556","alias":"デューク カービン","price":1450,"damage":5,"range":6.2,"capacity":30,"location":{"ja":"アミュネーション","en":"Ammu-Nation"}},
+  {"id":"kalinga","category":"pistol","name":"Fairview Kalinga .50","alias":"フェアビュー カリンガ","price":3100,"damage":7,"location":{"ja":"アミュネーション（拡張品揃え）","en":"Ammu-Nation (expanded stock)"}},
+  {"id":"drifter","category":"shotgun","name":"Shrewsbury Drifter","alias":"シュルーズベリー ドリフター","price":1150,"damage":8,"range":2.5,"location":{"ja":"アミュネーション","en":"Ammu-Nation"}},
+  {"id":"vf5","category":"smg","name":"Vom Feuer VF5","alias":"ヴォム・フォイヤー","price":2325,"damage":4.2,"capacity":30,"location":{"ja":"アミュネーション","en":"Ammu-Nation"}},
+  {"id":"m350","category":"lmg","name":"ADB M350","alias":"マシンガン","price":10000,"damage":6.5,"capacity":100,"location":{"ja":"アミュネーション（拡張品揃え）","en":"Ammu-Nation (expanded stock)"}},
+  {"id":"bat","category":"melee","name":"Baseball Bat","alias":"野球バット","location":{"ja":"キー・レントの海沿いのウッドデッキ付近","en":"Beachfront deck in Key Lento"}},
+  {"id":"frag","category":"throw","name":"Frag Grenade","alias":"手榴弾 グレネード","price":140,"location":{"ja":"アミュネーション","en":"Ammu-Nation"}},
+  {"id":"ff-sr","category":"sniper","name":"Fairview FF-SR","alias":"フェアビュー","price":2950,"damage":8,"range":8.4,"location":{"ja":"アミュネーション（拡張品揃え）","en":"Ammu-Nation (expanded stock)"}},
+  {"id":"kz59","category":"assault","name":"Kozlov KZ-59","alias":"コズロフ","price":1250,"damage":5.4,"capacity":30,"location":{"ja":"アミュネーション（拡張品揃え）","en":"Ammu-Nation (expanded stock)"}},
+  {"id":"duke1922","category":"pistol","name":"Duke 1922","alias":"デューク","price":1050,"damage":5.5,"location":{"ja":"アミュネーション","en":"Ammu-Nation"}},
+  {"id":"moreland850","category":"shotgun","name":"Fortune & Son Moreland 850","alias":"モアランド","price":700,"damage":7.5,"location":{"ja":"アミュネーション","en":"Ammu-Nation"}},
+  {"id":"w10","category":"smg","name":"Wortham W-10","alias":"ワーサム","price":825,"damage":4.2,"capacity":20,"location":{"ja":"アミュネーション","en":"Ammu-Nation"}},
+  {"id":"knuckles","category":"melee","name":"Brass Knuckles","alias":"ナックルダスター メリケンサック","price":95,"location":{"ja":"アミュネーション","en":"Ammu-Nation"}},
+  {"id":"sticky","category":"throw","name":"Sticky Bomb","alias":"粘着爆弾","price":185,"location":{"ja":"アミュネーション","en":"Ammu-Nation"}},
+  {"id":"fra","category":"assault","name":"ADB FRA","alias":"バトルライフル","price":2900,"damage":5.8,"range":6.9,"capacity":20,"location":{"ja":"アミュネーション（拡張品揃え）","en":"Ammu-Nation (expanded stock)"}},
+  {"id":"nipper","category":"pistol","name":"Scorpio Nipper .38","alias":"スコーピオ ニッパー","price":550,"damage":2.8,"capacity":8,"location":{"ja":"アミュネーション","en":"Ammu-Nation"}},
+  {"id":"hobo","category":"shotgun","name":"Shrewsbury Hobo","alias":"シュルーズベリー ホーボー","price":1325,"damage":8,"location":{"ja":"アミュネーション","en":"Ammu-Nation"}},
+  {"id":"sm69","category":"sniper","name":"Shrewsbury SM-69","alias":"シュルーズベリー","price":1850,"damage":6.8,"range":8.4,"capacity":5,"location":{"ja":"アミュネーション（拡張品揃え）","en":"Ammu-Nation (expanded stock)"}},
+  {"id":"vf5c","category":"smg","name":"Vom Feuer VF5C","alias":"ヴォム・フォイヤー","price":2600,"damage":4.2,"location":{"ja":"アミュネーション（拡張品揃え）","en":"Ammu-Nation (expanded stock)"}}
+]

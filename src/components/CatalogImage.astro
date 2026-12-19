@@ -1,0 +1,25 @@
+---
+interface Props { media: { src: string; label: string }[]; small?: boolean }
+const { media, small } = Astro.props;
+const [primary,...rest] = media;
+---
+<span class:list={['catalog-img',{'cat-thumb':small}]}>
+  <img src={primary.src} width="480" height="288" alt="" loading={small ? 'eager' : 'lazy'} data-fallback={JSON.stringify(rest)} />
+  {!small && <span>{primary.label}</span>}
+</span>
+<script>
+  function fallback(img: HTMLImageElement) {
+    const queue: {src:string;label:string}[] = JSON.parse(img.dataset.fallback ?? '[]');
+    const next = queue.shift();
+    if (!next) return;
+    img.dataset.fallback = JSON.stringify(queue);
+    if (img.nextElementSibling) img.nextElementSibling.textContent = next.label;
+    img.src = next.src;
+  }
+  document.addEventListener('error', event => {
+    if (event.target instanceof HTMLImageElement && event.target.hasAttribute('data-fallback')) fallback(event.target);
+  }, true);
+  for (const img of document.querySelectorAll<HTMLImageElement>('img[data-fallback]')) {
+    if (img.complete && !img.naturalWidth) fallback(img);
+  }
+</script>

@@ -24,6 +24,10 @@ const description = ja ? '保存した記事・操作と最近見た記事を、
     <a class="my-controls-link" href={`/${lang}/controls/?saved=1`}>
       <Icon name="star"/>{ja ? 'マイ操作早見表' : 'My controls'}<Icon name="next" size={17}/>
     </a>
+    <nav class="catalog-links" aria-label={ja ? 'お気に入りの図鑑' : 'Saved catalog entries'}>
+      <a href={`/${lang}/vehicles/?saved=1`}><Icon name="star"/>{ja ? '保存した車両' : 'My vehicles'}<Icon name="next" size={16}/></a>
+      <a href={`/${lang}/weapons/?saved=1`}><Icon name="star"/>{ja ? '保存した武器' : 'My weapons'}<Icon name="next" size={16}/></a>
+    </nav>
     <LibraryList {posts} {lang} mode="saved" />
     <LibraryList {posts} {lang} mode="recent" />
     <label class="history-setting"><input type="checkbox" checked />{ja ? 'このブラウザに閲覧履歴を残す' : 'Keep history in this browser'}</label>
