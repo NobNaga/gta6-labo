@@ -1,6 +1,7 @@
 ---
 title: "GTA6 チャプター2「Paradise Lost」ミッション一覧｜全11ミッションと詰まりやすいポイント"
 description: "GTA6チャプター2「Paradise Lost」の全11ミッションを一覧にまとめます。最終ミッションを解放する15,000ドルの目標や、後戻りできないチェックアウトなど、詰まりやすいポイントも厚めに解説します。"
+image: /assets/thumb-mission-chapter2-list.webp
 pubDate: 2026-12-20T00:01:00+09:00
 category: missions
 related: [mission-chapter1-list, money-making, mission-gone-fishing]

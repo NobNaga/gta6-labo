@@ -1,6 +1,7 @@
 ---
 title: "GTA 6 Chapter 2 'Paradise Lost' Mission List | All 11 Missions and the Tricky Spots"
 description: "The full list of all 11 missions in GTA 6 Chapter 2, 'Paradise Lost,' plus detailed help with the spots players get stuck on: the $15,000 goal that unlocks the finale, and the point-of-no-return checkout."
+image: /assets/thumb-mission-chapter2-list.webp
 pubDate: 2026-12-20T00:01:00+09:00
 category: missions
 related: [mission-chapter1-list, money-making, mission-gone-fishing]
