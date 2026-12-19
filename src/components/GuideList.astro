@@ -57,7 +57,7 @@ const label = ja ? {
           data-search={search ? [data.category, category, data.title, data.description].join(' ') : undefined}>
           <a class="guide-link" href={guideUrl(post)} title={data.title}>
             {mixed && <span class="guide-category">{category}</span>}
-            {!related && !spoiler && data.image && <template><img width="64" height="48" alt="" loading="lazy" src={data.image} /></template>}
+            {!related && data.image && <template><img width="64" height="48" alt="" loading="lazy" src={data.image} /></template>}
             <span class="guide-title">
               {data.draft && (ja ? '【下書き】' : '[Draft] ')}{short}{split > 0 && <span class="subtitle">{title.slice(split)}</span>}
               {search && <span class="excerpt" hidden></span>}
