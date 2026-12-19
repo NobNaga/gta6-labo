@@ -18,22 +18,25 @@ const groups = {
 };
 export type Catalog = keyof typeof groups;
 const metrics = {
-  vehicles: { speed: ['速度','Speed'], accel: ['加速','Acceleration'], road: ['舗装路','On-road'], dirt: ['悪路','Off-road'] },
+  vehicles: { speed: ['速度','Speed'], accel: ['加速','Acceleration'], road: ['舗装路','On-road'], dirt: ['悪路','Off-road'],
+    registration: ['登録費','Reg. fee'], sale: ['売却例','Sale'] },
   weapons: { damage: ['威力','Damage'], range: ['射程','Range'], capacity: ['装弾数','Capacity'], price: ['価格','Price'] },
 };
 const score = z.number().min(0).max(10).optional();
 const name = z.string().trim().min(1);
+const localized = z.object({ ja: name, en: name }).optional();
+const dollars = z.number().int().nonnegative().optional();
 const item = z.object({
   id: name.regex(/^[a-z0-9-]+$/), category: name, name, alias: name.optional(),
-  location: z.object({ ja: name, en: name }).optional(),
+  location: localized,
   image: z.object({
     file: name.regex(/^[a-z0-9-]+\.(webp|jpg|png)$/),
     kind: z.enum(['capture','licensed']), rightsChecked: z.literal(true),
   }).strict().optional(),
 });
 const schema = {
-  vehicles: item.extend({ speed: score, accel: score, road: score, dirt: score }).strict(),
-  weapons: item.extend({ damage: score, range: score, capacity: z.number().int().positive().optional(), price: z.number().int().nonnegative().optional() }).strict(),
+  vehicles: item.extend({ speed: score, accel: score, road: score, dirt: score, registration: dollars, sale: dollars, free: localized }).strict(),
+  weapons: item.extend({ damage: score, range: score, capacity: z.number().int().positive().optional(), price: dollars }).strict(),
 };
 const folder = '/assets/catalog/';
 type Media = { src: string; label: string };
@@ -62,7 +65,9 @@ export async function catalog(kind: Catalog, lang: Lang) {
       ? (ja ? 'イメージ画像' : 'Illustration') : (ja ? 'カテゴリアイコン' : 'Category icon') });
     return { id, label: labels[pos], media };
   }));
-  const fields = Object.entries(metrics[kind]).map(([key, labels]) => ({ key, label: labels[pos] }));
+  const fields = Object.entries(metrics[kind]).map(([key, labels]) => ({
+    key, label: labels[pos], money: ['registration','sale','price'].includes(key),
+  }));
   const seen = new Set<string>();
   const entries = schema[kind].array().parse(cars ? vehicles : weapons);
   const items = await Promise.all(entries.map(async entry => {
@@ -74,16 +79,17 @@ export async function catalog(kind: Catalog, lang: Lang) {
       media.unshift({ src: folder + entry.image.file, label: entry.image.kind === 'capture'
         ? (ja ? 'ゲーム画面' : 'Game capture') : (ja ? '許諾画像' : 'Licensed image') });
     }
-    const values = fields.map(({key}) => {
+    const values = fields.map(({key, money}) => {
       const value: unknown = (entry as Record<string, unknown>)[key];
       if (typeof value !== 'number') return { raw: null, display: '—' };
-      return { raw: value, display: key === 'price' ? '$' + value.toLocaleString('en-US')
+      return { raw: value, display: money ? '$' + value.toLocaleString('en-US')
         : key === 'capacity' ? value + (ja ? '発' : '') : value.toFixed(1) };
     });
     const guide = cars ? (['plane','heli'].includes(group.id) ? 'aircraft-controls' :
       group.id === 'boat' ? 'swimming-and-boats' : group.id === 'bike' ? 'bicycles-and-bikes' : 'driving-controls')
       : group.id === 'melee' ? 'melee-combat' : 'shooting-controls';
     return { id: entry.id, name: entry.name, alias: entry.alias, category: group.id, label: group.label, media, values,
+      free: 'free' in entry ? entry.free?.[lang] : undefined,
       location: entry.location?.[lang], guide: '/' + lang + '/howto/' + guide + '/' };
   }));
   return { categories, fields, items };

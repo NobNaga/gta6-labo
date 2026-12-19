@@ -33,6 +33,10 @@
 .catalog-query button { gap: 7px; border-radius: 9px; height: 46px; background: var(--surface); border: 1px solid #454a61; color: var(--ink); font-size: .94rem; padding-inline: 14px; }
 .cat-saved svg,.cat-star[aria-pressed=true] { color: var(--gold); }
 .cat-saved[aria-pressed=true] { border-color: var(--gold); color: var(--gold); }
+.catalog-query .cat-free { padding-inline: 10px; white-space: nowrap; }
+.cat-free[aria-pressed=true] { border-color: var(--accent); color: var(--accent); background: #23283b; }
+.cat-jump { color: var(--cyan); font-weight: 700; min-height: 36px; }
+.cat-note:has(.cat-jump:not([hidden])) .cat-table-note { display: none; }
 .catalog button[aria-pressed=true]:is(.cat-star,.cat-saved) svg { fill: currentColor; }
 .cat-line { margin-top: 10px; flex-wrap: wrap; gap: 8px 14px; }
 .cat-sort { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -65,7 +69,13 @@
 .interactive[data-view=list] .cat-note { margin-bottom: 0; }
 .cat-table .table-wrap {
   margin-block: 8px 0; scrollbar-width: thin; scroll-padding-left: var(--name-width);
-  --name-width: 30%;
+  --name-width: 30%; --extra: 0rem;
+}
+[data-kind=vehicles] .cat-table .table-wrap { --money-width: 6rem; --extra: calc(2 * var(--money-width)); }
+[data-kind=vehicles] .cat-table thead th:is([data-field=registration],[data-field=sale]) { width: var(--money-width); }
+@media (min-width: 901px) {
+  [data-kind=vehicles] .cat-table .table-wrap { --name-width: clamp(13rem, 23vw, 19rem); }
+  [data-kind=vehicles] .cat-table table { min-width: calc(var(--name-width) + 36rem + var(--extra)); }
 }
 .cat-table .table-tools { min-height: 34px; font-size: .82rem; }
 .cat-table .table-tools button { min-height: 36px; }
@@ -136,21 +146,22 @@ body:has(.catalog dialog[open]) { overflow: hidden; }
 .cat-columns .catalog-img { border-radius: 9px; overflow: hidden; }
 .cat-columns > :only-child .catalog-img { max-width: 340px; margin: auto; }
 .cat-columns .cat-name { padding-inline: 0; flex: 0 1 auto; }
+.cat-columns .cat-name h2 { text-wrap: balance; }
 .cat-columns .cat-info { margin-top: auto; }
 @supports (grid-template-rows: subgrid) {
   .cat-columns { display: grid; grid-auto-columns: minmax(0,1fr); grid-auto-flow: column; row-gap: 0; }
-  .cat-columns > div { display: grid; grid-template-rows: subgrid; grid-row: span 8; }
-  .cat-columns .cat-info { display: grid; grid-template-rows: subgrid; grid-row: span 6; margin: 0; }
-  .cat-columns .cat-info dl { display: grid; grid-template-rows: subgrid; grid-row: span 5; }
+  .cat-columns > div { display: grid; grid-template-rows: subgrid; grid-row: span calc(var(--info-rows) + 3); }
+  .cat-columns .cat-info { display: grid; grid-template-rows: subgrid; grid-row: span calc(var(--info-rows) + 1); margin: 0; }
+  .cat-columns .cat-info dl { display: grid; grid-template-rows: subgrid; grid-row: span var(--info-rows); }
   .cat-columns .cat-info dl > div { align-content: center; }
-  .cat-columns .cat-info dl > div:last-child { align-content: start; }
+  .cat-columns .cat-info dl > .cat-text { align-content: start; }
 }
 .cat-info dl { margin: 0; }
 .cat-info dl > div { padding-block: 9px; border-top: 1px solid #383e54; display: flex; flex-wrap: wrap; gap: 5px 8px; align-items: center; justify-content: space-between; }
-.cat-info dl > div:last-child { display: block; min-height: 7em; }
+.cat-info dl > .cat-text { display: block; }
 .cat-info dt { font-size: .9rem; color: var(--muted); }
 .cat-info dd { margin: 0; font-weight: bold; }
-.cat-info dl > div:last-child dd { font-weight: 500; font-size: .94rem; line-height: 1.5; margin-top: 4px; }
+.cat-info dl > .cat-text dd { font-weight: 500; font-size: .94rem; line-height: 1.5; margin-top: 4px; }
 .cat-meter { width: 100%; height: 5px; border-radius: 8px; background: #30374a; }
 .cat-meter span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
 .cat-columns > div:nth-child(2) .cat-meter span { background: var(--gold); }
@@ -161,7 +172,7 @@ body:has(.catalog dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 900px) {
   .cat-table .table-wrap { --name-width: clamp(8rem, 32vw, 14rem); }
-  .cat-table table { min-width: calc(var(--name-width) + 36rem); }
+  .cat-table table { min-width: calc(var(--name-width) + 36rem + var(--extra)); }
   .cat-table thead th:where(:nth-child(n+2):nth-child(-n+5)) { width: 5.25rem; }
 }
 @media (max-width: 760px) {
@@ -178,7 +189,10 @@ body:has(.catalog dialog[open]) { overflow: hidden; }
   .cat-name small,.cat-quick small { font-size: .75rem; }
   [data-view=grid] .cat-main { display: block; }
   .cat-table .table-wrap { margin-inline: -8px; --name-width: clamp(7.2rem, 40vw, 14rem); }
-  .cat-table table { font-size: .87rem; min-width: calc(var(--name-width) + 31rem); }
+  .cat-table table { font-size: .87rem; min-width: calc(var(--name-width) + 31rem + var(--extra)); }
+  [data-kind=vehicles] .cat-table .table-wrap { --money-width: 4.75rem; }
+  [data-kind=vehicles] .cat-sort button { flex: 1 0 22%; }
+  [data-kind=vehicles] .cat-sort [data-sort=name] { flex-basis: 30%; }
   .cat-table thead th { font-size: .78rem; }
   .cat-table [data-sort] { gap: 2px; }
   .cat-table [data-sort] svg { width: 9px; }
@@ -191,8 +205,9 @@ body:has(.catalog dialog[open]) { overflow: hidden; }
     --stats: calc(2 * var(--score) + var(--third) + var(--fourth));
   }
   .catalog:lang(ja)[data-kind=weapons] .cat-table { --fourth: 4rem; }
+  .catalog:lang(ja)[data-kind=vehicles] .cat-table .table-wrap { --money-width: calc(var(--stats) / 2); }
   .catalog:lang(ja) .table-wrap { --name-width: clamp(6.25rem, 100% - var(--stats), 14rem); }
-  .catalog:lang(ja) .cat-table table { min-width: calc(var(--name-width) + var(--stats) + 14rem); }
+  .catalog:lang(ja) .cat-table table { min-width: calc(var(--name-width) + var(--stats) + 14rem + var(--extra)); }
   .catalog:lang(ja) .cat-table thead th:first-child { width: auto; }
   .catalog:lang(ja) .cat-table thead th:is(:nth-child(2),:nth-child(3)) { width: var(--score); }
   .catalog:lang(ja) .cat-table thead th:nth-child(4) { width: var(--third); }
@@ -211,6 +226,8 @@ body:has(.catalog dialog[open]) { overflow: hidden; }
   .cat-info dt { font-size: .82rem; }
 }
 @media (max-width: 380px) {
+  [data-kind=vehicles] .catalog-query label svg { display: none; }
+  .catalog-query .cat-free { padding-inline: 6px; font-size: .82rem; }
   .cat-sort button { gap: 2px; font-size: .81rem; }
   .view-choice button { padding-inline: 8px; }
   .catalog:lang(en) .view-choice button { padding-inline: 6px; gap: 4px; }

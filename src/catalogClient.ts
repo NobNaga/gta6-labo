@@ -15,6 +15,10 @@ export function setupCatalog() {
   const headings = sortButtons.map(button => button.closest('th')!);
   const resetSort = root.querySelector<HTMLButtonElement>('.cat-reset')!;
   const saved = root.querySelector<HTMLButtonElement>('.cat-saved')!;
+  const free = root.querySelector<HTMLButtonElement>('.cat-free');
+  const jump = root.querySelector<HTMLButtonElement>('.cat-jump');
+  const fees = table.querySelector<HTMLTableCellElement>('[data-field=registration]');
+  const sale = table.querySelector<HTMLTableCellElement>('[data-field=sale]');
   const empty = root.querySelector<HTMLElement>('.catalog-empty')!;
   const output = root.querySelector('output')!;
   const groups = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-group]'));
@@ -85,13 +89,35 @@ export function setupCatalog() {
 
   const url = new URL(location.href);
   let only = url.searchParams.get('saved') === '1';
+  let freeOnly = !!free && url.searchParams.get('free') === '1';
   let group = groups.find(b=>b.dataset.group===url.searchParams.get('group'))?.dataset.group || '';
   let mode = read('catalogView')[0] === 'grid' ? 'grid' : 'list';
   query.value = url.searchParams.get('q') ?? '';
-  const defaultAsc = (field: string) => field === 'price' || field === 'name';
+  const defaultAsc = (field: string) => ['price','registration','name'].includes(field);
   let sort = sortButtons.find(b => b.dataset.sort === url.searchParams.get('sort'))?.dataset.sort || '';
   const initialDir = url.searchParams.get('dir');
   let asc = initialDir === 'asc' || (initialDir !== 'desc' && defaultAsc(sort));
+  const moneySort = () => sort === 'registration' || sort === 'sale';
+  const pricesFit = () => sale && sale.getBoundingClientRect().right + wrap.scrollLeft <= wrap.getBoundingClientRect().right + 1;
+  function showPrices(show: boolean) {
+    if (!fees || table.hidden) return;
+    // Align fees with the right edge of the pinned name.
+    wrap.scrollLeft = show && !pricesFit() ? fees.getBoundingClientRect().left - wrap.getBoundingClientRect().left
+      + wrap.scrollLeft - wrap.clientLeft - headings[0].offsetWidth : 0;
+  }
+  if (jump && sale && fees) {
+    const inView = () => sale.getBoundingClientRect().right <= wrap.getBoundingClientRect().right + 1;
+    const updateJump = () => {
+      jump.hidden = table.hidden || !!pricesFit();
+      const back = inView();
+      const label = back ? (ja ? '← 性能に戻る' : '← Performance') : (ja ? '登録費・売却額を見る →' : 'Fees and sale prices →');
+      if (jump.textContent !== label) jump.textContent = label;
+    };
+    jump.addEventListener('click', () => showPrices(!inView()));
+    wrap.addEventListener('scroll', updateJump, {passive:true});
+    new ResizeObserver(updateJump).observe(table.querySelector('table')!);
+    window.addEventListener('resize', updateJump);
+  }
   // Keep a single set of interactive controls, including their focus and selection state.
   function switchView() {
     const grid = mode === 'grid';
@@ -106,6 +132,7 @@ export function setupCatalog() {
   }
   function render() {
     const favorites = new Set(read(key));
+    free?.setAttribute('aria-pressed', String(freeOnly));
     saved.setAttribute('aria-pressed', String(only));
     const totalSaved = rows.filter(r=>favorites.has(r.id)).length;
     saved.querySelector('span')!.textContent = String(totalSaved);
@@ -140,7 +167,8 @@ export function setupCatalog() {
     for (const {id,li,tr,text,star,statsCells} of order) {
       const on = favorites.has(id);
       star.setAttribute('aria-pressed',String(on));
-      tr.hidden = li.hidden = (only && !on) || (!!group && group !== li.dataset.category) || !terms.every(t=>text.includes(t));
+      tr.hidden = li.hidden = (only && !on) || (freeOnly && !li.dataset.free) ||
+        (!!group && group !== li.dataset.category) || !terms.every(t=>text.includes(t));
       if (!li.hidden) count++;
       statsCells.forEach((cell,i) => cell.classList.toggle('sorted', i === metric));
       li.querySelectorAll('.cat-quick span').forEach((span,i) => span.classList.toggle('sorted', i === metric));
@@ -159,7 +187,7 @@ export function setupCatalog() {
       ? (ja ? '一覧の☆からお気に入りに追加できます。' : 'Use a star to save an item.')
       : (ja ? '条件に合う項目がありません。' : 'No matches. Try different filters.');
     const dir = sort && asc !== defaultAsc(sort) ? (asc ? 'asc' : 'desc') : '';
-    for (const [k,v] of Object.entries({saved:only?'1':'',q:query.value,group,sort,dir})) {
+    for (const [k,v] of Object.entries({saved:only?'1':'',free:freeOnly?'1':'',q:query.value,group,sort,dir})) {
       if (v) url.searchParams.set(k,v);
       else url.searchParams.delete(k);
     }
@@ -168,6 +196,7 @@ export function setupCatalog() {
   function refreshFilters() {
     wrap.scrollTo(0,0);
     render();
+    if (moneySort()) showPrices(true);
   }
   query.addEventListener('input', refreshFilters);
   sortButtons.forEach(button => button.addEventListener('click', () => {
@@ -181,7 +210,9 @@ export function setupCatalog() {
     sort = '';
     asc = false;
     render();
+    showPrices(false);
   });
+  free?.addEventListener('click', () => { freeOnly = !freeOnly; refreshFilters(); });
   saved.addEventListener('click', () => { only = !only; refreshFilters(); });
   groups.forEach(button=>button.addEventListener('click', () => {
     group = group === button.dataset.group ? '' : button.dataset.group!;
@@ -194,9 +225,11 @@ export function setupCatalog() {
     write('catalogView',[mode]);
     switchView();
     render();
+    showPrices(moneySort());
   }));
   empty.querySelector('button')!.addEventListener('click', () => {
     only = false;
+    freeOnly = false;
     query.value = group = '';
     refreshFilters();
     groups[0].focus();
@@ -209,5 +242,6 @@ export function setupCatalog() {
   updateTray();
   render();
   setupTables('.cat-table table');
+  if (moneySort()) showPrices(true);
   if (group) groups.find(b=>b.dataset.group===group)?.scrollIntoView({block:'nearest',inline:'nearest'});
 }

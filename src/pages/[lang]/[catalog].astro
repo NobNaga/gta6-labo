@@ -16,13 +16,16 @@ const { fields, categories, items } = await getCatalog(catalog,lang);
 const title = cars ? (ja ? '車両図鑑' : 'Vehicles') : (ja ? '武器図鑑' : 'Weapons');
 const other = cars ? 'weapons' : 'vehicles';
 const otherText = cars ? (ja ? '武器図鑑' : 'Weapons') : (ja ? '車両図鑑' : 'Vehicles');
-const description = cars ? (ja ? 'GTA6の乗り物を種類別に検索。速度・加速・路面ごとの扱いやすさを比較できます。' : 'Browse selected GTA VI vehicles by class and compare speed, acceleration and handling.')
+const description = cars ? (ja ? 'GTA6の車・バイクの登録費や売却額の目安、速度、加速、操作性を比較。入手場所や無料入手の条件も確認できます。' : 'Compare GTA VI vehicle registration fees, sale estimates, speed and handling. Find locations and ways to get free cars.')
   : (ja ? 'GTA6の武器を種類別に検索。威力・射程・価格などを比較できます。' : 'Browse selected GTA VI weapons and compare damage, range and price.');
 const search = cars ? (ja ? '車名・メーカー' : 'Vehicle name') : (ja ? '武器名で検索' : 'Weapon name');
 const picture = ja ? '図鑑' : 'Grid';
 const list = ja ? '表' : 'Table';
 const compare = ja ? '比較' : 'Compare';
 const saved = ja ? 'お気に入り' : 'Favorites';
+const free = ja ? '無料入手' : 'Free cars';
+const saleNote = ja ? '売却例は未登録車をPay ’n’ Sprayに売る場合の目安です。車両の状態や進行状況、売却先によって変動します。'
+  : 'Sale figures are examples for unregistered vehicles at Pay ’n’ Spray. Condition, progress and buyer can change the offer.';
 const sortFields = [{ key: 'name', label: ja ? '名前' : 'Name' }, ...fields];
 const location = cars ? (ja ? '出現場所の例' : 'Where to look') : (ja ? '入手先の例' : 'Where to find');
 ---
@@ -44,6 +47,7 @@ const location = cars ? (ja ? '出現場所の例' : 'Where to look') : (ja ? '�
       </div>
       <div class="catalog-query">
         <label><Icon name="search" size={19}/><input type="search" placeholder={search} aria-label={search} /></label>
+        {cars && <button type="button" class="cat-free" aria-pressed="false">{free}</button>}
         <button type="button" class="cat-saved" aria-label={saved} title={saved}><Icon name="star" size={18}/><span>0</span></button>
       </div>
       <div class="cat-line">
@@ -60,7 +64,13 @@ const location = cars ? (ja ? '出現場所の例' : 'Where to look') : (ja ? '�
       ? (ja ? 'カテゴリの絵はイメージ画像です。' : 'Class illustrations are not in-game models.')
       : (ja ? 'アイコンは武器の種類を表します。' : 'Icons represent weapon classes.')}</span>
       <span class="cat-table-note">{ja ? '見出しで並べ替え・名前で詳細' : 'Sort by header · Tap name for details'}</span>
+      {cars && <button type="button" class="cat-jump" hidden></button>}
       <details><summary>{ja ? '数値の見方' : 'About the stats'}</summary>
+        {cars && <>
+          <p>{ja ? '登録費はストーリーモードで標準車を自分の車両として登録するときの通常料金です。飛行機・ヘリ・ボートは登録対象外です。' : 'Registration is the usual story mode fee to keep a standard vehicle. Aircraft and boats cannot be registered.'}</p>
+          <p>{saleNote}</p>
+          <p>{ja ? '「無料入手」で、ミッションで無料でもらえる車に絞れます。名前を押すと条件と入手場所を確認できます。' : 'Free cars filters for documented mission gifts. Select a name for the conditions and location.'}</p>
+        </>}
         <p>{cars
           ? (ja ? '陸上車両の速度・加速・舗装路と悪路での操作性を10点満点の参考値で表示します。速度の単位はkm/hではありません。' : 'Ground vehicles have speed, acceleration and handling ratings out of 10. Speed is a rating, not a measured mph value.')
           : (ja ? '威力・射程は10点満点の参考値です。価格はゲーム内の通常価格の目安で、店舗や進行状況で品揃えが変わります。' : 'Damage and range are ratings out of 10. Regular in-game prices are indicative. Stock can vary by store and story progress.')}</p>
@@ -74,7 +84,7 @@ const location = cars ? (ja ? '出現場所の例' : 'Where to look') : (ja ? '�
       <div class="table-wrap">
         <table aria-label={title} data-scroll-hint={ja ? '右端に種類・☆・比較 →' : 'Category, ★ and compare →'}>
           <thead><tr>
-            {sortFields.map(({ key, label }, i) => <th scope="col">
+            {sortFields.map(({ key, label }, i) => <th scope="col" data-field={key}>
               <button type="button" data-sort={key} data-index={i ? i - 1 : undefined} title={label}>
                 {key === 'accel' && !ja ? 'Accel.' : label}
                 <svg viewBox="0 0 12 16" width="12" height="16" aria-hidden="true" fill="currentColor">
@@ -100,11 +110,11 @@ const location = cars ? (ja ? '出現場所の例' : 'Where to look') : (ja ? '�
       </div>
     </div>
     <ul class="catalog-items" role="list">
-      {items.map(row => <li data-id={row.id} data-category={row.category} data-alias={row.alias}
+      {items.map(row => <li data-id={row.id} data-category={row.category} data-alias={row.alias} data-free={row.free ? '1' : undefined}
         data-stats={JSON.stringify(row.values.map(v=>v.raw))}>
         <div class="cat-main">
           <CatalogImage media={row.media}/>
-          <div class="cat-name"><small>{row.label}</small><h2>{row.name}</h2></div>
+          <div class="cat-name"><small>{row.label}{row.free && (ja ? ' · 無料入手可' : ' · Free option')}</small><h2>{row.name}</h2></div>
           <div class="cat-quick">{row.values.map((value,i) =>
             <span><small>{fields[i].label}</small><b>{value.display}</b></span>)}</div>
           <button class="cat-open" type="button" aria-label={(ja ? '詳細　' : 'Details for ') + row.name} hidden><Icon name="next" size={17}/></button>
@@ -114,11 +124,12 @@ const location = cars ? (ja ? '出現場所の例' : 'Where to look') : (ja ? '�
           <button class="cat-pick" type="button" aria-label={compare + ' ' + row.name}>{compare}</button>
         </div>
         <div class="cat-info">
-          <dl>{fields.map(({label,key},i) => <div>
+          <dl>{fields.map(({label,key,money},i) => <div>
             <dt>{label}</dt><dd>{row.values[i].display}</dd>
-            {key !== 'price' && key !== 'capacity' && <div class="cat-meter" aria-hidden="true"><span style={`width:${(row.values[i].raw ?? 0)*10}%`}></span></div>}
+            {!money && key !== 'capacity' && <div class="cat-meter" aria-hidden="true"><span style={`width:${(row.values[i].raw ?? 0)*10}%`}></span></div>}
           </div>)}
-          <div><dt>{location}</dt><dd>{row.location || '—'}</dd></div></dl>
+          <div class="cat-text"><dt>{location}</dt><dd>{row.location || '—'}</dd></div>
+          {cars && <div class="cat-text"><dt>{ja ? '無料入手の条件' : 'Free car conditions'}</dt><dd>{row.free || '—'}</dd></div>}</dl>
           <a href={row.guide}>{ja ? '操作ガイド' : 'Controls'} <Icon name="next" size={15}/></a>
         </div>
       </li>)}
@@ -132,7 +143,8 @@ const location = cars ? (ja ? '出現場所の例' : 'Where to look') : (ja ? '�
       <div class="cat-dialog-title"><h2 id="catalog-dialog-title"></h2>
         <button type="button" aria-label={ja ? '閉じる' : 'Close'}><Icon name="close"/></button>
       </div>
-      <div class="cat-columns"></div>
+      <div class="cat-columns" style={`--info-rows:${fields.length + (cars ? 2 : 1)}`}></div>
+      {cars && <p>{saleNote}</p>}
       <p>{ja ? '参考値です。「—」は未確認または対象外です。' : 'Indicative stats. A dash means unavailable.'}</p>
     </dialog>
   </div>
