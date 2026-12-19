@@ -23,6 +23,7 @@ const picture = ja ? '図鑑' : 'Grid';
 const list = ja ? 'リスト' : 'List';
 const compare = ja ? '比較' : 'Compare';
 const saved = ja ? 'お気に入り' : 'Favorites';
+const sortFields = [...fields, { key: 'name', label: ja ? '名前' : 'Name' }];
 const location = cars ? (ja ? '出現場所の例' : 'Where to look') : (ja ? '入手先の例' : 'Where to find');
 ---
 <Base {lang} {title} {description} wide image="/assets/guide-default.webp">
@@ -43,15 +44,22 @@ const location = cars ? (ja ? '出現場所の例' : 'Where to look') : (ja ? '�
       </div>
       <div class="catalog-query">
         <label><Icon name="search" size={19}/><input type="search" placeholder={search} aria-label={search} /></label>
-        <select aria-label={ja ? '並び順' : 'Sort by'}>
-          <option value="">{ja ? '標準順' : 'Default'}</option>
-          {fields.map(({key,label}) => <option value={key}>{label}{key === 'price' ? ' ↑' : ' ↓'}</option>)}
-          <option value="name">{ja ? '名前順' : 'A–Z'}</option>
-        </select>
         <button type="button" class="cat-saved" aria-label={saved} title={saved}><Icon name="star" size={18}/><span>0</span></button>
       </div>
       <div class="cat-line">
+        <div class="cat-sort" role="group" aria-label={ja ? '並べ替え' : 'Sort by'}>
+          {sortFields.map(({ key, label }, i) =>
+            <button type="button" data-sort={key} data-index={key === 'name' ? undefined : i} title={label}>
+              {key === 'accel' && !ja ? 'Accel.' : label}
+              <svg viewBox="0 0 12 16" width="12" height="16" aria-hidden="true" fill="currentColor">
+                <path d="M1 7 6 1l5 6ZM1 9h10l-5 6Z"/>
+                <path d="M5 1h2v9h5l-6 6-6-6h5Z"/>
+              </svg>
+            </button>
+          )}
+        </div>
         <output aria-live="polite"></output>
+        <button type="button" class="cat-reset" hidden>{ja ? '標準に戻す' : 'Reset sort'}</button>
         <div class="view-choice">
           <button type="button" data-mode="list"><Icon name="list" size={16}/>{list}</button>
           <button type="button" data-mode="grid"><Icon name="grid" size={15}/>{picture}</button>

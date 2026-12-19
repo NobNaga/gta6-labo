@@ -6,7 +6,8 @@ export function setupCatalog() {
   const key = 'catalog:' + root.dataset.kind;
   const list = root.querySelector('ul')!;
   const query = root.querySelector('input')!;
-  const sort = root.querySelector('select')!;
+  const sortButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-sort]'));
+  const resetSort = root.querySelector<HTMLButtonElement>('.cat-reset')!;
   const saved = root.querySelector<HTMLButtonElement>('.cat-saved')!;
   const empty = root.querySelector<HTMLElement>('.catalog-empty')!;
   const output = root.querySelector('output')!;
@@ -76,8 +77,10 @@ export function setupCatalog() {
   let group = groups.find(b=>b.dataset.group===url.searchParams.get('group'))?.dataset.group || '';
   let mode = read('catalogView')[0] === 'grid' ? 'grid' : 'list';
   query.value = url.searchParams.get('q') ?? '';
-  sort.value = url.searchParams.get('sort') || '';
-  if (sort.selectedIndex < 0) sort.selectedIndex = 0;
+  const defaultAsc = (field: string) => field === 'price' || field === 'name';
+  let sort = sortButtons.find(b => b.dataset.sort === url.searchParams.get('sort'))?.dataset.sort || '';
+  const initialDir = url.searchParams.get('dir');
+  let asc = initialDir === 'asc' || (initialDir !== 'desc' && defaultAsc(sort));
   function render() {
     const favorites = new Set(read(key));
     saved.setAttribute('aria-pressed', String(only));
@@ -88,41 +91,66 @@ export function setupCatalog() {
     modes.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode === mode)));
     root.dataset.view = mode;
     const terms = query.value.trim().split(/\s+/).map(fold);
-    const metric = sort.selectedIndex - 1;
-    const byStat = metric >= 0 && sort.value !== 'name';
+    let metric = -1;
+    const direction = asc ? (ja ? '昇順' : 'ascending') : (ja ? '降順' : 'descending');
+    for (const button of sortButtons) {
+      const { sort: field, index } = button.dataset;
+      const label = button.textContent!.trim();
+      const active = field === sort;
+      if (active && index !== undefined) metric = Number(index);
+      button.dataset.dir = active ? (asc ? 'asc' : 'desc') : '';
+      button.setAttribute('aria-pressed', String(active));
+      button.setAttribute('aria-label', active
+        ? (ja ? label + '・' + direction + '、押すと逆順' : label + ', ' + direction + ', press to reverse')
+        : (ja ? label + 'で並べ替え' : 'Sort by ' + label));
+    }
+    resetSort.hidden = !sort;
     const order = [...rows];
-    if (byStat) order.sort((a,b) => {
+    if (metric >= 0) order.sort((a,b) => {
       const x = a.stats[metric], y = b.stats[metric];
       if (x == null || y == null) return Number(x == null) - Number(y == null);
-      return sort.value === 'price' ? x-y : y-x;
+      return asc ? x-y : y-x;
     });
-    if (sort.value === 'name') order.sort((a,b)=>a.name.localeCompare(b.name,'en'));
+    if (sort === 'name') order.sort((a,b)=>(asc ? 1 : -1) * a.name.localeCompare(b.name,'en'));
     let count = 0;
     for (const {id,li,text,star,stats} of order) {
       const on = favorites.has(id);
       star.setAttribute('aria-pressed',String(on));
       li.hidden = (only && !on) || (!!group && group !== li.dataset.category) || !terms.every(t=>text.includes(t));
       if (!li.hidden) count++;
-      const primary = byStat ? metric : Math.max(0,stats.findIndex(s=>s!==null));
+      const primary = metric >= 0 ? metric : Math.max(0,stats.findIndex(s=>s!==null));
       li.querySelectorAll<HTMLElement>('.cat-quick span').forEach((span,i)=>{span.hidden = i !== primary;});
     }
-    if (list.dataset.order !== sort.value) {
+    const orderKey = sort + (asc ? ':asc' : ':desc');
+    if (list.dataset.order !== orderKey) {
       list.replaceChildren(...order.map(row=>row.li));
-      list.dataset.order = sort.value;
+      list.dataset.order = orderKey;
     }
     output.textContent = ja ? count + '件' : count + (count === 1 ? ' item' : ' items');
     empty.hidden = !!count;
     empty.querySelector('p')!.textContent = only && !favorites.size
       ? (ja ? '一覧の☆からお気に入りに追加できます。' : 'Use a star to save an item.')
       : (ja ? '条件に合う項目がありません。' : 'No matches. Try different filters.');
-    for (const [k,v] of Object.entries({saved:only?'1':'',q:query.value,group,sort:sort.value})) {
+    const dir = sort && asc !== defaultAsc(sort) ? (asc ? 'asc' : 'desc') : '';
+    for (const [k,v] of Object.entries({saved:only?'1':'',q:query.value,group,sort,dir})) {
       if (v) url.searchParams.set(k,v);
       else url.searchParams.delete(k);
     }
     if (url.href !== location.href) history.replaceState(null,'',url);
   }
   query.addEventListener('input', render);
-  sort.addEventListener('change', render);
+  sortButtons.forEach(button => button.addEventListener('click', () => {
+    const field = button.dataset.sort!;
+    asc = sort === field ? !asc : defaultAsc(field);
+    sort = field;
+    render();
+  }));
+  resetSort.addEventListener('click', () => {
+    sortButtons.find(b => b.dataset.sort === sort)?.focus({preventScroll:true});
+    sort = '';
+    asc = false;
+    render();
+  });
   saved.addEventListener('click', () => { only = !only; render(); });
   groups.forEach(button=>button.addEventListener('click', () => {
     group = group === button.dataset.group ? '' : button.dataset.group!;
