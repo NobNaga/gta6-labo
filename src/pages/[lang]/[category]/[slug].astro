@@ -89,6 +89,7 @@ const tocTitle = ja ? '目次' : 'On this page';
         </span>
       </summary>}
       <ReaderTools {lang} />
+      {data.image && <img class="article-hero article-hero-top" src={data.image} alt="" />}
       <div class="reading">
         <aside>
           {data.image && <img class="article-hero" src={data.image} alt="" />}

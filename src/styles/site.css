@@ -398,6 +398,7 @@ td + td, th + th { border-left: 1px solid #383b50; }
 .byline { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 18px; }
 .byline a { text-decoration: none; padding-block: 5px; }
 .mobile-toc { display: none; }
+.article-hero-top { display: none; }
 .platform { display: inline-flex; align-items: stretch; gap: 3px; padding: 4px; border: 1px solid #42475f; background: var(--surface); border-radius: 12px; }
 .platform button { padding: 6px 19px; min-height: 38px; font-size: .95rem; font-weight: 700; line-height: 1.5; border-radius: 8px; }
 .platform button[aria-pressed=true] { background: var(--pink); color: #1a1022; }
@@ -424,6 +425,7 @@ td + td, th + th { border-left: 1px solid #383b50; }
   .keywords { gap: 0 10px; font-size: .84rem; }
   .keywords .quick-link { gap: 4px; }
   .reading aside:has(.toc) { display: none; }
+  .article-hero-top { display: block; }
   .reading aside:not(:has(.toc)) { float: right; width: 27%; margin-left: 12px; }
   .mobile-toc { display: block; margin-block: 20px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); padding: 0 16px; }
   .mobile-toc summary { cursor: pointer; padding-block: 10px; font-weight: 700; }
