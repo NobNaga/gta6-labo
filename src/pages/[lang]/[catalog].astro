@@ -20,10 +20,10 @@ const description = cars ? (ja ? 'GTA6の乗り物を種類別に検索。速度
   : (ja ? 'GTA6の武器を種類別に検索。威力・射程・価格などを比較できます。' : 'Browse selected GTA VI weapons and compare damage, range and price.');
 const search = cars ? (ja ? '車名・メーカー' : 'Vehicle name') : (ja ? '武器名で検索' : 'Weapon name');
 const picture = ja ? '図鑑' : 'Grid';
-const list = ja ? 'リスト' : 'List';
+const list = ja ? '表' : 'Table';
 const compare = ja ? '比較' : 'Compare';
 const saved = ja ? 'お気に入り' : 'Favorites';
-const sortFields = [...fields, { key: 'name', label: ja ? '名前' : 'Name' }];
+const sortFields = [{ key: 'name', label: ja ? '名前' : 'Name' }, ...fields];
 const location = cars ? (ja ? '出現場所の例' : 'Where to look') : (ja ? '入手先の例' : 'Where to find');
 ---
 <Base {lang} {title} {description} wide image="/assets/guide-default.webp">
@@ -47,17 +47,7 @@ const location = cars ? (ja ? '出現場所の例' : 'Where to look') : (ja ? '�
         <button type="button" class="cat-saved" aria-label={saved} title={saved}><Icon name="star" size={18}/><span>0</span></button>
       </div>
       <div class="cat-line">
-        <div class="cat-sort" role="group" aria-label={ja ? '並べ替え' : 'Sort by'}>
-          {sortFields.map(({ key, label }, i) =>
-            <button type="button" data-sort={key} data-index={key === 'name' ? undefined : i} title={label}>
-              {key === 'accel' && !ja ? 'Accel.' : label}
-              <svg viewBox="0 0 12 16" width="12" height="16" aria-hidden="true" fill="currentColor">
-                <path d="M1 7 6 1l5 6ZM1 9h10l-5 6Z"/>
-                <path d="M5 1h2v9h5l-6 6-6-6h5Z"/>
-              </svg>
-            </button>
-          )}
-        </div>
+        <div class="cat-sort" role="group" aria-label={ja ? '並べ替え' : 'Sort by'}></div>
         <output aria-live="polite"></output>
         <button type="button" class="cat-reset" hidden>{ja ? '標準に戻す' : 'Reset sort'}</button>
         <div class="view-choice">
@@ -66,9 +56,10 @@ const location = cars ? (ja ? '出現場所の例' : 'Where to look') : (ja ? '�
         </div>
       </div>
     </div>
-    <div class="cat-note">{cars
+    <div class="cat-note"><span class="cat-art-note">{cars
       ? (ja ? 'カテゴリの絵はイメージ画像です。' : 'Class illustrations are not in-game models.')
-      : (ja ? 'アイコンは武器の種類を表します。' : 'Icons represent weapon classes.')}
+      : (ja ? 'アイコンは武器の種類を表します。' : 'Icons represent weapon classes.')}</span>
+      <span class="cat-table-note">{ja ? '見出しで並べ替え・名前で詳細' : 'Sort by header · Tap name for details'}</span>
       <details><summary>{ja ? '数値の見方' : 'About the stats'}</summary>
         <p>{cars
           ? (ja ? '陸上車両の速度・加速・舗装路と悪路での操作性を10点満点の参考値で表示します。速度の単位はkm/hではありません。' : 'Ground vehicles have speed, acceleration and handling ratings out of 10. Speed is a rating, not a measured mph value.')
@@ -79,6 +70,35 @@ const location = cars ? (ja ? '出現場所の例' : 'Where to look') : (ja ? '�
     <div class="catalog-empty" hidden>
       <p></p><button type="button">{ja ? '絞り込みを解除' : 'Clear filters'}</button>
     </div>
+    <div class="cat-table" hidden>
+      <div class="table-wrap">
+        <table aria-label={title} data-scroll-hint={ja ? '右端に種類・☆・比較 →' : 'Category, ★ and compare →'}>
+          <thead><tr>
+            {sortFields.map(({ key, label }, i) => <th scope="col">
+              <button type="button" data-sort={key} data-index={i ? i - 1 : undefined} title={label}>
+                {key === 'accel' && !ja ? 'Accel.' : label}
+                <svg viewBox="0 0 12 16" width="12" height="16" aria-hidden="true" fill="currentColor">
+                  <path d="M1 7 6 1l5 6ZM1 9h10l-5 6Z"/>
+                  <path d="M5 1h2v9h5l-6 6-6-6h5Z"/>
+                </svg>
+              </button>
+            </th>)}
+            <th scope="col">{ja ? '種類' : 'Category'}</th>
+            <th scope="col">{ja ? '操作' : 'Actions'}</th>
+          </tr></thead>
+          <tbody>
+            {items.map(row => <tr data-id={row.id}>
+              <th scope="row">
+                <button type="button" class="cat-detail" title={row.name} aria-haspopup="dialog">{row.name}</button>
+              </th>
+              {row.values.map(value => <td class:list={['cat-stat', { missing: value.raw === null }]}>{value.display}</td>)}
+              <td class="cat-class">{row.label}</td>
+              <td class="cat-actions"></td>
+            </tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
     <ul class="catalog-items" role="list">
       {items.map(row => <li data-id={row.id} data-category={row.category} data-alias={row.alias}
         data-stats={JSON.stringify(row.values.map(v=>v.raw))}>
@@ -86,7 +106,7 @@ const location = cars ? (ja ? '出現場所の例' : 'Where to look') : (ja ? '�
           <CatalogImage media={row.media}/>
           <div class="cat-name"><small>{row.label}</small><h2>{row.name}</h2></div>
           <div class="cat-quick">{row.values.map((value,i) =>
-            <span hidden={i !== 0}><small>{fields[i].label}</small><b>{value.display}</b></span>)}</div>
+            <span><small>{fields[i].label}</small><b>{value.display}</b></span>)}</div>
           <button class="cat-open" type="button" aria-label={(ja ? '詳細　' : 'Details for ') + row.name} hidden><Icon name="next" size={17}/></button>
         </div>
         <div class="cat-buttons" hidden>

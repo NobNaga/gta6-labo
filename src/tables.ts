@@ -21,7 +21,7 @@ export function setupTables(selector: string) {
       table.classList.add('numbered');
     }
 
-    const rows = Array.from(table.tBodies).flatMap(body => Array.from(body.rows));
+    const rows = () => Array.from(table.tBodies).flatMap(body => Array.from(body.rows));
     const bar = document.createElement('div');
     bar.className = 'table-tools';
     const note = document.createElement('span');
@@ -30,14 +30,18 @@ export function setupTables(selector: string) {
     button.setAttribute('aria-controls', wrap.id);
     bar.append(note, button);
     bar.hidden = true;
-    if (rows.length > limit) wrap.before(bar);
+    const scrollHint = table.dataset.scrollHint;
+    if (rows().length > limit || scrollHint) wrap.before(bar);
     let expanded = false;
 
     function update() {
-      const visible = rows.filter(row => !row.hidden);
+      // Sorting can change which row falls just beyond the visible limit.
+      const visible = rows().filter(row => !row.hidden);
       const long = visible.length > limit;
       if (!long) expanded = false;
-      bar.hidden = !long || !table.offsetWidth;
+      const horizontal = wrap.scrollWidth > wrap.clientWidth;
+      bar.hidden = !(long || (horizontal && scrollHint)) || !table.offsetWidth;
+      button.hidden = !long;
       const compact = long && !expanded;
       wrap.classList.toggle('compact-table', compact);
       if (compact && table.offsetWidth) {
@@ -51,7 +55,8 @@ export function setupTables(selector: string) {
         button.textContent = expanded ? (ja ? '折りたたむ' : 'Collapse') : (ja ? 'すべて表示' : 'Show all');
         button.setAttribute('aria-expanded', String(expanded));
       }
-      if (wrap.scrollWidth > wrap.clientWidth || wrap.scrollHeight > wrap.clientHeight) wrap.tabIndex = 0;
+      if (scrollHint) note.textContent = horizontal ? scrollHint : expanded ? '' : ja ? '上下にスクロール' : 'Scroll for more';
+      if (horizontal || wrap.scrollHeight > wrap.clientHeight) wrap.tabIndex = 0;
       else wrap.removeAttribute('tabindex');
     }
     button.addEventListener('click', () => {
@@ -59,6 +64,7 @@ export function setupTables(selector: string) {
       update();
     });
     new ResizeObserver(update).observe(table);
+    if (scrollHint) window.addEventListener('resize', update);
     updates.push(update);
     update();
   }

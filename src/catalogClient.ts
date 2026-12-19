@@ -1,12 +1,18 @@
 import { read, write, toggleItem } from './storage';
+import { setupTables } from './tables';
 
 export function setupCatalog() {
   const ja = document.documentElement.lang === 'ja';
   const root = document.querySelector<HTMLElement>('.catalog')!;
   const key = 'catalog:' + root.dataset.kind;
   const list = root.querySelector('ul')!;
+  const table = root.querySelector<HTMLElement>('.cat-table')!;
+  const wrap = table.querySelector<HTMLElement>('.table-wrap')!;
+  const body = table.querySelector('tbody')!;
+  const gridSort = root.querySelector<HTMLElement>('.cat-sort')!;
   const query = root.querySelector('input')!;
   const sortButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-sort]'));
+  const headings = sortButtons.map(button => button.closest('th')!);
   const resetSort = root.querySelector<HTMLButtonElement>('.cat-reset')!;
   const saved = root.querySelector<HTMLButtonElement>('.cat-saved')!;
   const empty = root.querySelector<HTMLElement>('.catalog-empty')!;
@@ -18,7 +24,10 @@ export function setupCatalog() {
   const dialog = root.querySelector('dialog')!;
   const chosen = new Set<string>();
   const fold = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/[\s.・−ー-]/g,'');
-  const rows = Array.from(list.querySelectorAll('li'), li => {
+  const rows = Array.from(list.querySelectorAll('li'), (li, i) => {
+    const tr = body.rows[i];
+    const actions = tr.querySelector<HTMLElement>('.cat-actions')!;
+    const statsCells = tr.querySelectorAll('td.cat-stat');
     const name = li.querySelector('h2')!.textContent!;
     const text = fold([name,li.dataset.alias,li.querySelector('small')!.textContent,li.dataset.category].join(' '));
     const stats: (number|null)[] = JSON.parse(li.dataset.stats!);
@@ -26,16 +35,18 @@ export function setupCatalog() {
     const pick = li.querySelector<HTMLButtonElement>('.cat-pick')!;
     const open = li.querySelector<HTMLButtonElement>('.cat-open')!;
     const id = li.dataset.id!;
-    li.querySelector<HTMLElement>('.cat-buttons')!.hidden = false;
+    const buttons = li.querySelector<HTMLElement>('.cat-buttons')!;
+    buttons.hidden = false;
     open.hidden = false;
     open.addEventListener('click', () => show([li]));
+    tr.querySelector('button')!.addEventListener('click', () => show([li]));
     star.addEventListener('click', () => { toggleItem(key,id); render(); });
     pick.addEventListener('click', () => {
       if (chosen.has(id)) chosen.delete(id);
       else if (chosen.size < 2) chosen.add(id);
       updateTray();
     });
-    return { id, li, name, text, stats, star, pick };
+    return { id, li, tr, buttons, actions, statsCells, name, text, stats, star, pick };
   });
   function show(items: HTMLElement[]) {
     const two = items.length > 1;
@@ -81,6 +92,18 @@ export function setupCatalog() {
   let sort = sortButtons.find(b => b.dataset.sort === url.searchParams.get('sort'))?.dataset.sort || '';
   const initialDir = url.searchParams.get('dir');
   let asc = initialDir === 'asc' || (initialDir !== 'desc' && defaultAsc(sort));
+  // Keep a single set of interactive controls, including their focus and selection state.
+  function switchView() {
+    const grid = mode === 'grid';
+    root.dataset.view = mode;
+    list.hidden = !grid;
+    gridSort.hidden = !grid;
+    sortButtons.forEach((button, i) => (grid ? gridSort : headings[i]).append(button));
+    for (const {li, actions, buttons} of rows) {
+      if (grid) li.querySelector('.cat-main')!.after(buttons);
+      else actions.append(buttons);
+    }
+  }
   function render() {
     const favorites = new Set(read(key));
     saved.setAttribute('aria-pressed', String(only));
@@ -89,21 +112,22 @@ export function setupCatalog() {
     saved.setAttribute('aria-label', saved.title + ' ' + totalSaved);
     groups.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.group === group)));
     modes.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode === mode)));
-    root.dataset.view = mode;
     const terms = query.value.trim().split(/\s+/).map(fold);
     let metric = -1;
     const direction = asc ? (ja ? '昇順' : 'ascending') : (ja ? '降順' : 'descending');
-    for (const button of sortButtons) {
+    sortButtons.forEach((button, i) => {
       const { sort: field, index } = button.dataset;
       const label = button.textContent!.trim();
       const active = field === sort;
       if (active && index !== undefined) metric = Number(index);
+      if (active) headings[i].setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+      else headings[i].removeAttribute('aria-sort');
       button.dataset.dir = active ? (asc ? 'asc' : 'desc') : '';
       button.setAttribute('aria-pressed', String(active));
       button.setAttribute('aria-label', active
         ? (ja ? label + '・' + direction + '、押すと逆順' : label + ', ' + direction + ', press to reverse')
         : (ja ? label + 'で並べ替え' : 'Sort by ' + label));
-    }
+    });
     resetSort.hidden = !sort;
     const order = [...rows];
     if (metric >= 0) order.sort((a,b) => {
@@ -113,19 +137,22 @@ export function setupCatalog() {
     });
     if (sort === 'name') order.sort((a,b)=>(asc ? 1 : -1) * a.name.localeCompare(b.name,'en'));
     let count = 0;
-    for (const {id,li,text,star,stats} of order) {
+    for (const {id,li,tr,text,star,statsCells} of order) {
       const on = favorites.has(id);
       star.setAttribute('aria-pressed',String(on));
-      li.hidden = (only && !on) || (!!group && group !== li.dataset.category) || !terms.every(t=>text.includes(t));
+      tr.hidden = li.hidden = (only && !on) || (!!group && group !== li.dataset.category) || !terms.every(t=>text.includes(t));
       if (!li.hidden) count++;
-      const primary = metric >= 0 ? metric : Math.max(0,stats.findIndex(s=>s!==null));
-      li.querySelectorAll<HTMLElement>('.cat-quick span').forEach((span,i)=>{span.hidden = i !== primary;});
+      statsCells.forEach((cell,i) => cell.classList.toggle('sorted', i === metric));
+      li.querySelectorAll('.cat-quick span').forEach((span,i) => span.classList.toggle('sorted', i === metric));
     }
     const orderKey = sort + (asc ? ':asc' : ':desc');
     if (list.dataset.order !== orderKey) {
       list.replaceChildren(...order.map(row=>row.li));
+      body.replaceChildren(...order.map(row=>row.tr));
       list.dataset.order = orderKey;
+      wrap.scrollTop = 0;
     }
+    table.hidden = mode === 'grid' || !count;
     output.textContent = ja ? count + '件' : count + (count === 1 ? ' item' : ' items');
     empty.hidden = !!count;
     empty.querySelector('p')!.textContent = only && !favorites.size
@@ -138,7 +165,11 @@ export function setupCatalog() {
     }
     if (url.href !== location.href) history.replaceState(null,'',url);
   }
-  query.addEventListener('input', render);
+  function refreshFilters() {
+    wrap.scrollTo(0,0);
+    render();
+  }
+  query.addEventListener('input', refreshFilters);
   sortButtons.forEach(button => button.addEventListener('click', () => {
     const field = button.dataset.sort!;
     asc = sort === field ? !asc : defaultAsc(field);
@@ -151,28 +182,32 @@ export function setupCatalog() {
     asc = false;
     render();
   });
-  saved.addEventListener('click', () => { only = !only; render(); });
+  saved.addEventListener('click', () => { only = !only; refreshFilters(); });
   groups.forEach(button=>button.addEventListener('click', () => {
     group = group === button.dataset.group ? '' : button.dataset.group!;
-    render();
+    refreshFilters();
     button.scrollIntoView({block:'nearest',inline:'nearest'});
   }));
   modes.forEach(button=>button.addEventListener('click', () => {
+    if (mode === button.dataset.mode) return;
     mode = button.dataset.mode!;
     write('catalogView',[mode]);
+    switchView();
     render();
   }));
   empty.querySelector('button')!.addEventListener('click', () => {
     only = false;
     query.value = group = '';
-    render();
+    refreshFilters();
     groups[0].focus();
   });
   window.addEventListener('storage',render);
   window.addEventListener('pageshow',e=>{if(e.persisted)render();});
   root.classList.add('interactive');
   root.querySelector<HTMLElement>('.catalog-filters')!.hidden = false;
+  switchView();
   updateTray();
   render();
+  setupTables('.cat-table table');
   if (group) groups.find(b=>b.dataset.group===group)?.scrollIntoView({block:'nearest',inline:'nearest'});
 }
