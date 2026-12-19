@@ -39,7 +39,7 @@ const articleUrl = new URL(guideUrl(post), Astro.site).href;
 const line = 'https://line.me/R/share?text=' + encodeURIComponent(data.title + '\n' + articleUrl);
 share.searchParams.set('text', data.title + ' | GTA6 Labo');
 share.searchParams.set('url', articleUrl);
-share.searchParams.set('hashtags', 'GTA6,GTAⅥ');
+share.searchParams.set('hashtags', 'GTA6,GTAVI');
 const date = (data.updatedDate ?? data.pubDate).toISOString().slice(0, 10);
 const tocTitle = ja ? '目次' : 'On this page';
 ---
