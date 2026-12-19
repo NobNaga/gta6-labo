@@ -7,7 +7,7 @@
   {"id":"m350","category":"lmg","name":"ADB M350","alias":"マシンガン","price":10000,"damage":6.5,"capacity":100,"location":{"ja":"アミュネーション（拡張品揃え）","en":"Ammu-Nation (expanded stock)"}},
   {"id":"bat","category":"melee","name":"Baseball Bat","alias":"野球バット","location":{"ja":"キー・レントの海沿いのウッドデッキ付近","en":"Beachfront deck in Key Lento"}},
   {"id":"frag","category":"throw","name":"Frag Grenade","alias":"手榴弾 グレネード","price":140,"location":{"ja":"アミュネーション","en":"Ammu-Nation"}},
-  {"id":"ff-sr","category":"sniper","name":"Fairview FF-SR","alias":"フェアビュー","price":2950,"damage":8,"range":8.4,"location":{"ja":"アミュネーション（拡張品揃え）","en":"Ammu-Nation (expanded stock)"}},
+  {"id":"ff-sr","category":"sniper","name":"Fairview FF-SR","alias":"フェアビュー","price":2950,"damage":8,"range":8.4,"capacity":10,"location":{"ja":"アミュネーション（拡張品揃え）","en":"Ammu-Nation (expanded stock)"}},
   {"id":"kz59","category":"assault","name":"Kozlov KZ-59","alias":"コズロフ","price":1250,"damage":5.4,"capacity":30,"location":{"ja":"アミュネーション（拡張品揃え）","en":"Ammu-Nation (expanded stock)"}},
   {"id":"duke1922","category":"pistol","name":"Duke 1922","alias":"デューク","price":1050,"damage":5.5,"location":{"ja":"アミュネーション","en":"Ammu-Nation"}},
   {"id":"moreland850","category":"shotgun","name":"Fortune & Son Moreland 850","alias":"モアランド","price":700,"damage":7.5,"location":{"ja":"アミュネーション","en":"Ammu-Nation"}},

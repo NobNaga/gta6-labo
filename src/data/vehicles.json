@@ -16,5 +16,19 @@
   {"id":"volatus","category":"heli","name":"Buckingham Volatus","alias":"バッキンガム ヴォラタス","location":{"ja":"タラロコ湖のクラブハウス脇のヘリポート","en":"Helipad beside Tallaloko Clubhouse on Lake Tallaloko"}},
   {"id":"speeder","category":"boat","name":"Speeder 700 GT","alias":"スピーダー 700 GT","location":{"ja":"ボブキャット・バイト付近の木製桟橋脇","en":"By the wooden pier near Bobcat Bight"}},
   {"id":"furia","category":"super","name":"Piccia Furia","alias":"ピッチア フューリア","speed":7.8,"accel":8.2,"road":7.3,"dirt":3.6,"location":{"ja":"ピーコック・エステーツの邸宅周辺","en":"Mansion in Peacock Estates"},"registration":66250,"sale":9850},
-  {"id":"sanchez","category":"bike","name":"Maibatsu Sanchez","alias":"マイバツ サンチェス オフロード","speed":3.9,"accel":5.9,"road":5.2,"dirt":7.7,"registration":3950,"sale":500,"location":{"ja":"オーシャンビーチの海沿いの公園脇にあるバイク置き場","en":"Motorcycle parking beside the beachfront park in Ocean Beach"}}
+  {"id":"sanchez","category":"bike","name":"Maibatsu Sanchez","alias":"マイバツ サンチェス オフロード","speed":3.9,"accel":5.9,"road":5.2,"dirt":7.7,"registration":3950,"sale":500,"location":{"ja":"オーシャンビーチの海沿いの公園脇にあるバイク置き場","en":"Motorcycle parking beside the beachfront park in Ocean Beach"}},
+  {"id":"carbonizzare","category":"sports","name":"Grotti Carbonizzare","alias":"グロッティ カーボニザーレ","speed":6.3,"accel":7.1,"road":6.0,"dirt":3.6,"free":{"ja":"チャプター4「Company Cars」で選ぶと登録済みで入手。各主人公につき1台まで。","en":"Choose this car in Chapter 4’s Company Cars. Each protagonist gets one registered car for free."}},
+  {"id":"coquette-d10","category":"sports","name":"Invetero Coquette D10","alias":"インヴェテロ コケット D10","speed":7.0,"accel":7.5,"road":6.5,"dirt":3.6},
+  {"id":"banshee","category":"sports","name":"Bravado Banshee","alias":"ブラヴァド バンシー","speed":6.0,"accel":6.3,"road":5.8,"dirt":3.8},
+  {"id":"neon","category":"sports","name":"Pfister Neon","alias":"フィスター ネオン","speed":7.1,"accel":7.4,"road":5.9,"dirt":3.9},
+  {"id":"growler","category":"sports","name":"Pfister Growler","alias":"フィスター グロウラー","speed":5.5,"accel":6.3,"road":6.8,"dirt":3.9},
+  {"id":"sultan","category":"sports","name":"Emperor Sultan","alias":"エンペラー スルタン","speed":4.9,"accel":6.1,"road":4.4,"dirt":4.5},
+  {"id":"dominator","category":"muscle","name":"Vapid Dominator","alias":"ヴェイピッド ドミネーター","speed":5.6,"accel":6.0,"road":4.4,"dirt":3.9},
+  {"id":"dominator-gt","category":"muscle","name":"Vapid Dominator GT","alias":"ヴェイピッド ドミネーター GT","speed":6.3,"accel":6.8,"road":5.7,"dirt":3.9},
+  {"id":"vigero-zx-convertible","category":"muscle","name":"Declasse Vigero ZX Convertible","alias":"デクラス ヴィゲロ ZX コンバーチブル","speed":6.6,"accel":6.8,"road":5.4,"dirt":3.9},
+  {"id":"baller","category":"suv","name":"Gallivanter Baller","alias":"ガリバンター ボーラー","speed":5.1,"accel":6.2,"road":4.4,"dirt":5.0},
+  {"id":"jubilee","category":"suv","name":"Buckingham Jubilee","alias":"バッキンガム ジュビリー","speed":5.4,"accel":6.1,"road":4.4,"dirt":5.1},
+  {"id":"astron","category":"suv","name":"Pfister Astron","alias":"フィスター アストロン","speed":5.3,"accel":6.5,"road":5.1,"dirt":4.5,"sale":4620},
+  {"id":"dubsta","category":"suv","name":"Benefactor Dubsta","alias":"ベネファクター ダブスタ","speed":4.7,"accel":5.5,"road":3.9,"dirt":5.0},
+  {"id":"kamacho","category":"suv","name":"Canis Kamacho","alias":"カニス カマチョ","speed":3.7,"accel":4.7,"road":3.4,"dirt":6.7,"free":{"ja":"チャプター4「Company Cars」で選ぶと登録済みで入手。各主人公につき1台まで。","en":"Choose this car in Chapter 4’s Company Cars. Each protagonist gets one registered car for free."}}
 ]
