@@ -4,6 +4,7 @@ description: "GTA6の本編は全5チャプター・91ミッションとされ�
 pubDate: 2026-12-19
 image: /assets/thumb-mission-chapter1-list.webp
 category: missions
+related: [mission-chapter2-list]
 sources: []
 draft: false
 ---
