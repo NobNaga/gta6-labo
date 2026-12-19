@@ -2,6 +2,7 @@
 title: "GTA6 Money Methods Ranked by Dollars Per Minute (Early Game, Chapters 1-2)"
 description: "Early-game money methods in GTA6 ranked by dollars per minute: the Apollo warehouse, the parrot job, selling cars to Moses, store robberies and more. Figures are reported estimates."
 pubDate: 2026-12-19T09:05:00+09:00
+updatedDate: 2026-12-19T23:40:00+09:00
 image: /assets/thumb-money-ranking.webp
 category: basics
 related: [money-making, stash-bag-guide]
@@ -46,6 +47,10 @@ The register alone pays only about $40; emptying the back office brings the tota
 ## Not ranked: Kenton's wreck diving
 
 The sunken-treasure dives unlocked after Island Dreams in Chapter 1 are reported at about $1,400 to $2,400 per treasure. Dive time varies a lot by wreck, so it is left out of the per-minute ranking and listed as a reference instead. It is still a reasonable early earner.
+
+## About the December 8 update (checked December 19, 2026)
+
+Every entry in this ranking is based on figures measured or reported for legitimate money-making methods. The glitch reported to have been quietly fixed in the December 8 update was the stash-bag value glitch, which is not part of this ranking. There are unconfirmed reports of successor glitches, but we could not verify them, so this article does not cover them. We will keep checking that these figures stay current.
 
 ## Keeping the rate from dropping
 
