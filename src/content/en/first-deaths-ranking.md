@@ -2,6 +2,7 @@
 title: "GTA6 First-Death Ranking: 116 Players Share How They Died First"
 description: "We tallied 116 first-death stories from two overseas Reddit threads asking how players first died in GTA6. Traffic accidents tied for second. Here is the full ranking with the funniest real examples."
 pubDate: 2026-12-19T23:08:31+09:00
+image: /assets/thumb-first-deaths-ranking.webp
 category: basics
 related: [beginner-tips, wanted-escape, health-and-armor]
 sources: []
