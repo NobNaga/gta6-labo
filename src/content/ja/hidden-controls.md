@@ -2,6 +2,7 @@
 title: "GTA6の隠し操作まとめ｜転覆した車の戻し方・自動運転・エンジンかけたまま降車"
 description: "GTA6には説明されないまま使える操作が多くあります。転覆した車を戻す、エンジンをかけたまま降りる、シネマティックモードの自動運転など、見落としがちな操作をPS5とXboxの早見表にまとめます。"
 pubDate: 2026-12-19T09:06:00+09:00
+image: /assets/thumb-hidden-controls.webp
 category: howto
 related: [driving-controls, controls-and-settings, shooting-controls]
 sources: []
