@@ -4,7 +4,7 @@ description: "GTA6チャプター2「Paradise Lost」の全11ミッションを�
 image: /assets/thumb-mission-chapter2-list.webp
 pubDate: 2026-12-20T00:01:00+09:00
 category: missions
-related: [mission-chapter1-list, money-making, mission-gone-fishing]
+related: [mission-chapter1-list, mission-chapter3-list, money-making, mission-gone-fishing]
 sources: []
 draft: false
 ---

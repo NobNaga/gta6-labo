@@ -4,7 +4,7 @@ description: "GTA 6's story is reported to span 5 chapters and 91 missions. Here
 pubDate: 2026-12-19
 image: /assets/thumb-mission-chapter1-list.webp
 category: missions
-related: [mission-chapter2-list]
+related: [mission-chapter2-list, mission-chapter3-list]
 sources: []
 draft: false
 ---
