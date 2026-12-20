@@ -6,6 +6,7 @@ import SearchField from './SearchField.astro';
 import LibraryList from './LibraryList.astro';
 import Icon from './Icon.astro';
 import ChapterGuide from './ChapterGuide.astro';
+import MediaPicks from './MediaPicks.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ja = lang === 'ja';
@@ -57,6 +58,7 @@ const shortcuts = [['howto/hidden-controls/','隠し操作','Tricks'],['map/?gro
       ))}</ul>
     </section>}
   </div>
+  <MediaPicks {lang} mode="home" />
   <LibraryList {posts} {lang} mode="popular" />
   <section class="browse">
     <h2>{ja ? 'カテゴリから探す' : 'Browse by category'}</h2>

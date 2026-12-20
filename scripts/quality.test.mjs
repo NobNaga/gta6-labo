@@ -7,6 +7,21 @@ import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import remarkArticle from './remark-article.mjs';
 import { padInputs } from '../src/padKeys.ts';
 import { articleData } from '../src/articleData.ts';
+import { mediaSource,publishedPicks } from '../src/mediaPicks.ts';
+
+test('media picks normalize public links, reject invalid or duplicate input and omit drafts',()=>{
+  const url='https://www.youtube.com/watch?v=VQRLujxTm3c';
+  for(const link of ['https://youtu.be/VQRLujxTm3c?si=test','https://youtube.com/shorts/VQRLujxTm3c',url+'&t=6']) {
+    assert.equal(mediaSource(link).href,url);
+  }
+  assert.equal(mediaSource('https://twitter.com/RockstarGames/status/1920181314092765494?s=20').href,'https://x.com/RockstarGames/status/1920181314092765494');
+  for(const link of ['https://youtube.com.example.org/watch?v=VQRLujxTm3c','https://x.com/abc','javascript:alert(1)','https://user@x.com/abc/status/1'])
+    assert.throws(()=>mediaSource(link));
+  const row={url,author:'Example',ja:['タイトル','説明'],en:['Title','Note'],guides:[]};
+  assert.throws(()=>publishedPicks([row,{...row,url:'https://youtu.be/VQRLujxTm3c'}]));
+  assert.throws(()=>publishedPicks([{...row,spoiler:'false'}]));
+  assert.deepEqual(publishedPicks([{draft:true},row]).map(p=>p.href),[url]);
+});
 
 test('local spoilers hide only the marked range, including headings and reference tables',async()=>{
   const parser=await createMarkdownProcessor({remarkPlugins:[remarkArticle]});

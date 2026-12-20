@@ -39,6 +39,7 @@ const links = [
   { href: base + '#chapter', label: ja ? '進行度別の攻略' : 'Story guides' },
   { href: base + 'money/', label: ja ? '金策シミュレーター' : 'Money calculator' },
   { href: base + 'progress/', label: ja ? '収集の進み具合' : 'Collectible tracker' },
+  { href: base + 'picks/', label: ja ? '厳選動画・投稿' : 'Videos and posts' },
   ...slugs.map(s => ({ href: base + s + '/', label: categories[s][lang] })),
 ];
 const current = (href: string) => Astro.url.pathname === href ? 'page' : href !== base && Astro.url.pathname.startsWith(href) ? 'location' : undefined;

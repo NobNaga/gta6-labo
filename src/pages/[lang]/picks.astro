@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import MediaPicks from '../../components/MediaPicks.astro';
+import Icon from '../../components/Icon.astro';
+import {languages} from '../../guides';
+import entries from '../../data/picks.json';
+export function getStaticPaths() {
+  return languages.map(lang=>({params:{lang},props:{lang}}));
+}
+const {lang}=Astro.props;
+const ja=lang==='ja';
+const title=ja?'GTA6 厳選動画・投稿':'GTA VI videos and posts';
+const description=ja?'GTA6 Laboが選んだYouTube動画とXの投稿を、見どころとともに紹介します。':'YouTube videos and X posts selected by GTA6 Labo.';
+---
+<Base {lang} {title} {description} wide>
+  <div class="pick-page">
+    <nav class="crumbs" aria-label={ja?'パンくず':'Breadcrumb'}>
+      <a href={'/'+lang+'/'}>{ja?'ホーム':'Home'}</a><Icon name="next" size={15}/>{ja?'厳選動画・投稿':'Videos and posts'}
+    </nav>
+    <h1 class="heading">{title}</h1>
+    <MediaPicks {lang} mode="archive" />
+    {!entries.some(row=>!('draft' in row && row.draft)) && <p>{ja?'現在、紹介中の投稿はありません。':'No current picks.'}</p>}
+  </div>
+</Base>
+<style>
+  .pick-page { max-width:760px; margin:auto; }
+</style>

@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://www.youtube.com/watch?v=9zVIy_La7nk",
+    "author": "Digital Foundry",
+    "ja": ["光の反射で見るGTA6の映像技術", "第2弾トレーラーの技術解説です。街の光や車体の映り込みに注目です。英語音声。"],
+    "en": ["How GTA VI handles light and reflections", "Digital Foundry breaks down the lighting and ray tracing in Trailer 2."],
+    "guides": ["photo-mode"]
+  },
+  {
+    "url": "https://x.com/RockstarGames/status/1920181314092765494",
+    "author": "Rockstar Games",
+    "ja": ["第2弾予告編の収録方法", "PS5での収録と、プレイ映像とカットシーンの割合についての公式投稿です。"],
+    "en": ["How much of Trailer 2 is gameplay?", "Rockstar explains the PS5 capture and the split between gameplay and cutscenes."],
+    "guides": ["basics-overview"]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=VQRLujxTm3c",
+    "author": "Rockstar Games",
+    "ja": ["ジェイソンとルシアの公式予告編", "第2弾では、2人の日常から事件に巻き込まれるまでの関係を追えます。"],
+    "en": ["Jason and Lucia in Trailer 2", "Watch the two leads go from everyday life to a job gone wrong."],
+    "guides": ["character-switch", "character-unique-actions", "basics-overview"]
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=QdBZY2fkU-0",
+    "author": "Rockstar Games",
+    "ja": ["バイスシティを巡る第1弾予告編", "ビーチから夜の大通りまで、街の風景を短いカットで見比べられます。"],
+    "en": ["A first look at Vice City", "Revisit the beaches and nighttime streets of Vice City in the original reveal trailer."],
+    "guides": ["photo-mode"]
+  }
+]

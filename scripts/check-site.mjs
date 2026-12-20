@@ -16,6 +16,13 @@ const links = [];
 const problems = new Set();
 const sitemap = [...files].filter(file => /^sitemap-\d+\.xml$/.test(file)).map(read).join('');
 const articles = JSON.parse(read('article-ids.json'));
+for(const pick of JSON.parse(readFileSync('src/data/picks.json','utf8'))) {
+  if(pick.draft) continue;
+  for(const id of pick.guides??[]) {
+    if(!articles.ja.includes(id) || !articles.en.includes(id))
+      throw Error('厳選動画・投稿の関連記事IDが見つかりません '+id+' / '+pick.url);
+  }
+}
 const fail = (page, reason) => problems.add(page + '  ' + reason);
 
 if (!read('404.html').includes('noindex') || !files.has('sw.js')) throw Error('Missing 404 page or service worker');

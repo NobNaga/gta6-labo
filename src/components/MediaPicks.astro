@@ -1,0 +1,104 @@
+---
+import entries from '../data/picks.json';
+import { publishedPicks } from '../mediaPicks';
+import type { Lang } from '../guides';
+import Icon from './Icon.astro';
+interface Props {lang:Lang; mode:'home'|'article'|'archive'; guide?:string}
+const {lang,mode,guide}=Astro.props;
+const ja=lang==='ja';
+const all=mode==='archive';
+const rows=publishedPicks(entries).filter(p=>!guide || p.guides?.includes(guide))
+  .slice(0,all?Infinity:guide?2:3);
+const title=guide?(ja?'関連動画・投稿':'Related videos and posts'):(ja?'厳選動画・投稿':'Videos and posts');
+const filters=[['all',ja?'すべて':'All'],['youtube','YouTube'],['x','X']];
+---
+{rows.length>0 && <section class="picks" data-mode={mode} aria-label={title}>
+  {!all && <div class:list={['picks-head',{'library-head':mode==='home'}]}>
+    <h2>{title}</h2>
+    <a href={'/'+lang+'/picks/'}>{ja?'もっと見る':'View all'} <Icon name="next" size={15}/></a>
+  </div>}
+  {all && <div class="picks-filter" role="group" aria-label={ja?'掲載先':'Platform'} hidden>
+    {filters.map(([kind,label])=><button type="button" data-filter={kind} aria-pressed={kind==='all'?'true':'false'}>{label}</button>)}
+    <output aria-live="polite"></output>
+  </div>}
+  <ul role="list">
+    {rows.map(p=>{
+      const video=p.kind==='youtube';
+      const [label,note]=p[lang];
+      const Box=p.spoiler?'details':'div';
+      return <li data-kind={p.kind}>
+        <Box>
+          {p.spoiler && <summary><span>{ja?'ネタバレ':'Spoiler'}</span> {label}</summary>}
+          <div data-nosnippet={p.spoiler?'':undefined}>
+            <a class="pick-link" href={p.href} target="_blank" rel="noopener noreferrer" data-video={video?p.id:undefined}>
+              <span class="pick-icon" aria-hidden="true">
+                {video?<><img src={'https://i.ytimg.com/vi/'+p.id+'/hqdefault.jpg'} alt="" loading="lazy" width="96" height="54" referrerpolicy="no-referrer"/>
+                  <svg viewBox="0 0 32 22" width="27" height="19"><rect width="32" height="22" rx="6" fill="#ed0025"/><path fill="white" d="M13 5.5v11L23 11z"/></svg></>:
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M18.9 2h3.3l-7.4 8.5L23.5 22h-6.8l-5.3-7-6.1 7H2l7.9-9L1.5 2h7l4.9 6.4L18.9 2Zm-1.2 18h1.8L7.5 3.9h-2L17.7 20Z"/></svg>}
+              </span>
+              <span class="pick-info">
+                <strong>{label}</strong>
+                <small>{video?'YouTube':'X'} · {p.author}</small>
+              </span>
+              {!video && <span class="out" aria-hidden="true">↗</span>}
+            </a>
+            {all && <p>{note}</p>}
+            {video && <div class="pick-player" hidden>
+              <div class="pick-player-head">
+                <a href={p.href} target="_blank" rel="noopener noreferrer">{ja?'YouTubeで開く':'Open on YouTube'} ↗</a>
+                <button type="button"><Icon name="close" size={17}/>{ja?'閉じる':'Close'}</button>
+              </div>
+            </div>}
+          </div>
+        </Box>
+      </li>
+    })}
+  </ul>
+  {all && rows.length>12 && <button type="button" class="more-picks" hidden>{ja?'もっと見る':'Show more'}</button>}
+</section>}
+<script>
+  import {setupPicks} from '../pickPlayer';
+  document.querySelectorAll<HTMLElement>('.picks').forEach(setupPicks);
+</script>
+<style>
+  .picks { margin:28px auto 0; min-width:0; }
+  .picks[data-mode=archive] { margin-top:16px; }
+  .picks-head,.pick-player-head,.picks-filter { display:flex; align-items:center; gap:8px; }
+  .picks-head,.pick-player-head { justify-content:space-between; }
+  .picks-head h2 { font-size:1.15rem; }
+  .picks[data-mode=article] h2 { border-left:4px solid var(--highlight); padding-left:9px; font-size:1.05rem; }
+  .picks-head a,.pick-player-head a,.pick-player-head button { display:inline-flex; align-items:center; min-height:44px; font-size:.88rem; text-decoration:none; gap:4px; }
+  .picks ul { padding:0; margin:0; list-style:none; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+  .picks li { margin:0; padding:0 13px; }
+  .picks li:has(~ li:not([hidden])) { border-bottom:1px solid var(--line); }
+  .pick-link { display:flex; align-items:center; gap:12px; padding:12px 0; color:var(--ink); text-decoration:none; }
+  .pick-link:hover strong,.pick-link:focus-visible strong { color:var(--cyan); }
+  .pick-icon { position:relative; display:grid; place-items:center; width:88px; aspect-ratio:16/9; flex:none; background:#090b11; border:1px solid #34394a; border-radius:7px; overflow:hidden; }
+  .pick-icon img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .pick-icon svg { position:relative; filter:drop-shadow(0 1px 3px #0009); }
+  .pick-info { min-width:0; }
+  .pick-info strong,.pick-info small { display:block; line-height:1.5; }
+  .pick-info strong { font-size:1rem; line-break:strict; }
+  .pick-info small,.picks-filter output,.out { color:var(--muted); font-size:.82rem; }
+  .pick-info small { margin-top:3px; }
+  .out,.picks-filter output { margin-left:auto; }
+  .picks p { font-size:.93rem; margin:0 0 14px; line-height:1.65; color:var(--muted); }
+  .picks summary { padding:12px 0; cursor:pointer; font-weight:650; font-size:.95rem; }
+  .picks summary span { font-size:.82rem; color:var(--gold); white-space:nowrap; }
+  .picks-filter { margin-bottom:12px; }
+  .picks-filter button,.more-picks { border-radius:8px; border:1px solid var(--line); padding:7px 14px; min-height:42px; font-weight:700; font-size:.9rem; }
+  .picks-filter button[aria-pressed=true] { background:var(--pink); color:#140d1c; }
+  .more-picks { margin-top:12px; width:100%; }
+  .pick-player { padding-bottom:12px; max-width:760px; margin-inline:auto; }
+  .pick-player-head { border-top:1px solid var(--line); }
+  .pick-player :global(iframe) { display:block; margin:auto; border:0; width:100%; aspect-ratio:16/9; min-height:200px; background:#08090f; border-radius:8px; }
+  @media(max-width:600px) {
+    .picks li { padding-inline:10px; }
+    .pick-link { padding:10px 0; gap:10px; }
+    .pick-icon { width:70px; }
+    .pick-info strong { font-size:.94rem; }
+    .pick-info small { font-size:.78rem; }
+    .picks-filter button { padding-inline:10px; }
+    .picks p { font-size:.89rem; }
+  }
+</style>

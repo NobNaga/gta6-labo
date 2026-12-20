@@ -6,6 +6,7 @@ import Icon from '../../../components/Icon.astro';
 import Platform from '../../../components/Platform.astro';
 import '../../../styles/padKeys.css';
 import ArticleBody from '../../../components/ArticleBody.astro';
+import MediaPicks from '../../../components/MediaPicks.astro';
 import ReaderTools from '../../../components/ReaderTools.astro';
 import '../../../styles/article.css';
 import { articleData } from '../../../articleData';
@@ -120,6 +121,7 @@ const tocTitle = ja ? '目次' : 'On this page';
           </div>}
         </div>
       </div>
+      <MediaPicks {lang} mode="article" guide={post.id} />
     </Body>
     <div class="share" data-url={articleUrl} data-title={data.title}>
       <a href={share.href} target="_blank" rel="noopener" aria-label={shareLabel} title={shareLabel}>
