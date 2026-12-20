@@ -870,5 +870,23 @@
       "ja": "アミュネーション（拡張品揃え）",
       "en": "Ammu-Nation (expanded stock)"
     }
-  }
+  },
+  {"id":"tallaloko-knife","category":"melee","name":"Tallaloko Knife","alias":"タラロコナイフ","location":{"ja":"タラロコ湖西岸の小屋の2階","en":"Upstairs in a cabin on the west shore of Lake Tallaloko"}},
+  {"id":"molotov","category":"throw","name":"Molotov Cocktail","alias":"火炎瓶","location":{"ja":"ワトソン湾周辺","en":"Watson Bay area"}},
+  {"id":"hammer","category":"melee","name":"Hammer","alias":"ハンマー","location":{"ja":"トレーラー内のカウンター","en":"On a counter in a trailer"}},
+  {"id":"machete","category":"melee","name":"Machete","alias":"マチェーテ","location":{"ja":"ポートゲルホーンの干し草の上","en":"On hay bales in Port Gellhorn"}},
+  {"id":"golf-club","category":"melee","name":"Golf Club","alias":"ゴルフクラブ","location":{"ja":"ゴルフの練習場所のポーチ下","en":"Under the porch at a golf practice area"}},
+  {"id":"wrench","category":"melee","name":"Wrench","alias":"レンチ","location":{"ja":"塔の足元","en":"At the base of a tower"}},
+  {"id":"pipe-wrench","category":"melee","name":"Pipe Wrench","alias":"パイプレンチ","location":{"ja":"ボウリング場のレーン奥の工具箱","en":"On a toolbox behind the bowling lanes"}},
+  {"id":"cleaver","category":"melee","name":"Cleaver","alias":"肉切り包丁","location":{"ja":"屋上から入れる店舗の中","en":"Inside a shop accessible from the roof"}},
+  {"id":"sledgehammer","category":"melee","name":"Sledgehammer","alias":"大ハンマー","location":{"ja":"質屋の階段","en":"On the steps of a pawn shop"}},
+  {"id":"shovel","category":"melee","name":"Shovel","alias":"シャベル","location":{"ja":"ガレージの壁","en":"Hanging on a garage wall"}},
+  {"id":"rocket-launcher","category":"launcher","name":"Rocket Launcher","alias":"ロケットランチャー ロケラン","location":{"ja":"フェザーストーン諸島の難破船近く、浜辺の木箱","en":"In a beach crate by a wreck in the Featherstone Islands"}},
+  {"id":"baton","category":"melee","name":"Baton","alias":"警棒","price":160,"location":{"ja":"武器店（品揃えによる）","en":"Weapon shop, subject to stock"}},
+  {"id":"bushcraft-knife","category":"melee","name":"Bushcraft Knife","alias":"ブッシュクラフトナイフ","price":230,"location":{"ja":"武器店（品揃えによる）","en":"Weapon shop, subject to stock"}},
+  {"id":"edc-knife","category":"melee","name":"EDC Knife","alias":"EDCナイフ","price":275,"location":{"ja":"武器店（品揃えによる）","en":"Weapon shop, subject to stock"}},
+  {"id":"combat-knife","category":"melee","name":"Combat Knife","alias":"コンバットナイフ","price":285,"location":{"ja":"武器店（品揃えによる）","en":"Weapon shop, subject to stock"}},
+  {"id":"switchblade","category":"melee","name":"Switchblade","alias":"飛び出しナイフ","price":290,"location":{"ja":"武器店（品揃えによる）","en":"Weapon shop, subject to stock"}},
+  {"id":"diving-knife","category":"melee","name":"Diving Knife","alias":"ダイビングナイフ","price":300,"location":{"ja":"武器店（品揃えによる）","en":"Weapon shop, subject to stock"}},
+  {"id":"survival-knife","category":"melee","name":"Survival Knife","alias":"サバイバルナイフ","price":315,"location":{"ja":"武器店（品揃えによる）","en":"Weapon shop, subject to stock"}}
 ]

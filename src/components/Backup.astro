@@ -4,7 +4,7 @@ const {ja}=Astro.props;
 ---
 <details class="backup">
   <summary>{ja?'保存データの引き継ぎ':'Back up or transfer saves'}</summary>
-  <p>{ja?'記事・操作・図鑑のお気に入りとマップの記録をまとめて保存します。閲覧履歴と現在地は含みません。':'Save articles, controls, catalog favorites and map progress. History and position are excluded.'}</p>
+  <p>{ja?'記事・操作・図鑑・地点のお気に入りと、地図・収集の記録を保存します。履歴と現在地は含みません。読み込み時は重複を除き、収集数は多い方を残します。':'Save favorites, map checks and collectible counts. History and position are excluded. Import skips duplicates and keeps the higher count per goal.'}</p>
   <div>
     <button type="button" data-backup>{ja?'書き出す':'Export'}</button>
     <button type="button" data-load>{ja?'ファイルを選ぶ':'Select file'}</button>
@@ -14,7 +14,7 @@ const {ja}=Astro.props;
   <button type="button" data-merge hidden>{ja?'今の記録に追加する':'Add to existing saves'}</button>
 </details>
 <style>
-  details { background:#151a2a; border:var(--rule); border-radius:12px; margin-top:18px; padding:0 14px; }
+  details { background:#151a2a; border:1px solid var(--line); border-radius:12px; margin-top:18px; padding:0 14px; }
   summary { cursor:pointer; padding:14px 0; color:var(--cyan); font-weight:700; }
   p { font-size:.9rem; margin:0 0 12px; }
   p:empty { margin:0; }

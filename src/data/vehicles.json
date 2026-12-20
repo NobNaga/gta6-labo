@@ -31,5 +31,15 @@
   {"id":"astron","category":"suv","name":"Pfister Astron","alias":"フィスター アストロン","speed":5.3,"accel":6.5,"road":5.1,"dirt":4.5,"sale":4620},
   {"id":"dubsta","category":"suv","name":"Benefactor Dubsta","alias":"ベネファクター ダブスタ","speed":4.7,"accel":5.5,"road":3.9,"dirt":5.0},
   {"id":"kamacho","category":"suv","name":"Canis Kamacho","alias":"カニス カマチョ","speed":3.7,"accel":4.7,"road":3.4,"dirt":6.7,"free":{"ja":"チャプター4「Company Cars」で選ぶと登録済みで入手。各主人公につき1台まで。","en":"Choose this car in Chapter 4’s Company Cars. Each protagonist gets one registered car for free."}},
-  {"id":"comet-88","category":"sports","name":"Pfister Comet '88","alias":"フィスター コメット '88","speed":6.1,"accel":6.4,"road":6.5,"dirt":4.0,"registration":34250,"sale":17050,"location":{"ja":"バルセロ、カプリ、オーシャンビーチ周辺の交通","en":"Traffic around Balsero, Capri and Ocean Beach"},"free":{"ja":"チャプター4「Company Cars」で選ぶと登録済みで入手。各主人公につき1台まで。","en":"Choose this car in Chapter 4’s Company Cars. Each protagonist gets one registered car for free."}}
+  {"id":"comet-88","category":"sports","name":"Pfister Comet '88","alias":"フィスター コメット '88","speed":6.1,"accel":6.4,"road":6.5,"dirt":4.0,"registration":34250,"sale":17050,"location":{"ja":"バルセロ、カプリ、オーシャンビーチ周辺の交通","en":"Traffic around Balsero, Capri and Ocean Beach"},"free":{"ja":"チャプター4「Company Cars」で選ぶと登録済みで入手。各主人公につき1台まで。","en":"Choose this car in Chapter 4’s Company Cars. Each protagonist gets one registered car for free."}},
+  {"id":"tempesta","category":"super","name":"Pegassi Tempesta","alias":"ペガッシ テンペスタ","speed":7.6,"accel":7.8,"road":6.9,"dirt":3.8},
+  {"id":"jugular","category":"sedan","name":"Ocelot Jugular","alias":"オセロット ジャギュラー","speed":6.5,"accel":7.3,"road":5.8,"dirt":4.5},
+  {"id":"elegy-90","category":"coupe","name":"Annis Elegy '90","alias":"アニス エレジー '90","speed":5.5,"accel":6.4,"road":4.9,"dirt":3.9},
+  {"id":"dominator-65","category":"muscle","name":"Vapid Dominator '65","alias":"ヴェイピッド ドミネーター '65","speed":5.1,"accel":5.6,"road":3.7,"dirt":4.5},
+  {"id":"caracara-4x4","category":"pickup","name":"Vapid Caracara 4x4","alias":"ヴェイピッド カラカラ 4x4","speed":4.2,"accel":5.1,"road":3.3,"dirt":6.7},
+  {"id":"sandking-xt","category":"pickup","name":"Vapid Sandking XT","alias":"ヴェイピッド サンドキング XT","speed":3.6,"accel":4.3,"road":3,"dirt":4.6},
+  {"id":"wastelander","category":"offroad","name":"HVY Wastelander","alias":"HVY ウェイストランダー","speed":3.1,"accel":3.8,"road":2.6,"dirt":7},
+  {"id":"sea-sparrow","category":"heli","name":"Nagasaki Sea Sparrow","alias":"ナガサキ シースパロー"},
+  {"id":"scorcher","category":"cycle","name":"Del Perro Scorcher","alias":"デルペロ スコーチャー"},
+  {"id":"bmx","category":"cycle","name":"Tuff BMX","alias":"タフ BMX"}
 ]

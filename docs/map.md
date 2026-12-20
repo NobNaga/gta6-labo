@@ -66,6 +66,12 @@
 
 追加後はスマホ幅で地図と一覧の両方を確認します。同じ記号が集まると件数が右上に重なり、異なる記号が混ざると件数だけが表示されます。チェック済みの印、選択中の白い照準も確認してください。
 
+## 収集と金策の更新
+
+- [収集管理](https://gta6labo.com/ja/progress/) は [収集ガイド](../src/content/ja/collectibles-intro.md) と [GTAtlasの条件一覧](https://gtatlas.app/ja/checklist) で照合した11項目が対象です。数値は各目標への進捗です。全体の達成率として合算しません。カードは完成セット数で入力します。水中33件だけ地図のチェックを集計し、残りは手入力です。特にフラミンゴは地図132地点と報告総数125個に差があるため、自動連携しません。
+- [金策計算](https://gta6labo.com/ja/money/) は [金策ランキング](../src/content/ja/money-ranking.md) の店舗・車売却と銀行の見込み額を使います。金額が変わったら日英の記事と `src/pages/[lang]/money.astro` を照合してください。繰り返しの条件が不明な初回限定報酬は回数計算に使いません。
+- [引き継ぎ](https://gta6labo.com/ja/saved/) は同じ記録を二重に足しません。手入力は項目ごとに大きい方を残します。編集時は地点ID、収集項目のキー、記事IDを維持します。追加したカテゴリや攻略ツールを横断検索に出す設定は [検索候補](../src/searchDirectory.ts) にあります。
+
 ## データと権利表示
 
 地図データは [Open GTA 6 Map（fbritoferreira）](https://github.com/fbritoferreira/gta6/tree/3524ee3cd83e498661b2cdd117847ae01b684bd8) の [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 公開版を利用しています。地点の抽出・再分類、日本語表示、座標の量子化、配色・描画の変更を行いました。ページのクレジット、変更表示、ライセンスリンクと [Leafletの著作権表示](../public/licenses/leaflet.txt) を維持します。ゲーム画像や他サイトの地図タイル・アイコンは取り込みません。

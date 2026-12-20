@@ -94,6 +94,10 @@ if (pins.some(p=>!groups.has(p.group))) throw new Error('Missing map filter');
       </div>
     </div>
     <noscript>{ja?'マップにはJavaScriptが必要です。':'Enable JavaScript to use this map.'}</noscript>
+    <nav class="atlas-extra">
+      <a href={`/${lang}/progress/`}>{ja?'収集の進み具合':'Collectible tracker'} →</a>
+      <a href={`/${lang}/money/`}>{ja?'金策計算':'Money calculator'} →</a>
+    </nav>
     <details class="atlas-guide">
       <summary>{ja?'マップの使い方・注意点':'Map help and notes'}<Icon name="next" size={17}/></summary>
       <div>

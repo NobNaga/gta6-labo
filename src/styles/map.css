@@ -1,4 +1,6 @@
 .atlas { --rule: 1px solid #393f56; }
+.atlas-extra { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; font-size:.87rem; margin-top:12px; }
+.atlas-extra a { padding-block:6px; text-decoration:none; }
 .atlas-title,.atlas-query,.atlas-query label,.atlas-status,.atlas-actions,.atlas-row,.atlas-switch { display:flex; align-items:center; gap:12px; }
 .atlas-title { margin-bottom:16px; }
 .atlas-title .heading { margin:0 auto 0 0; }

@@ -1,0 +1,39 @@
+.game-tools { width:min(760px,100%); margin-inline:auto; }
+.game-tools h2 { margin-top:24px; }
+.game-tools .tool-card { border:1px solid var(--line); border-radius:14px; background:#151a2b; padding:0 16px; font-variant-numeric:tabular-nums; }
+.tool-note { font-size:.88rem; line-height:1.65; color:var(--muted); margin:10px 0 16px; }
+.tool-links,.goal-tools { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px 12px; margin:14px 0; }
+.tool-links a,.method a,.goal-row a { display:inline-block; font-size:.91rem; font-weight:650; text-decoration:none; padding:6px 0; }
+.money-inputs { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:18px 0; }
+.money-tool input,.stepper input { background:#0e1222; border:1px solid #505a74; border-radius:8px; min-width:0; width:100%; padding:9px; font-size:1rem; line-height:1.45; }
+.money-tool input { margin-top:5px; }
+.money-tool input[aria-invalid=true] { border-color:var(--pink); }
+.money-tool label,.goal-title { display:block; font-size:.94rem; font-weight:650; }
+.money-result { display:block; font-size:1.4rem; color:var(--gold); font-weight:800; padding:10px 0 14px; border-top:1px solid var(--line); text-align:center; }
+.method,.goal-row { display:grid; align-items:center; grid-template-columns:minmax(0,1fr) minmax(0,auto); gap:6px 12px; padding:14px 0; line-height:1.5; }
+.method+.method,.goal-row+.goal-row { border-top:1px solid var(--line); }
+.method>:last-child { text-align:right; max-width:15ch; }
+.method strong,.goal-tools output { font-size:1.1rem; color:var(--gold); font-weight:750; }
+.game-tools small { display:block; color:var(--muted); font-size:.8rem; font-weight:450; }
+.goal-tools button,.stepper button { border-radius:9px; border:1px solid #535b76; min-height:40px; min-width:40px; background:#22283c; }
+.goal-tools button { font-size:.88rem; padding:4px 10px; }
+.goal-tools button[aria-pressed=true] { background:var(--cyan); color:#0b1221; }
+.stepper { display:flex; gap:4px; justify-content:end; }
+.stepper input { width:3em; padding:6px 2px; text-align:center; }
+.stepper button { font-size:1.14rem; color:var(--cyan); }
+.stepper button:disabled { opacity:.4; }
+.goal-row progress { width:100%; accent-color:var(--cyan); height:10px; border:0; background:#363d53; border-radius:6px; overflow:hidden; }
+.goal-row progress::-webkit-progress-bar { background:#363d53; }
+.goal-row progress::-webkit-progress-value { background:var(--cyan); }
+.goal-left { font-size:.81rem; color:var(--cyan); text-align:right; }
+.goal-title small { margin-top:3px; }
+.goal-row a { text-align:end; }
+@media(max-width:480px) {
+  .game-tools .tool-card { padding:0 11px; }
+  .game-tools .tool-links a,.method a,.goal-row a,.goal-title { font-size:.86rem; }
+  .method,.goal-row { column-gap:6px; }
+  .method>:last-child { max-width:128px; }
+  .stepper { gap:2px; }
+  .stepper input { width:2.5em; }
+  .money-result { font-size:1.15rem; }
+}

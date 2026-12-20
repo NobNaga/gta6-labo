@@ -9,11 +9,14 @@ const groups = {
     super: ['スーパーカー','Supercars'], sports: ['スポーツカー','Sports'], suv: ['SUV','SUVs'],
     bike: ['バイク','Bikes'], muscle: ['マッスルカー','Muscle'],
     heli: ['ヘリ','Helicopters'], plane: ['飛行機','Planes'], boat: ['ボート','Boats'],
+    sedan:['セダン','Sedans'], coupe:['クーペ','Coupes'], pickup:['ピックアップ','Pickups'],
+    offroad:['オフロード','Off-road'], cycle:['自転車','Bicycles'],
   },
   weapons: {
     pistol: ['ハンドガン','Pistols'], assault: ['ライフル','Rifles'], smg: ['SMG','SMGs'],
     shotgun: ['ショットガン','Shotguns'], sniper: ['狙撃銃','Sniper rifles'], lmg: ['機関銃','Machine guns'],
     melee: ['近接武器','Melee'], throw: ['投擲武器','Throwables'],
+    launcher:['ランチャー','Launchers'],
   },
 };
 export type Catalog = keyof typeof groups;
@@ -61,7 +64,7 @@ export async function catalog(kind: Catalog, lang: Lang) {
   const categories = await Promise.all(Object.entries(groups[kind]).map(async ([id, labels]) => {
     const media: Media[] = [...backup];
     const src = folder + id + (cars ? '.webp' : '.svg');
-    if (await available(src)) media.unshift({ src, label: cars
+    if (!['cycle','pickup','sedan','coupe','offroad','launcher'].includes(id) && await available(src)) media.unshift({ src, label: cars
       ? (ja ? 'イメージ画像' : 'Illustration') : (ja ? 'カテゴリアイコン' : 'Category icon') });
     return { id, label: labels[pos], media };
   }));
@@ -86,7 +89,7 @@ export async function catalog(kind: Catalog, lang: Lang) {
         : key === 'capacity' ? value + (ja ? '発' : '') : value.toFixed(1) };
     });
     const guide = cars ? (['plane','heli'].includes(group.id) ? 'aircraft-controls' :
-      group.id === 'boat' ? 'swimming-and-boats' : group.id === 'bike' ? 'bicycles-and-bikes' : 'driving-controls')
+      group.id === 'boat' ? 'swimming-and-boats' : ['bike','cycle'].includes(group.id) ? 'bicycles-and-bikes' : 'driving-controls')
       : group.id === 'melee' ? 'melee-combat' : 'shooting-controls';
     return { id: entry.id, name: entry.name, alias: entry.alias, category: group.id, label: group.label, media, values,
       free: 'free' in entry ? entry.free?.[lang] : undefined,

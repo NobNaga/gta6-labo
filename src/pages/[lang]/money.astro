@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import { languages } from '../../guides';
+import { pins } from '../../mapData';
+import '../../styles/tools.css';
+export function getStaticPaths() {
+  return languages.map(lang=>({params:{lang},props:{lang}}));
+}
+const {lang}=Astro.props;
+const ja=lang==='ja';
+const title=ja?'金策シミュレーター':'Money calculator';
+const description=ja?'GTA6の所持金と目標額を入力して、あといくら必要か、車の売却や銀行強盗で何回分になるかを比較できます。':'Compare how many sales or robberies it might take to reach a GTA VI cash goal.';
+const money=(n:number)=>'$'+n.toLocaleString('en-US');
+function bank(id:string) {
+  const source=pins.find(p=>p.id===id)!;
+  const {min,max,vault}=source.bank!;
+  return {name:ja?(vault?'ロンバンク・中心街':'ロンバンク・ベイサイド'):source.name,
+    unlock:vault?(ja?'第4章終盤の金庫室解放後':'Vault · late Chapter 4'):(ja?'第3章「Credit Check」後':'Ch. 3 · after Credit Check'),
+    min,max,path:'map/?group=bank&pin='+id};
+}
+const methods=[
+  {name:ja?'店舗強盗':'Store robbery',unlock:ja?'序盤から・奥の事務所を含む':'Early game · includes back office',min:580,max:580,path:'map/?group=store'},
+  {name:ja?'車をモーゼスに売却':'Sell a car to Moses',unlock:ja?'第2章・状態のよい対象車':'Ch. 2 · eligible car in good shape',min:2000,max:2000,path:'map/?group=fence&pin=fence-007'},
+  bank('bank-013'),bank('bank-021'),
+];
+---
+<Base {lang} {title} {description} wide>
+  <div class="game-tools money-tool">
+    <h1 class="heading">{title}</h1>
+    <div class="tool-card">
+      <div class="money-inputs">
+        <label>{ja?'現在の所持金':'Current cash'} ($)<input id="current" type="text" inputmode="numeric" value="20,000" maxlength="16"/></label>
+        <label>{ja?'目標額':'Goal'} ($)<input id="goal" type="text" inputmode="numeric" value="100,000" maxlength="16"/></label>
+      </div>
+      <output class="money-result" aria-live="polite"></output>
+    </div>
+    <nav class="tool-links">
+      <a href={`/${lang}/basics/money-ranking/`}>{ja?'金策ランキング':'Money methods'} →</a>
+      <a href={`/${lang}/map/?group=route-cash`}>{ja?'高額金庫巡り':'Cash route'} →</a>
+    </nav>
+    <h2>{ja?'目標までの回数の目安':'Estimated runs'}</h2>
+    <p class="tool-note">{ja?'1回の報告額で試算。銀行は換金前の総額です。経費・換金時の差額・待ち時間を含みません。':'Based on reported payouts. Bank totals are before fencing. Costs, conversion losses and cooldowns are excluded.'}</p>
+    <div class="tool-card">
+      {methods.map(m=><div class="method" data-min={m.min} data-max={m.max}>
+        <div><a href={`/${lang}/${m.path}`}>{m.name} ↗</a><small>{m.unlock}</small></div>
+        <div><strong></strong><small>{money(m.min)}{m.max!==m.min?'–'+money(m.max):''}</small></div>
+      </div>)}
+      <div class="method">
+        <label>{ja?'自分の手取り額で計算':'Your net payout per run'}<input id="net" type="text" inputmode="numeric" placeholder={ja?'1回あたり（$）':'Per run ($)'} maxlength="16"/></label>
+        <strong id="custom-result"></strong>
+      </div>
+    </div>
+    <nav class="tool-links">
+      <a href={`/${lang}/basics/best-safes-ranking/`}>{ja?'銀行と金庫の解説':'Banks and safes'} →</a>
+      <a href={`/${lang}/system/money-making/`}>{ja?'お金の稼ぎ方':'Earning money'} →</a>
+    </nav>
+    <noscript>{ja?'試算にはJavaScriptが必要です。':'Enable JavaScript to calculate.'}</noscript>
+  </div>
+</Base>
+<script>
+  const root=document.querySelector<HTMLElement>('.money-tool')!;
+  const ja=document.documentElement.lang==='ja';
+  function amount(id:string){
+    const input=root.querySelector<HTMLInputElement>('#'+id)!;
+    const raw=input.value.normalize('NFKC').trim().replace(/^\$\s*/,'');
+    const ok=/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(raw);
+    const n=Number(raw.replaceAll(',',''));
+    const valid=ok && Number.isSafeInteger(n) && n<=999999999999 && (id==='current'||n>0);
+    input.setAttribute('aria-invalid',String(!valid&&!(id==='net'&&!raw)));
+    return valid?n:NaN;
+  }
+  function renderMoney() {
+    const diff=Math.max(0,amount('goal')-amount('current'));
+    const result=root.querySelector('output')!;
+    result.textContent=!Number.isFinite(diff)?(ja?'所持金は0以上、目標額は1以上の整数で入力してください。':'Enter whole dollars and a positive goal.')
+      :diff?(ja?'あと ':'Remaining ')+'$'+diff.toLocaleString('en-US'):(ja?'目標達成！':'Goal reached!');
+    const runs=(min:number,max=min)=>{
+      if(!Number.isFinite(diff)||!min) return '—';
+      const a=Math.ceil(diff/max),b=Math.ceil(diff/min);
+      return a.toLocaleString('en-US')+(a===b?'':'–'+b.toLocaleString('en-US'))+(ja?'回':a===b&&b===1?' run':' runs');
+    };
+    for(const row of root.querySelectorAll<HTMLElement>('[data-min]')){
+      row.querySelector('strong')!.textContent=runs(Number(row.dataset.min),Number(row.dataset.max));
+    }
+    root.querySelector('#custom-result')!.textContent=runs(amount('net'));
+  }
+  root.addEventListener('input',renderMoney);
+  for(const input of root.querySelectorAll('input')){
+    input.onfocus=()=>input.select();
+    input.onblur=()=>{
+      const n=amount(input.id);
+      if(Number.isFinite(n))input.value=n.toLocaleString('en-US');
+    };
+  }
+  renderMoney();
+</script>

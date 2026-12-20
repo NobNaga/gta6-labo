@@ -10,6 +10,8 @@ draft: false
 
 The short version: GTA 6 has a huge number of collectible types, but **100% completion reportedly only requires part of most sets**. Studying 100 of 255 animals is enough, and 300 of 397 stunts is the target. You can check everything at any time under Progress in the pause menu.
 
+[Track your collectibles and see what remains](/en/progress/)
+
 ## The main collectibles and their requirements
 
 | Collectible | Reported total | Reported requirement for 100% |

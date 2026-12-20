@@ -31,6 +31,7 @@ const description = ja ? '保存した記事・操作と最近見た記事を、
     </nav>
     <Backup {ja}/>
     <a class="my-controls-link" href={`/${lang}/map/?group=stars`}><Icon name="map"/>{ja?'保存した地点':'Saved places'}<Icon name="next" size={17}/></a>
+    <a class="my-controls-link" href={`/${lang}/progress/`}><Icon name="collectibles"/>{ja?'収集の進み具合':'Collectible tracker'}<Icon name="next" size={17}/></a>
     <LibraryList {posts} {lang} mode="saved" />
     <LibraryList {posts} {lang} mode="recent" />
     <label class="history-setting"><input type="checkbox" checked />{ja ? 'このブラウザに閲覧履歴を残す' : 'Keep history in this browser'}</label>

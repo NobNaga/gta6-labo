@@ -25,7 +25,7 @@ const title = ja ? 'サイト内検索' : 'Site search';
 </Base>
 <style>
   .quick-results { margin:20px 0 12px; }
-  nav { display:grid; margin-top:12px; border:var(--rule); border-radius:12px; background:#161b2b; max-height:310px; overflow:auto; }
+  nav { display:grid; margin-top:12px; border:1px solid var(--line); border-radius:12px; background:#161b2b; max-height:310px; overflow:auto; }
   nav :global(a) { display:flex; align-items:center; gap:12px; min-height:46px; padding:8px 14px; color:var(--ink); text-decoration:none; font-weight:650; line-height:1.45; overflow-wrap:anywhere; }
   nav :global(a + a) { border-top:1px solid var(--line); }
   nav :global(a::after) { content:'›'; margin-left:auto; color:var(--muted); }

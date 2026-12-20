@@ -12,6 +12,8 @@ draft: false
 
 The short answer: the best early-game earner per minute is the **Apollo Aggregates warehouse**, measured at about $11,600 collected in roughly 74 seconds, which works out to about $9,400 per minute. This page ranks the methods available in Chapters 1 and 2 by that per-minute rate. For the full list of methods, see our general money-making guide; this page is only about efficiency.
 
+[Estimate how many runs you need with the money calculator](/en/money/)
+
 ## How to read the per-minute numbers
 
 - The rate is the on-site collection pace. Travel, losing the police, and fencing the loot are not counted, so a real hourly rate will be lower.
