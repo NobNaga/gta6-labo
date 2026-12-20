@@ -1,5 +1,6 @@
+import {chapterIds} from './chapters';
 const prefix='gta6labo:';
-const keys=['saved','actions:ja','actions:en','catalog:vehicles','catalog:weapons','map:checked','map:stars','goals'];
+const keys=['saved','actions:ja','actions:en','catalog:vehicles','catalog:weapons','map:checked','map:stars','goals','chapter'];
 const format='gta6labo.saves';
 const maxBytes=2*1024*1024;
 type Progress=Record<string,string[]>;
@@ -8,6 +9,7 @@ function validate(data:unknown):Progress {
   const out:Progress={};
   for(const [key,items] of Object.entries(data)) {
     if(!keys.includes(key)||!Array.isArray(items)||items.length>10000) throw Error();
+    if(key==='chapter' && (items.length>1 || items.some(id=>!chapterIds.includes(id)))) throw Error();
     for(const id of items) {
       if(typeof id!=='string'||!id||id.length>512||/[\x00-\x1f]/.test(id)) throw Error();
       if(!key.startsWith('actions:')&&!/^[a-z0-9-]+$/.test(id)) throw Error();
@@ -22,7 +24,9 @@ function current() {
 const total=(data:Progress)=>Object.values(data).reduce((n,a)=>n+a.length,0);
 function merged(data:Progress) {
   const now=current();
-  const next=validate(Object.fromEntries(keys.map(k=>[k,[...new Set([...now[k],...data[k]??[]])]])));
+  // A player may be replaying an earlier chapter, so keep the receiving browser's choice.
+  const next=validate(Object.fromEntries(keys.map(k=>[k,k==='chapter' && now[k].length
+    ? now[k] : [...new Set([...now[k],...(data[k]??[])])]])));
   return {next,added:total(next)-total(now)};
 }
 function commit(data:Progress) {

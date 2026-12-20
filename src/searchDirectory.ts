@@ -13,6 +13,7 @@ export function directory(posts:Guide[],lang:Lang) {
   const add=(type:string,title:string,path:string,keywords='')=>rows.push([type,title,path,keywords]);
   const labels=new Map(categories.flatMap(s=>s.items.map(([id,j,e])=>[id,ja?j:e] as const)));
   const map=ja?'マップ':'Map';
+  add(ja?'攻略':'Guide',ja?'進行度別の攻略':'Story guides','#chapter','進行状況 チャプター 現在の章 おすすめ 取り逃し クリア後 chapter missables postgame');
   add(ja?'計算':'Tool',ja?'金策シミュレーター':'Money calculator','money/','稼ぎ方 金策 お金 目標 回数 cash');
   add(ja?'記録':'Tool',ja?'収集の進み具合':'Collectible tracker','progress/','達成率 進捗 収集管理 フラミンゴ 収集品 カード 水中 スタント 100% progress collectibles');
   add(map,ja?'小屋の宝石を巡る5地点':'Evergreen Cabin route','map/?group=route-evergreen','Evergreen Cabin エバーグリーン 攻略ルート 宝石');

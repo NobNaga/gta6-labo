@@ -5,6 +5,7 @@ import GuideList from './GuideList.astro';
 import SearchField from './SearchField.astro';
 import LibraryList from './LibraryList.astro';
 import Icon from './Icon.astro';
+import ChapterGuide from './ChapterGuide.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ja = lang === 'ja';
@@ -36,6 +37,7 @@ const shortcuts = [['howto/hidden-controls/','隠し操作','Tricks'],['map/?gro
     <a href={`/${lang}/weapons/`}><Icon name="weapons"/>{ja ? '武器図鑑' : 'Weapons'}<Icon name="next" size={16}/></a>
     <a href={`/${lang}/system/cheat-codes/`}><Icon name="list"/>{ja ? 'チート' : 'Cheats'}<Icon name="next" size={16}/></a>
   </nav>
+  <ChapterGuide {lang} posts={articles}/>
   <div class="home-feeds">
     <section class="latest">
       <GuideList posts={articles} {lang} mode="home" />

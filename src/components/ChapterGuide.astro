@@ -1,0 +1,129 @@
+---
+import { chapterIds, chapterPlans } from '../chapters';
+import { guideUrl, type Guide, type Lang } from '../guides';
+import Icon from './Icon.astro';
+
+interface Props { lang: Lang; posts: Guide[] }
+const {lang,posts}=Astro.props;
+const ja=lang==='ja';
+const urlById=new Map(posts.filter(p=>!p.data.draft).map(p=>[p.id,guideUrl(p)]));
+const plans=chapterIds.map(id=>{
+  const plan=chapterPlans[id];
+  return {
+    id,
+    title:id==='postgame'?(ja?'クリア後':'Postgame'):(ja?'第'+id+'章':'Chapter '+id),
+    links:plan.links.map(([slug,j,e])=>({href:urlById.get(slug),label:ja?j:e})).filter(link=>link.href),
+    reminder:plan.reminder[ja?0:1],
+    detail:plan.detail[ja?0:1],
+    more:urlById.get(plan.more[0]),
+    moreLabel:plan.more[ja?1:2],
+  };
+});
+---
+<section id="chapter" class="chapter" aria-labelledby="chapter-label" hidden>
+  <div class="chapter-head">
+    <label id="chapter-label" for="chapter-select"><Icon name="missions" size={19}/>{ja?'進行度別の攻略':'Story guides'}</label>
+    <select id="chapter-select" aria-controls="chapter-body">
+      <option value="">{ja?'章を選ぶ':'Pick a chapter'}</option>
+      {plans.map(p=><option value={p.id}>{p.title}</option>)}
+    </select>
+    <button aria-controls="chapter-body" aria-expanded="false" type="button" hidden
+      aria-label={ja?'おすすめと注意点を開閉':'Toggle recommendations'}>
+      <Icon name="next" size={18}/>
+    </button>
+  </div>
+  <div id="chapter-body" data-nosnippet hidden>
+    {plans.map(p=><div data-chapter={p.id} hidden>
+      <details>
+        <summary><b>{ja?'注意':'Tip'}</b><span>{p.reminder}</span><Icon name="next" size={16}/></summary>
+        <p>{p.detail} {p.more && <a href={p.more}>{p.moreLabel} →</a>}</p>
+      </details>
+      <nav aria-label={ja?p.title+'のおすすめ記事':p.title+' recommendations'}>
+        {p.links.map(link=><a href={link.href}>{link.label}<Icon name="next" size={15}/></a>)}
+      </nav>
+    </div>)}
+  </div>
+</section>
+<noscript><a class="quick-link" href={`/${lang}/basics/chapter-unlocks/`}>{ja?'チャプター別の解放条件':'Chapter unlocks'} →</a></noscript>
+<script>
+  import {read,write} from '../storage';
+  const root=document.querySelector<HTMLElement>('#chapter')!;
+  const select=root.querySelector('select')!;
+  const button=root.querySelector('button')!;
+  const body=root.querySelector<HTMLElement>('#chapter-body')!;
+  const plans=Array.from(body.querySelectorAll<HTMLElement>('[data-chapter]'));
+  const initial=select.options[0].text;
+  const ja=document.documentElement.lang==='ja';
+  function sync() {
+    const saved=read('chapter')[0];
+    const active=plans.find(p=>p.dataset.chapter===saved);
+    select.value=active?.dataset.chapter??'';
+    select.options[0].text=active?(ja?'設定を解除':'Clear chapter'):initial;
+    for(const plan of plans) {
+      plan.hidden=plan!==active;
+      if(plan.hidden) plan.querySelector('details')!.open=false;
+    }
+    button.hidden=!active;
+    body.hidden=!active||read('chapterCollapsed')[0]==='yes';
+    button.setAttribute('aria-expanded',String(!body.hidden));
+    root.hidden=false;
+  }
+  select.onchange=()=>{
+    write('chapter',select.value?[select.value]:[]);
+    write('chapterCollapsed',[]);
+    sync();
+  };
+  button.onclick=()=>{
+    write('chapterCollapsed',body.hidden?[]:['yes']);
+    sync();
+  };
+  window.addEventListener('storage',e=>{
+    if(!e.key||e.key.startsWith('gta6labo:chapter'))sync();
+  });
+  window.addEventListener('pageshow',sync);
+  sync();
+  document.querySelector('#menu a[href$="#chapter"]')?.addEventListener('click',()=>{
+    document.getElementById('menu')?.hidePopover?.();
+  });
+  if(location.hash==='#chapter')root.scrollIntoView({block:'start'});
+</script>
+<style>
+  .chapter { margin-top:14px; background:#151928; border:1px solid #373d55; border-radius:12px; overflow:hidden; }
+  .chapter-head,label,summary,nav a,button { display:flex; align-items:center; }
+  .chapter-head { padding:6px 10px 6px 14px; gap:6px; }
+  label { margin-right:auto; color:var(--ink); font-size:1rem; font-weight:700; gap:8px; }
+  label :global(svg) { color:var(--cyan); }
+  select { border-radius:8px; color:var(--cyan); background:#102f39; border:1px solid #327079; min-width:126px; min-height:40px; padding:0 8px; cursor:pointer; font:inherit; font-size:.94rem; font-weight:700; }
+  button { justify-content:center; width:40px; height:40px; border-radius:8px; color:var(--muted); }
+  button:hover { background:#252b42; }
+  button :global(svg),summary :global(svg) { transform:rotate(90deg); }
+  button[aria-expanded=true] :global(svg),details[open] :global(svg) { transform:rotate(-90deg); }
+  details { background:#29222a; color:#ffdcab; }
+  summary,nav a { min-height:46px; gap:8px; padding:9px 15px; font-size:.93rem; line-height:1.45; font-weight:650; }
+  summary { cursor:pointer; list-style:none; }
+  summary::-webkit-details-marker { display:none; }
+  summary b { font-size:.75rem; background:var(--gold); color:#281b11; padding:2px 6px; border-radius:5px; flex:none; }
+  summary :global(svg),nav :global(svg) { margin-left:auto; }
+  p { color:var(--ink); font-size:.9rem; margin:0; padding:0 15px 14px; }
+  p a { display:inline-block; }
+  nav { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  nav a { color:var(--ink); text-decoration:none; }
+  nav a+a { border-left:1px solid var(--line); }
+  nav a:hover { color:var(--cyan); }
+  nav :global(svg) { color:var(--muted); }
+  :is(summary,nav a):focus-visible { outline-offset:-3px; }
+  @media(max-width:850px) {
+    nav { grid-template-columns:1fr; }
+    nav a+a { border-left:none; border-top:1px solid var(--line); }
+    .chapter { margin-top:10px; }
+    .chapter-head { padding:5px 6px 5px 11px; gap:2px; }
+    label { font-size:.91rem; gap:5px; }
+    select { min-width:106px; font-size:.88rem; padding-inline:5px; }
+    summary,nav a { padding:8px 12px; min-height:44px; font-size:.88rem; }
+  }
+  @media(max-width:355px){
+    label :global(svg) { display:none; }
+    summary { font-size:.81rem; gap:5px; }
+    button { width:34px; }
+  }
+</style>
