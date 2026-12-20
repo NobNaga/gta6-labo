@@ -69,6 +69,10 @@ With both emails photographed, head to the cabin.
 
 *This floor plan is a schematic diagram. The actual cabin layout may differ slightly.*
 
+![Schematic map of the Evergreen Cabin area and approach route](/assets/fig-cabin-layout.webp)
+
+*This map is a schematic diagram. The actual layout may differ slightly.*
+
 The flow looks like this:
 
 1. The resort is fenced and walled, and guards will reportedly call the police if they spot you. Going **at night**, or **swimming around the outside of the wall on the lake side**, is reported to be safer
