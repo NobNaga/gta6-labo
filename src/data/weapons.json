@@ -688,6 +688,11 @@
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
+    },
+    "image": {
+      "file": "weapon-k17.jpg",
+      "kind": "capture",
+      "rightsChecked": true
     }
   },
   {
@@ -744,6 +749,11 @@
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
+    },
+    "image": {
+      "file": "weapon-type9.jpg",
+      "kind": "capture",
+      "rightsChecked": true
     }
   },
   {
