@@ -34,7 +34,7 @@ const label = ja ? {
         <option value="">{label.all}</option>
         {available.map(s => <option value={s}>{categories[s][lang]}</option>)}
       </select>}
-      {posts.some(p => p.data.image && !hasSpoilers(p)) && <button type="button" class="image-toggle" role="switch" aria-checked="false">
+      {posts.some(p => p.data.image) && <button type="button" class="image-toggle" role="switch" aria-checked="false">
         {label.images}<span aria-hidden="true"></span>
       </button>}
     </div>
@@ -56,7 +56,7 @@ const label = ja ? {
           data-search={search ? [data.category, category, data.title, data.description].join(' ') : undefined}>
           <a class="guide-link" href={guideUrl(post)} title={data.title}>
             {mixed && <span class="guide-category">{category}</span>}
-            {!related && !spoiler && data.image && <template><img width="64" height="48" alt="" loading="lazy" src={thumbnail(data.image)} /></template>}
+            {!related && data.image && <template><img width="64" height="48" alt="" loading="lazy" src={thumbnail(data.image)} /></template>}
             <span class="guide-title">
               {data.draft && (ja ? '【下書き】' : '[Draft] ')}{short}{split > 0 && <span class="subtitle">{title.slice(split)}</span>}
               {search && <span class="excerpt" hidden></span>}
