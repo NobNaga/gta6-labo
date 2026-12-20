@@ -34,6 +34,10 @@ Membership is approval-based. The steps are:
 
 Approval is there to keep out spam and advertising posts. It may take a little time to be approved.
 
+If you are reading this on a PC, you can join by scanning the QR code below with your phone.
+
+![QR code to join the LINE Open Chat](/assets/line-openchat-qr.jpg)
+
 ## House rules
 
 - If your post touches on major story spoilers, start it with "⚠ネタバレ" (spoiler warning)
