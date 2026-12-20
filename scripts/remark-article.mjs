@@ -24,6 +24,51 @@ function annotateInputs(node) {
   });
 }
 
+// Mark only the secret range. Use real details/summary so the initial HTML
+// works offline and without JavaScript. Keep author labels as escaped text.
+function foldSpoilers(tree,file) {
+  const output=[];
+  let start;
+  function protect(node) {
+    if(node.data?.hProperties?.['data-guide-map'])
+      file.fail('地図はネタバレの折りたたみの外に置いてください。',node);
+    if(node.type==='footnoteReference' || node.type==='footnoteDefinition')
+      file.fail('折りたたみの中では、脚注を使わず本文に記載してください。',node);
+    // Astro automatically advertises h2 text in both tables of contents.
+    // Keep the heading semantics without creating a jump link into closed text.
+    if(node.type==='heading') {
+      node.type='paragraph';
+      node.data={hName:'div',hProperties:{role:'heading','aria-level':node.depth}};
+    }
+    for(const child of node.children??[]) protect(child);
+  }
+  for(const block of tree.children) {
+    const raw=block.type==='paragraph'?String(file.value).slice(block.position.start.offset,block.position.end.offset).trim():'';
+    if(!raw.startsWith(':::')) {
+      if(start) {
+        protect(block);
+        start.blocks.push(block);
+      } else output.push(block);
+      continue;
+    }
+    if(raw===':::') {
+      if(!start) file.fail('::: に対応する :::spoiler[見出し] がありません。',block);
+      if(!start.blocks.length) file.fail('折りたたむ本文がありません。',block);
+      output.push({type:'blockquote',data:{hName:'details',hProperties:{className:['story-detail']}},children:[
+        {type:'paragraph',data:{hName:'summary'},children:[{type:'text',value:start.label}]},
+        {type:'blockquote',data:{hName:'div',hProperties:{'data-nosnippet':''}},children:start.blocks},
+      ]});
+      start=undefined;
+      continue;
+    }
+    const label=/^:::spoiler\[([^\]\r\n]+)\]$/.exec(raw)?.[1].trim();
+    if(!label || start) file.fail(':::spoiler[見出し] と ::: は前後に空行を入れ、入れ子にせず記入してください。',block);
+    start={label,block,blocks:[]};
+  }
+  if(start) file.fail(':::spoiler[見出し] の終わりに空行と ::: が必要です。',start.block);
+  tree.children=output;
+}
+
 export default function remarkArticle() {
   return (tree,file)=>{
     const blocks=tree.children;
@@ -53,6 +98,7 @@ export default function remarkArticle() {
       table.data={hProperties:{'data-table-style':key}};
       blocks.splice(i,1);
     }
+    foldSpoilers(tree,file);
     annotateInputs(tree);
   };
 }

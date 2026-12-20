@@ -20,6 +20,9 @@ export function articleData(post: Guide) {
   let section = sections[0];
   function visit(node: Node) {
     if (!('childNodes' in node)) return;
+    // Neither site search nor the separate controls reference should reveal a solution.
+    if (node.nodeName === 'details' && 'attrs' in node &&
+        node.attrs.some(a => a.name === 'class' && a.value.split(/\s+/).includes('story-detail'))) return;
     if (/^h[1-6]$/.test(node.nodeName) && 'attrs' in node) {
       section = { id: node.attrs.find(a => a.name === 'id')?.value ?? '', heading: plain(node).trim(), lines: [] };
       sections.push(section);

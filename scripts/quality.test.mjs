@@ -6,6 +6,36 @@ import { ageDays, parsePost, inspectPair, catalogGaps, safeGaps, readability } f
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import remarkArticle from './remark-article.mjs';
 import { padInputs } from '../src/padKeys.ts';
+import { articleData } from '../src/articleData.ts';
+
+test('local spoilers hide only the marked range, including headings and reference tables',async()=>{
+  const parser=await createMarkdownProcessor({remarkPlugins:[remarkArticle]});
+  const {code,metadata}=await parser.render([
+    '## 手順','まずセーブ',':::spoiler[分岐の結果]','## 隠す見出し','**隠す文章** :ps5[△]',
+    '::table[controls]','| 操作 | PS5 | Xbox |\n|---|---|---|\n|隠す操作|△|Y|',':::',
+    '## 次の手順','続き',':::spoiler[補足]','隠す補足',':::',
+  ].join('\n\n'));
+  assert.equal((code.match(/<details class="story-detail">/g)??[]).length,2);
+  assert.match(code,/<summary>分岐の結果<\/summary>/);
+  assert.match(code,/data-nosnippet/);
+  assert.match(code,/data-table-style="controls"/);
+  assert.match(code,/data-pad-input="ps5"/);
+  assert.deepEqual(metadata.headings.map(h=>h.text),['手順','次の手順']);
+  const data=articleData({rendered:{html:code}});
+  assert.equal(data.tables.length,0);
+  assert.doesNotMatch(JSON.stringify(data),/隠す/);
+  assert.deepEqual(data.sections.flatMap(s=>s.lines),['まずセーブ','続き']);
+});
+
+test('incomplete, empty and nested spoilers stop the build',async t=>{
+  // Astro logs each expected validation error before rejecting.
+  t.mock.method(console,'error',()=>{});
+  const parser=await createMarkdownProcessor({remarkPlugins:[remarkArticle]});
+  for(const text of [':::spoiler[例]\n\n内容',':::',':::spoiler[例]\n\n:::',
+    ':::spoiler[]\n\n内容\n\n:::',':::spoiler[例]\n\n:::spoiler[内側]\n\n内容\n\n:::\n\n:::']) {
+    await assert.rejects(parser.render(text),/:::|折りたたむ/);
+  }
+});
 
 test('platform inputs preserve localized directions, case, combinations and prose',()=>{
   const keys=(text,device)=>[...padInputs(text,device)].map(m=>m.key);
@@ -61,10 +91,12 @@ const compare=(other)=>inspectPair(sample,other,today).issues;
 
 test('missing translation, mismatched dates, maps, and spoiler settings',()=>{
   assert.deepEqual(sample.maps,['pin=safe-034']);
-  assert.deepEqual(compare({...sample,spoiler:true}),[]);
+  assert.deepEqual(compare({...sample,spoiler:false}),[]);
+  assert.deepEqual(compare({...sample,spoiler:true}),['ネタバレ設定']);
+  assert.deepEqual(compare({...sample,body:':::spoiler[Detail]\n\nText\n\n:::'}),['ネタバレの折りたたみ数']);
   assert.deepEqual(compare(undefined),['英語版が未公開・未登録']);
   assert.deepEqual(compare({...sample,draft:true}),['英語版が未公開・未登録']);
-  const other={...sample,maps:['pin=safe-028'],updatedDate:new Date(today),spoiler:false};
+  const other={...sample,maps:['pin=safe-028'],updatedDate:new Date(today),spoiler:true};
   assert.deepEqual(compare(other),['ネタバレ設定','更新日','記事内の地図']);
 });
 test('one-sided changes, old articles, recent reviews and news',()=>{

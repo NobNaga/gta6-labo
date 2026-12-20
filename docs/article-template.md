@@ -9,7 +9,7 @@ category: howto
 # 専用画像は public/assets/ に実ファイルを登録し、GitHub上で表示を確認。Base64文字列のまま保存しません。
 # sources は任意。直接引用を除き、参考リンクが不要ならこの行も削除できます。
 # 地図は必要な段落の直後に前後を空行で囲んで挿入。例は ::map[武器店を探す]{group="ammo"} 。詳細は docs/map.md。
-# spoiler: true  # missions は既定で有効。ほかのカテゴリで展開を伏せたいときだけ追加します。
+# spoiler: true  # 全文を閉じる場合のみ。部分的に隠す記法は docs/article-design.md を参照。
 draft: true
 ---
 

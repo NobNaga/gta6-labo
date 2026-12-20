@@ -39,6 +39,31 @@ article:has(.spoiler:not([open])) .article-hero-top { display:none; }
 [data-article] .spoiler-message { font-size:.84rem; color:inherit; }
 [data-article] .spoiler-action { margin:0 0 0 auto; padding:7px 10px; border-radius:6px; line-height:1.5; background:var(--notice); color:var(--paper); }
 [data-article] .spoiler[open] .spoiler-action { background:transparent; color:var(--notice); }
+.prose .story-detail {
+  margin:1em 0; border:1px solid var(--rule); border-radius:9px; background:var(--paper);
+}
+.prose .story-detail > summary {
+  display:flex; align-items:center; gap:.6em; min-height:46px; padding:8px 13px 8px 10px;
+  border-radius:inherit; list-style:none; cursor:pointer; background:var(--wash); color:var(--title);
+  font-size:.94em; font-weight:700; line-height:1.5; overflow-wrap:anywhere;
+}
+.prose .story-detail > summary::-webkit-details-marker { display:none; }
+.prose .story-detail > summary::before {
+  content:"ネタバレ"; flex:none; white-space:nowrap; padding:2px 6px; border-radius:5px;
+  font-size:.84em; background:var(--tint); color:var(--notice);
+}
+.prose:lang(en) .story-detail > summary::before { content:"Spoiler"; }
+.prose .story-detail > summary::after {
+  content:""; flex:none; width:.48em; height:.48em; margin:-.2em 2px 0 auto;
+  color:var(--secondary); border-right:2px solid; border-bottom:2px solid; transform:rotate(45deg);
+}
+.prose .story-detail[open] > summary { border-radius:8px 8px 0 0; border-bottom:1px solid var(--rule); }
+.prose .story-detail[open] > summary::after { transform:rotate(225deg); margin-top:.2em; }
+.prose .story-detail > summary:focus-visible { outline:2px solid var(--link); outline-offset:2px; }
+.prose .story-detail > div { padding:12px; }
+.prose .story-detail [role=heading] { margin:1em 0 .5em; color:var(--title); font-weight:750; }
+[data-article] .prose .story-detail > div > :first-child { margin-top:0; }
+[data-article] .prose .story-detail > div > :last-child { margin-bottom:0; }
 [data-article] .reader-tabs { background:var(--paper); color:var(--text); margin-bottom:14px; }
 [data-article] .reader-tabs :is(.find-panel,.size-panel,.mobile-toc nav) { background:var(--paper); border-color:var(--rule); box-shadow:0 10px 20px #08122820; }
 [data-article] .reader-tabs summary:hover,[data-article] .reader-tabs [open] summary { background:var(--wash); color:var(--highlight); }

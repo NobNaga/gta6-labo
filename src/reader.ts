@@ -71,6 +71,7 @@ export function setupReader() {
     const term = field.value.trim();
     if (!term || !find.open) return;
     for (const run of prose.querySelectorAll('.pad-run')) {
+      if (run.closest('.story-detail:not([open])')) continue;
       const text=run.textContent??'';
       if (!text.toLowerCase().includes(term.toLowerCase())) continue;
       matchedInputs.set(run, Array.from(run.childNodes));
@@ -82,7 +83,7 @@ export function setupReader() {
       const node = walker.currentNode as Text;
       const parent = node.parentElement;
       if (!node.data.trim() || !parent || (!parent.getClientRects().length && !parent.closest('.row-detail')) ||
-          parent.closest('button,script,style,.table-tools,.platform,.sources,.mini-atlas')) continue;
+          parent.closest('button,script,style,.table-tools,.platform,.sources,.mini-atlas,.story-detail:not([open]) > div')) continue;
       nodes.push(node);
     }
     const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

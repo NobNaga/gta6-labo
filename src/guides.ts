@@ -16,7 +16,7 @@ export type Category = keyof typeof categories;
 export const slugs = Object.keys(categories) as Category[];
 
 export function hasSpoilers(post: Guide) {
-  return post.data.spoiler ?? post.data.category === 'missions';
+  return post.data.spoiler === true;
 }
 
 export const defaultGuideImage = '/assets/guide-default.webp';

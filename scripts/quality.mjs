@@ -18,7 +18,7 @@ const length=s=>Array.from(s.replace(/:(?:ps5|xbox)\[([^\]\n]+)\]/gi,'$1')).leng
 export function readability(body,lang) {
   const ja=lang==='ja';
   const blocks=marked.lexer(body).filter(t=>t.type!=='space');
-  const text=blocks.filter(t=>t.type==='paragraph'&&!/^::(?:map|table)\[/.test(t.text))
+  const text=blocks.filter(t=>t.type==='paragraph'&&!/^::(?::|(?:map|table)\[)/.test(t.text))
     .map(t=>inline(t.tokens)).filter(Boolean);
   const opening=text[0]??'';
   const flags=[];
@@ -56,10 +56,12 @@ export function inspectPair(ja,en,now) {
     issues.push(published(ja)?'英語版が未公開・未登録':'日本語版が未公開・未登録');
     return {issues,stale};
   }
-  const spoiler=p=>p.spoiler??p.category==='missions';
+  const spoiler=p=>p.spoiler===true;
   const review=p=>p.review && [p.review.method,date(p.review.date),p.review.platform,p.review.version];
   if(ja.category!==en.category) issues.push('カテゴリ');
   if(spoiler(ja)!==spoiler(en)) issues.push('ネタバレ設定');
+  const folds=p=>p.body?.match(/^:::spoiler\[/gm)?.length??0;
+  if(folds(ja)!==folds(en)) issues.push('ネタバレの折りたたみ数');
   if(ja.image!==en.image) issues.push('画像指定');
   if(date(ja.pubDate)!==date(en.pubDate)) issues.push('公開日');
   if(!same(ja.updatedDate && date(ja.updatedDate),en.updatedDate && date(en.updatedDate))) issues.push('更新日');
