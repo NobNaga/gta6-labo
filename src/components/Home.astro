@@ -14,7 +14,7 @@ const news = posts.filter(post => post.data.category === 'news');
 const counts = new Map(slugs.map(s => [s, posts.filter(p => p.data.category === s).length]));
 const title = ja ? 'GTA6攻略まとめ' : 'GTA VI Guide Hub';
 const desc = ja ? 'GTA6の操作方法・設定・攻略情報をまとめる非公式ファンサイトです。' : 'An unofficial fan hub for GTA VI controls, settings and guides.';
-const keywords = ja ? ['ドリフト', '素手格闘', '手配度'] : ['Drifting', 'Melee', 'Wanted level'];
+const shortcuts = [['howto/hidden-controls/','隠し操作','Tricks'],['map/?group=safe&safe=high','高額金庫','Top safes'],['basics/beginner-tips/','初心者','First steps']];
 ---
 <Base {title} description={desc} {lang} wide>
   <div class="hero">
@@ -24,15 +24,17 @@ const keywords = ja ? ['ドリフト', '素手格闘', '手配度'] : ['Drifting
       <h1><span>GTA6</span> <strong>{ja ? '攻略ガイド' : 'Guides'}</strong></h1>
       <SearchField {lang} />
       <div class="keywords">
-        <a class="quick-link" href={`/${lang}/controls/`}><Icon name="howto" size={18}/>{ja ? '操作早見表' : 'Controls'}</a>
-        {keywords.map(k => <a href={`/${lang}/search/?q=${encodeURIComponent(k)}`}><span>#</span>{k}</a>)}
+        {shortcuts.map(([path,j,e]) => <a href={`/${lang}/${path}`}><span>#</span>{ja?j:e}</a>)}
       </div>
     </div>
   </div>
-  <nav class="catalog-links home-tools" aria-label={ja ? '図鑑とマップ' : 'Catalogs and map'}>
+  <nav class="catalog-links home-tools" aria-label={ja ? 'よく使う攻略' : 'Quick links'}>
+    <a href={`/${lang}/controls/`}><Icon name="howto"/>{ja ? '操作早見表' : 'Controls'}<Icon name="next" size={16}/></a>
+    <a href={`/${lang}/map/`}><Icon name="map"/>{ja ? 'マップ' : 'Map'}<Icon name="next" size={16}/></a>
+    <a href={`/${lang}/basics/money-ranking/`}><Icon name="coins"/>{ja ? '金策' : 'Money'}<Icon name="next" size={16}/></a>
     <a href={`/${lang}/vehicles/`}><Icon name="vehicles"/>{ja ? '車両図鑑' : 'Vehicles'}<Icon name="next" size={16}/></a>
     <a href={`/${lang}/weapons/`}><Icon name="weapons"/>{ja ? '武器図鑑' : 'Weapons'}<Icon name="next" size={16}/></a>
-    <a href={`/${lang}/map/`}><Icon name="map"/>{ja ? 'マップ' : 'Map'}<Icon name="next" size={16}/></a>
+    <a href={`/${lang}/system/cheat-codes/`}><Icon name="list"/>{ja ? 'チート' : 'Cheats'}<Icon name="next" size={16}/></a>
   </nav>
   <div class="home-feeds">
     <section class="latest">

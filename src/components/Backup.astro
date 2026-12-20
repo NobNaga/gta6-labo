@@ -1,0 +1,28 @@
+---
+interface Props { ja:boolean }
+const {ja}=Astro.props;
+---
+<details class="backup">
+  <summary>{ja?'保存データの引き継ぎ':'Back up or transfer saves'}</summary>
+  <p>{ja?'記事・操作・図鑑のお気に入りとマップの記録をまとめて保存します。閲覧履歴と現在地は含みません。':'Save articles, controls, catalog favorites and map progress. History and position are excluded.'}</p>
+  <div>
+    <button type="button" data-backup>{ja?'書き出す':'Export'}</button>
+    <button type="button" data-load>{ja?'ファイルを選ぶ':'Select file'}</button>
+    <input type="file" accept=".json,application/json" hidden />
+  </div>
+  <p role="status" aria-live="polite"></p>
+  <button type="button" data-merge hidden>{ja?'今の記録に追加する':'Add to existing saves'}</button>
+</details>
+<style>
+  details { background:#151a2a; border:var(--rule); border-radius:12px; margin-top:18px; padding:0 14px; }
+  summary { cursor:pointer; padding:14px 0; color:var(--cyan); font-weight:700; }
+  p { font-size:.9rem; margin:0 0 12px; }
+  p:empty { margin:0; }
+  div { display:flex; gap:8px; flex-wrap:wrap; }
+  button { border:1px solid #48546c; color:var(--ink); padding:9px 14px; font-weight:650; min-height:44px; border-radius:8px; margin-bottom:12px; }
+  [data-merge] { background:var(--cyan); color:#0c1321; }
+</style>
+<script>
+  import {setupBackup} from '../backup';
+  setupBackup();
+</script>

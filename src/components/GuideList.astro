@@ -28,7 +28,7 @@ const label = ja ? {
 <div class="guide-list" data-mode={mode} tabindex="-1">
   {!related && <div class="list-tools">
     {home && <h2>{ja ? '最新攻略' : 'Latest guides'}</h2>}
-    {search && <h2>{label.results}</h2>}
+    {search && <h2>{ja?'攻略記事':'Guides'}</h2>}
     <span class="list-count" aria-live="polite" aria-atomic="true">{ja ? `全${posts.length}件` : `${posts.length} guides`}</span>
     <div class="list-actions" hidden>
       {home && <select aria-label={label.filter}>

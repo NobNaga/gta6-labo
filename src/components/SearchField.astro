@@ -5,7 +5,7 @@ import { guides, hasSpoilers } from '../guides';
 import { reference } from '../reference';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const label = lang === 'ja' ? '攻略記事を検索' : 'Search guides';
+const label = lang === 'ja' ? '攻略・図鑑・マップを検索' : 'Search GTA6 Labo';
 const posts = (await guides(lang)).filter(p => !hasSpoilers(p));
 const actions = reference(posts, lang).flatMap(g => g.tables.flatMap(t => t.rows.map(r => r[0])));
 const suggestions = new Set([
@@ -15,7 +15,7 @@ const suggestions = new Set([
 ---
 <form class="search-field" role="search" action={`/${lang}/search/`}>
   <Icon name="search" size={22} />
-  <input type="search" name="q" list="guide-suggestions" autocomplete="off" aria-label={label} placeholder={lang === 'ja' ? 'キーワードで攻略記事を検索' : 'Search guides by keyword'} />
+  <input type="search" name="q" list="guide-suggestions" autocomplete="off" aria-label={label} placeholder={label} />
   <datalist id="guide-suggestions">{[...suggestions].map(term => <option value={term} />)}</datalist>
   <button type="submit" aria-label={label}><Icon name="arrow" size={22} /></button>
 </form>

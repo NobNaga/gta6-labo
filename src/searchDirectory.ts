@@ -1,0 +1,48 @@
+import { pins } from './mapData';
+import categories from './data/map/categories.json';
+import vehicles from './data/vehicles.json';
+import weapons from './data/weapons.json';
+import { japaneseLabel } from './mapLabels';
+import { safeName } from './mapSafes';
+import { reference } from './reference';
+import { hasSpoilers, type Lang, type Guide } from './guides';
+
+export function directory(posts:Guide[],lang:Lang) {
+  const ja=lang==='ja';
+  const rows:string[][]=[];
+  const add=(type:string,title:string,path:string,keywords='')=>rows.push([type,title,path,keywords]);
+  const labels=new Map(categories.flatMap(s=>s.items.map(([id,j,e])=>[id,ja?j:e] as const)));
+  const map=ja?'マップ':'Map';
+  const shortcut=(label:string,params:string,more:string)=>add(map,label,'map/?'+params,more);
+  shortcut(ja?'高額金庫（$1,000以上）':'Safes with $1,000+', 'group=safe&safe=high','高額金庫 おすすめ金庫 金策 high value safes');
+  shortcut(ja?'固定番号の金庫':'Fixed safe codes','group=safe&safe=fixed','金庫コード 暗証番号 隠し金庫 safe code');
+  shortcut(ja?'マップで現在地を指定':'Choose your position','group=shops','最寄り 近く 周辺 現在地 地図 店舗 near me nearby');
+  for(const s of categories) for(const [id,j,e,...tags] of s.items)
+    shortcut(ja?j:e,'group='+id,[j,e,...tags].join(' '));
+  for(const [kind,label,items] of [['vehicles',ja?'車両':'Vehicle',vehicles],['weapons',ja?'武器':'Weapon',weapons]] as const) {
+    add(label,ja?label+'図鑑':label+' catalog',kind+'/',kind);
+    for(const item of items) add(label,item.name,kind+'/?item='+item.id,item.alias??'');
+  }
+  const actions=reference(posts.filter(p=>!hasSpoilers(p)),lang).flatMap(g=>g.tables.flatMap(t=>t.rows.map(r=>r[0])));
+  for(const action of new Set(actions)) add(ja?'操作':'Controls',action,'controls/?q='+encodeURIComponent(action));
+  const names=new Map<string,typeof pins>();
+  for(const p of pins) {
+    const key=p.group+'/'+p.name;
+    if(!names.has(key)) names.set(key,[]);
+    names.get(key)!.push(p);
+  }
+  for(const group of names.values()) {
+    const p=group[0];
+    let label=ja?p.alias||japaneseLabel(p.name):p.name;
+    if(p.group==='safe') label=safeName(p,ja,label);
+    const same=group.length>1;
+    const target=same?'q='+encodeURIComponent(p.name):'pin='+p.id;
+    const words=[p.name,p.alias,labels.get(p.group),p.id==='safe-079'?'Evergreen Cabin 7304':'',
+      p.safe?.mode==='fixed'?p.safe.codes?.[0]:''].join(' ');
+    add(map,label+(same?' ×'+group.length:''),'map/?group='+p.group+'&'+target,words);
+    // Identically named safes can have different clues or combinations.
+    if(same) for(const point of group) if(point.safe?.mode==='fixed'||point.id==='safe-079')
+      add(map,safeName(point,ja,point.name),'map/?group=safe&pin='+point.id,point.safe?.codes?.[0]??'Evergreen Cabin 7304');
+  }
+  return rows;
+}

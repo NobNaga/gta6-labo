@@ -3,16 +3,33 @@ import Base from '../layouts/Base.astro';
 import { guides, type Lang } from '../guides';
 import SearchField from './SearchField.astro';
 import GuideList from './GuideList.astro';
+import { directory } from '../searchDirectory';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ja = lang === 'ja';
 const posts = await guides(lang);
-const title = ja ? '記事検索' : 'Search guides';
+const title = ja ? 'サイト内検索' : 'Site search';
 ---
 <Base {lang} {title} description={title} wide>
   <h1 class="heading">{title}</h1>
   <SearchField {lang} />
-  <p class="search-hint">{ja ? '記事の本文や操作表も検索できます。スペースで複数のキーワードを指定できます。' : 'Search titles, guide text and tables. Separate keywords with spaces.'}</p>
+  <p class="search-hint">{ja ? 'スペースで複数のキーワードを指定できます。' : 'Separate keywords with spaces.'}</p>
+  <script type="application/json" id="search-directory" set:html={JSON.stringify(directory(posts,lang)).replaceAll('<','\\u003c')}></script>
+  <section class="quick-results" hidden>
+    <h2>{ja?'すぐ開く':'Quick results'}</h2>
+    <nav aria-label={ja?'マップ・図鑑・操作':'Map, catalogs and controls'}></nav>
+    <button type="button"></button>
+  </section>
   <a class="quick-link" href={`/${lang}/controls/`}>{ja ? '機種別の操作早見表へ' : 'Browse controls by platform'} →</a>
   <GuideList {posts} {lang} mode="search" />
 </Base>
+<style>
+  .quick-results { margin:20px 0 12px; }
+  nav { display:grid; margin-top:12px; border:var(--rule); border-radius:12px; background:#161b2b; max-height:310px; overflow:auto; }
+  nav :global(a) { display:flex; align-items:center; gap:12px; min-height:46px; padding:8px 14px; color:var(--ink); text-decoration:none; font-weight:650; line-height:1.45; overflow-wrap:anywhere; }
+  nav :global(a + a) { border-top:1px solid var(--line); }
+  nav :global(a::after) { content:'›'; margin-left:auto; color:var(--muted); }
+  nav :global(small) { color:var(--cyan); flex:none; min-width:4em; }
+  nav :global(a:hover), button { color:var(--pink); }
+  button { width:100%; min-height:42px; }
+</style>

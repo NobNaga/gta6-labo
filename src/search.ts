@@ -1,6 +1,10 @@
 // Keep the same spelling rules in global search and the controls reference.
 export function normalize(text: string) {
   return text.normalize('NFKC').toLowerCase().trim()
+    .replace(/エバーグリーン(?:・?キャビン)?/g, s=>s.endsWith('キャビン')?'evergreen cabin':'evergreen')
+    .replace(/ロンバンク/g,'lombank').replace(/ロケラン/g,'ロケットランチャー')
+    .replace(/ヴィテッロ/g,'vitello').replace(/(?:第|チャプター)\s*(\d+)章?/g,'第$1章')
+    .replace(/近くの|近所の|最寄りの|\bnear me\b/g,'').replace(/高額金庫/g,'金庫')
     .replaceAll('ウィンカー', 'ウインカー')
     .replace(/しゃが[みん]/g, 'しゃがむ')
     .replace(/オートドライヴ|自動運転/g, 'オートドライブ')

@@ -22,7 +22,7 @@ const base = '/' + lang + '/';
 const other = ja ? 'en' : 'ja';
 const alternate = Astro.props.alternate ?? Astro.url.pathname.replace(base, '/' + other + '/');
 const t = ja ? {
-  home: 'ホーム', search: '記事検索', menu: 'メニュー', skip: '本文へ移動',
+  home: 'ホーム', search: 'サイト内検索', menu: 'メニュー', skip: '本文へ移動',
   about: 'サイト情報', privacy: 'プライバシー', contact: 'お問い合わせ',
   disclaimer: 'GTA VI 非公式ファンサイト'
 } : {
