@@ -321,8 +321,10 @@
     "category": "pistol",
     "name": "Girardi ES9",
     "alias": "ジラルディ ES9",
+    "price": 700,
     "damage": 4.2,
     "range": 4.4,
+    "capacity": 15,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -341,6 +343,7 @@
     "price": 2100,
     "damage": 4,
     "range": 4.2,
+    "capacity": 17,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -359,6 +362,7 @@
     "price": 600,
     "damage": 2.2,
     "range": 4.5,
+    "capacity": 5,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -377,6 +381,7 @@
     "price": 1075,
     "damage": 2.5,
     "range": 4.5,
+    "capacity": 6,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -395,6 +400,7 @@
     "price": 1800,
     "damage": 5.7,
     "range": 5.5,
+    "capacity": 6,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -412,6 +418,7 @@
     "alias": "ホーク・アンド・リトル モーガン",
     "damage": 5.7,
     "range": 6.0,
+    "capacity": 6,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -430,6 +437,7 @@
     "price": 1350,
     "damage": 4.2,
     "range": 4.0,
+    "capacity": 30,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -445,8 +453,10 @@
     "category": "smg",
     "name": "BZI Vatra",
     "alias": "ヴァトラ",
+    "price": 1200,
     "damage": 4.2,
     "range": 4.0,
+    "capacity": 20,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -465,6 +475,7 @@
     "price": 1750,
     "damage": 4.2,
     "range": 4.0,
+    "capacity": 30,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -483,6 +494,7 @@
     "price": 850,
     "damage": 7.5,
     "range": 2.0,
+    "capacity": 5,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -501,6 +513,7 @@
     "price": 1425,
     "damage": 8,
     "range": 2.5,
+    "capacity": 2,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -519,6 +532,7 @@
     "price": 1625,
     "damage": 8,
     "range": 2.0,
+    "capacity": 2,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -537,6 +551,7 @@
     "price": 2300,
     "damage": 7.4,
     "range": 2.5,
+    "capacity": 5,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -555,6 +570,7 @@
     "price": 2700,
     "damage": 7.4,
     "range": 2.0,
+    "capacity": 5,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -573,6 +589,7 @@
     "price": 2825,
     "damage": 7.4,
     "range": 2.5,
+    "capacity": 7,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -591,6 +608,7 @@
     "price": 1700,
     "damage": 5.4,
     "range": 4.5,
+    "capacity": 30,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -609,6 +627,7 @@
     "price": 900,
     "damage": 4.8,
     "range": 7.0,
+    "capacity": 17,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -627,6 +646,7 @@
     "price": 1400,
     "damage": 5.8,
     "range": 7.2,
+    "capacity": 20,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -642,8 +662,10 @@
     "category": "sniper",
     "name": "Fortune & Son Laird 350",
     "alias": "レアード350",
+    "price": 950,
     "damage": 6.5,
     "range": 8.0,
+    "capacity": 5,
     "location": {
       "ja": "アミュネーション",
       "en": "Ammu-Nation"
@@ -652,6 +674,201 @@
       "file": "weapon-larid350.jpg",
       "kind": "capture",
       "rightsChecked": true
+    }
+  },
+  {
+    "id": "klose-k17",
+    "category": "pistol",
+    "name": "Klose K17",
+    "alias": "クローゼ K17",
+    "price": 975,
+    "damage": 4.0,
+    "range": 3.8,
+    "capacity": 17,
+    "location": {
+      "ja": "アミュネーション",
+      "en": "Ammu-Nation"
+    }
+  },
+  {
+    "id": "es18",
+    "category": "pistol",
+    "name": "Girardi ES18",
+    "alias": "ジラルディ ES18",
+    "price": 1550,
+    "damage": 4.2,
+    "range": 4.8,
+    "capacity": 30,
+    "location": {
+      "ja": "アミュネーション（拡張品揃え）",
+      "en": "Ammu-Nation (expanded stock)"
+    }
+  },
+  {
+    "id": "k17-mcd",
+    "category": "pistol",
+    "name": "Klose K17 MCD",
+    "alias": "クローゼ K17 MCD",
+    "price": 1700,
+    "damage": 4.0,
+    "range": 4.2,
+    "capacity": 24,
+    "location": {
+      "ja": "アミュネーション（拡張品揃え）",
+      "en": "Ammu-Nation (expanded stock)"
+    }
+  },
+  {
+    "id": "akulus",
+    "category": "pistol",
+    "name": "Scorpio Akulus",
+    "alias": "スコーピオ アクルス",
+    "price": 3000,
+    "damage": 7.0,
+    "range": 6.0,
+    "capacity": 6,
+    "location": {
+      "ja": "アミュネーション（拡張品揃え）",
+      "en": "Ammu-Nation (expanded stock)"
+    }
+  },
+  {
+    "id": "type-9",
+    "category": "smg",
+    "name": "Zhang Wu Type 9",
+    "alias": "ジャン・ウー タイプ9",
+    "price": 1100,
+    "damage": 4.2,
+    "range": 3.5,
+    "capacity": 10,
+    "location": {
+      "ja": "アミュネーション",
+      "en": "Ammu-Nation"
+    }
+  },
+  {
+    "id": "pd-90",
+    "category": "smg",
+    "name": "ADB PD-90",
+    "alias": "ADB PD-90",
+    "price": 3350,
+    "damage": 4.2,
+    "range": 4.2,
+    "capacity": 30,
+    "location": {
+      "ja": "アミュネーション（拡張品揃え）",
+      "en": "Ammu-Nation (expanded stock)"
+    }
+  },
+  {
+    "id": "kvga-12",
+    "category": "shotgun",
+    "name": "Kozlov KVGA-12",
+    "alias": "コズロフ KVGA-12",
+    "price": 3650,
+    "damage": 7.2,
+    "range": 2.5,
+    "capacity": 8,
+    "location": {
+      "ja": "アミュネーション（拡張品揃え）",
+      "en": "Ammu-Nation (expanded stock)"
+    }
+  },
+  {
+    "id": "comshot-12",
+    "category": "shotgun",
+    "name": "Goodwin Comshot 12",
+    "alias": "グッドウィン コムショット12",
+    "price": 3825,
+    "damage": 7.7,
+    "range": 2.5,
+    "capacity": 7,
+    "location": {
+      "ja": "アミュネーション（拡張品揃え）",
+      "en": "Ammu-Nation (expanded stock)"
+    }
+  },
+  {
+    "id": "heathen",
+    "category": "assault",
+    "name": "Hillinger Heathen",
+    "alias": "ヒリンジャー ヒーゼン",
+    "price": 2450,
+    "damage": 5.0,
+    "range": 6.2,
+    "capacity": 30,
+    "location": {
+      "ja": "アミュネーション（拡張品揃え）",
+      "en": "Ammu-Nation (expanded stock)"
+    }
+  },
+  {
+    "id": "vf-g1",
+    "category": "assault",
+    "name": "Vom Feuer VF-G1",
+    "alias": "ヴォム・フォイヤー VF-G1",
+    "price": 3700,
+    "damage": 5.0,
+    "range": 6.5,
+    "capacity": 30,
+    "location": {
+      "ja": "アミュネーション（拡張品揃え）",
+      "en": "Ammu-Nation (expanded stock)"
+    }
+  },
+  {
+    "id": "m306",
+    "category": "assault",
+    "name": "Hillinger M306",
+    "alias": "ヒリンジャー M306",
+    "price": 2375,
+    "damage": 6.2,
+    "range": 7.5,
+    "capacity": 20,
+    "location": {
+      "ja": "アミュネーション（拡張品揃え）",
+      "en": "Ammu-Nation (expanded stock)"
+    }
+  },
+  {
+    "id": "m306-tmr",
+    "category": "assault",
+    "name": "Hillinger M306 TMR",
+    "alias": "ヒリンジャー M306 TMR",
+    "price": 2550,
+    "damage": 6.2,
+    "range": 7.5,
+    "capacity": 20,
+    "location": {
+      "ja": "アミュネーション（拡張品揃え）",
+      "en": "Ammu-Nation (expanded stock)"
+    }
+  },
+  {
+    "id": "sms-01",
+    "category": "sniper",
+    "name": "Shrewsbury SMS-01",
+    "alias": "シュルーズベリー SMS-01",
+    "price": 2150,
+    "damage": 6.8,
+    "range": 8.4,
+    "capacity": 5,
+    "location": {
+      "ja": "アミュネーション（拡張品揃え）",
+      "en": "Ammu-Nation (expanded stock)"
+    }
+  },
+  {
+    "id": "lmg-6",
+    "category": "lmg",
+    "name": "Goodwin LMG 6",
+    "alias": "グッドウィン LMG 6",
+    "damage": 6.8,
+    "range": 6.5,
+    "capacity": 100,
+    "location": {
+      "ja": "アミュネーション（拡張品揃え）",
+      "en": "Ammu-Nation (expanded stock)"
     }
   }
 ]

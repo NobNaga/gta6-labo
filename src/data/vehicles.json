@@ -30,5 +30,6 @@
   {"id":"jubilee","category":"suv","name":"Buckingham Jubilee","alias":"バッキンガム ジュビリー","speed":5.4,"accel":6.1,"road":4.4,"dirt":5.1},
   {"id":"astron","category":"suv","name":"Pfister Astron","alias":"フィスター アストロン","speed":5.3,"accel":6.5,"road":5.1,"dirt":4.5,"sale":4620},
   {"id":"dubsta","category":"suv","name":"Benefactor Dubsta","alias":"ベネファクター ダブスタ","speed":4.7,"accel":5.5,"road":3.9,"dirt":5.0},
-  {"id":"kamacho","category":"suv","name":"Canis Kamacho","alias":"カニス カマチョ","speed":3.7,"accel":4.7,"road":3.4,"dirt":6.7,"free":{"ja":"チャプター4「Company Cars」で選ぶと登録済みで入手。各主人公につき1台まで。","en":"Choose this car in Chapter 4’s Company Cars. Each protagonist gets one registered car for free."}}
+  {"id":"kamacho","category":"suv","name":"Canis Kamacho","alias":"カニス カマチョ","speed":3.7,"accel":4.7,"road":3.4,"dirt":6.7,"free":{"ja":"チャプター4「Company Cars」で選ぶと登録済みで入手。各主人公につき1台まで。","en":"Choose this car in Chapter 4’s Company Cars. Each protagonist gets one registered car for free."}},
+  {"id":"comet-88","category":"sports","name":"Pfister Comet '88","alias":"フィスター コメット '88","speed":6.1,"accel":6.4,"road":6.5,"dirt":4.0,"registration":34250,"sale":17050,"location":{"ja":"バルセロ、カプリ、オーシャンビーチ周辺の交通","en":"Traffic around Balsero, Capri and Ocean Beach"},"free":{"ja":"チャプター4「Company Cars」で選ぶと登録済みで入手。各主人公につき1台まで。","en":"Choose this car in Chapter 4’s Company Cars. Each protagonist gets one registered car for free."}}
 ]

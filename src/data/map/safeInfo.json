@@ -1,7 +1,7 @@
 {
   "safe-001": {"mode":"variable","codes":["0278","5594"],"note":["入口から2つ目のテーブルの付箋を確認。","Check the sticky note on the second table from the entrance."]},
   "safe-004": {"mode":"fixed","codes":["6823"],"note":["手がかりは上階の事務所の壁地図。","Check the wall map in the upstairs office."]},
-  "safe-006": {"mode":"fixed","codes":["6823"],"note":["上階の事務所の壁地図を確認。","Check the wall map in the upstairs office."]},
+  "safe-006": {"mode":"free","note":["番号は不要で、こじ開けて開ける金庫。6823は倉庫側の金庫の番号。","No code: break it open. 6823 belongs to the warehouse safe."]},
   "safe-009": {"mode":"fixed","codes":["6969"],"cash":2000,"cashMax":6000,"note":["最上階の金庫。手がかりはブルックス・ボートワークスの壁地図。","Top-floor safe. See the wall map at Brooks Boatworks."]},
   "safe-011": {"mode":"reported","codes":["1982"]},
   "safe-012": {"mode":"fixed","codes":["2121"],"note":["研究室のメモ帳で赤丸の数字を確認。","Look for circled digits on the lab notepad."]},
@@ -16,7 +16,7 @@
   "safe-034": {"mode":"reported","codes":["1819"]},
   "safe-035": {"mode":"reported","codes":["1886"],"note":["番号には異なる報告があります。現地のPCで確認してください。","Reports disagree. Check the computer on site."]},
   "safe-036": {"mode":"reported","codes":["7777"],"note":["隣室の壁に書かれた番号を確認。","Look at the wall in the side room."]},
-  "safe-039": {"mode":"reported","codes":["6769"]},
+  "safe-039": {"mode":"fixed","codes":["6769"]},
   "safe-041": {"mode":"reported","codes":["44017"]},
   "safe-042": {"mode":"onsite","cash":1000,"note":["酒屋の奥にある事務所。","In the office at the back of the liquor store."]},
   "safe-043": {"mode":"onsite","cash":458,"note":["ガソリンスタンドの事務所。","In the gas station office."]},
