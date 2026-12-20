@@ -63,16 +63,26 @@ if (pins.some(p=>!groups.has(p.group))) throw new Error('Missing map filter');
       </div>
     </div>
     <noscript>{ja?'マップにはJavaScriptが必要です。':'Enable JavaScript to use this map.'}</noscript>
-    <div class="atlas-guide">
-      <p>{ja?'「現在地を指定」で地図をタップ、または地図を長押しすると、ゲーム内の現在地から近い順に並びます。方角と点線は直線での目安です。現在地はこのブラウザに保存され、「解除」で消せます。端末のGPSは使いません。':'Choose Set position and tap the map, or press and hold on the map. Nearest sorts by straight-line distance. The dashed line shows direction only. Your in-game position is saved in this browser until you clear it. No GPS is used.'}</p>
-      <p>{ja?'通常のATMと牽引可能なATMは別々の報告で、同じ場所が含まれます。':'ATM and towable ATM reports may refer to the same location.'}</p>
-      <p>{ja?'数字をタップして拡大。ピンか一覧の名前を押すと詳細が開きます。チェックはこのブラウザに保存されます。':'Tap a number to zoom, or a pin or name for details. Checks are saved in this browser.'}</p>
-      <p>{ja?'地点はコミュニティ報告を含む参考情報です。出現は進行度や時間帯で変わります。地名は最寄りの町を目安にしています。水中の発見物のみ全33件を基準に集計し、ほかは当サイトの掲載地点数を表示します。':'Community reports, not guaranteed spawns. Place labels use the nearest listed town. Only underwater discoveries use a total of 33. Other counts refer to listed locations.'}
-        <a href={`/${lang}/collectibles/collectibles-intro/`}>{ja?'収集ガイド':'Collectibles guide'}</a></p>
-      <p class="atlas-credit">Map data © <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map (fbritoferreira)</a>
-        · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-        · {ja?'地点を抜粋・分類し、地形と道路を簡略化して独自に描画。':'Selected, categorized and localized locations. Simplified and restyled roads and coastlines.'}
-        <a href="/licenses/leaflet.txt">Leaflet</a></p>
+    <details class="atlas-guide">
+      <summary>{ja?'マップの使い方・注意点':'Map help and notes'}<Icon name="next" size={17}/></summary>
+      <div>
+        <p><strong>{ja?'場所を探す':'Find a place'}</strong>
+          {ja?'数字をタップすると拡大します。ピンや一覧の名前を選ぶと詳細が開きます。':'Tap a number to zoom in. Select a pin or list entry for details.'}</p>
+        <p><strong>{ja?'近い順に並べる':'Find nearby places'}</strong>
+          {ja?'「現在地を指定」で地図をタップするか、地図を長押しします。方角と点線は直線距離に基づく目安です。':'Choose Set position and tap the map, or press and hold. Distances and dashed lines are measured in a straight line.'}</p>
+        <p><strong>{ja?'保存と解除':'Saved data'}</strong>
+          {ja?'ゲーム内の現在地とチェックはこのブラウザに保存されます。「解除」で現在地を消せます。端末のGPSは使いません。':'Your in-game position and checks are saved in this browser. Use Clear pin to remove your position. No GPS is used.'}</p>
+        <p><strong>{ja?'地点と件数について':'Locations and counts'}</strong>
+          {ja?'地点はコミュニティ報告を含み、出現は進行度や時間帯で変わります。地名は最寄りの町を示します。通常のATMと牽引可能なATMの報告には重複があります。':'Locations include community reports. Spawns may vary with progress and time. Labels use the nearest listed town. ATM and towable ATM reports may overlap.'}</p>
+        <p>{ja?'水中の発見物のみ全33件を基準に集計し、ほかは掲載地点数を表示します。':'Only underwater discoveries use a total of 33. Other counts refer to listed locations.'}
+          <a href={`/${lang}/collectibles/collectibles-intro/`}>{ja?'収集ガイド':'Collectibles guide'}</a></p>
+        <p>{ja?'地図データから地点を抜粋・分類し、地形と道路を簡略化して描画しています。':'Locations are selected, categorized and localized. Roads and coastlines are simplified and restyled.'}</p>
+      </div>
+    </details>
+    <div class="atlas-credit">
+      <span><span class="atlas-credit-label">{ja?'加工元':'Adapted'} </span>© <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map (fbritoferreira)</a></span>
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+      <a href="/licenses/leaflet.txt">Leaflet</a>
     </div>
     <script type="application/json" id="atlas-data" set:html={JSON.stringify({pins,towns,related}).replaceAll('<','\\u003c')}></script>
   </div>
