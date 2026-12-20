@@ -9,6 +9,12 @@
 - [車両の例](https://gta6labo.com/ja/map/?group=vehicle&item=vitello) と [武器の例](https://gta6labo.com/ja/map/?group=weapon&item=bat) は、それぞれの図鑑のIDを使います。図鑑と同カテゴリ・同名の地点はビルド時に結びつきます。別表記は [mapData.ts](../src/mapData.ts) の spellings で対応します。年式、標準モデルと特別仕様、依頼中のみの対象を区別してください。名前だけで対応を決められない場合はリンクを追加しません。
 - 地点は報告例です。常時出現や実機での確認を保証しません。地名は掲載している町のうち最も近いものを使った目安です。日本語の補足は [mapLabels.ts](../src/mapLabels.ts) にまとめています。
 
+## アイコンの追加
+
+地図と一覧のアイコンは [mapClient.ts](../src/mapClient.ts) の `symbols` と `symbolKey` で共通管理します。24×24 の SVG パスを独自に描き、角丸の背景色とシルエットを指定します。ゲーム画面で確認できる施設は同じモチーフと配色に寄せます。塗装店と改造店のようにカテゴリ内で記号が分かれる場合は、地点の `type` で切り替えます。ガレージの所有状況など、ゲームと連携していない情報を示す印は付けません。
+
+追加後はスマホ幅で地図と一覧の両方を確認します。同じ記号が集まると件数が右上に重なり、異なる記号が混ざると件数だけが表示されます。チェック済みの印、選択中の白い照準も確認してください。
+
 ## データと権利表示
 
 地図データは [Open GTA 6 Map（fbritoferreira）](https://github.com/fbritoferreira/gta6/tree/3524ee3cd83e498661b2cdd117847ae01b684bd8) の [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 公開版を利用しています。地点の抽出・再分類、日本語表示、座標の量子化、配色・描画の変更を行いました。ページのクレジット、変更表示、ライセンスリンクと [Leafletの著作権表示](../public/licenses/leaflet.txt) を維持します。ゲーム画像や他サイトの地図タイル・アイコンは取り込みません。

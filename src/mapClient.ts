@@ -13,18 +13,40 @@ const jpTowns:Record<string,string> = {
   'Emerald Springs':'エメラルドスプリングス',Belville:'ベルビル',Millport:'ミルポート',
   'Draper Island':'ドレイパー島',Southwind:'サウスウィンド',
 };
-const icons:Record<string,[string,string]>={
-  vehicle:['#ff89ad','M3 18v-6l3-7h12l3 7v6H3M3 12h18M6 15h2m8 0h2M5 18v2m14-2v2'],
-  weapon:['#6de5e1','M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0M2 12h5m10 0h5M12 2v5m0 10v5M12 12h.1'],
-  underwater:['#69ceff','M12 3v17m-8-8q8 16 16 0M7 9h10M9 5a3 3 0 1 1 6 0 3 3 0 0 1-6 0'],
-  package:['#ffce6b','M3 8l9-5 9 5v9l-9 5-9-5zM3 8l9 5 9-5M12 13v9M7.5 5.5l9 5'],
-  safe:['#98e89d','M3 4h18v16H3zM8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0M12 12l3-3'],
-  stunt:['#ffa264','M3 20h18V8L3 20M5 11l10-7m-5 0h5v5'],
-  flamingo:['#ff92e2','M3 11h12a6 6 0 0 1-12 0M15 11V6a3 3 0 0 1 6 0h-3M9 17v5m0-5-4 4'],
-  ammo:['#b8abff','M4 8h16l-2-5H6zM5 9v12h14V9M9 21v-7h6v7'],
-  garage:['#e0ccff','M3 21V8l9-5 9 5v13M7 21V11h10v10M7 15h10M7 18h10'],
-  repair:['#ffe097','M13 6a6 6 0 0 0 0 5l-9 8 2 2 9-8a6 6 0 0 0 6-7l-3 3-3-3 3-3a6 6 0 0 0-5 3'],
+// Original 24-unit silhouettes. Marker artwork is shared by the map and its compact index.
+const car = 'M2 10H.5V8h3l1.4-3.2Q5.3 3.5 7 3.5h10q1.7 0 2.1 1.3L20.5 8h3v2H22l1 2v8.5h-4v-2H5v2H1V12zM5.8 9.5h12.4l-1.5-4H7.3zM3.3 12v2.6h5L7 12.8zM20.7 12l-3.7.8-1.3 1.8h5z';
+const shop = '#f3d4d4';
+type SymbolStyle = { paper:string; shape:string; ink?:string };
+const symbols:Record<string,SymbolStyle> = {
+  ammo:{paper:shop,shape:'M4 5h1V3.8h2V5h13V4h2v1h1v5h-4l-1 2h-3l-1 3H9l-2 5H1l3.5-10H3V7zM10 11l-.5 2.3h3L13 11z'},
+  spray:{paper:shop,shape:'M4 4h5v5H4zM10.5 5.2L22 1.5V12L10.5 8zM4 10.5h5L12 14v8H1v-8z'},
+  repair:{paper:'#19151a',ink:shop,shape:car},
+  garage:{paper:'#15141a',ink:'#fff9f4',shape:'M1 21V6l11-3 11 3v15h-2.5V8.5h-17V21zM6 11h12v2H6zm0 4h12v2H6zm0 4h12v2H6z'},
+  vehicle:{paper:'#f7f4ef',shape:car},
+  standout:{paper:'#ffdf79',shape:car},
+  weapon:{paper:'#b4e9ff',shape:'M10.5 0h3v3A9 9 0 0 1 21 10.5h3v3h-3a9 9 0 0 1-7.5 7.5v3h-3v-3A9 9 0 0 1 3 13.5H0v-3h3A9 9 0 0 1 10.5 3zM12 5.7a6.3 6.3 0 1 0 .01 0M12 9.5a2.5 2.5 0 1 0 .01 0'},
+  underwater:{paper:'#a4dfff',shape:'M10.5 8a4 4 0 1 1 3 0V10h4v2.5h-4v7q4-1 5-4l-2-1 6-2v6l-1.8-1.2Q18 22 12 23 6 22 3.3 17.3L1.5 18.5v-6l6 2-2 1q1 3 5 4v-7h-4V10h4zM12 3a1.6 1.6 0 1 0 .01 0'},
+  package:{paper:'#ffe09a',shape:'M1.5 7L12 2l10.5 5L12 12zM1.5 9.4L11 14v9l-9.5-5zM13 14l9.5-4.6V18L13 23z'},
+  safe:{paper:'#abe6c1',shape:'M1 3h22v17h-2v2h-3v-2H6v2H3v-2H1zM9 6a5.5 5.5 0 1 0 .01 0M9 9a2.5 2.5 0 1 0 .01 0M18 8v7h2V8z'},
+  stunt:{paper:'#ffc89e',shape:'M1 21l21-12v12zM1 12L13 5l-2-3 9 .3-4 8-1.6-3L2.5 14z'},
+  flamingo:{paper:'#ffabd2',shape:'M1 10h12c1 0 1-1 0-3-3-6 5-9 8-4l2 4-5-1.5c-1-2-3-1-2 1.2 3 6 0 9-4 10V23h-2v-5l-4 4-1.5-1.5L8 17Q4 16 1 10z'},
 };
+function symbolKey(p:Pin) {
+  if (p.type==="Pay 'n' Spray") return 'spray';
+  if (p.type==='Standout vehicle') return 'standout';
+  return p.group;
+}
+function symbol(p:Pin) {
+  const key=symbolKey(p);
+  const {paper,shape,ink}=symbols[key];
+  const badge=element('span','atlas-symbol');
+  badge.dataset.symbol=key;
+  badge.setAttribute('aria-hidden','true');
+  badge.style.setProperty('--paper',paper);
+  if(ink) badge.style.setProperty('--ink-color',ink);
+  badge.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="'+shape+'"/></svg>';
+  return badge;
+}
 const fold = (s:string) => s.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/[\s.・'’ー-]/g,'');
 function element<K extends keyof HTMLElementTagNameMap>(tag:K,cls:string,text='') {
   const el=document.createElement(tag);
@@ -144,8 +166,7 @@ export function setupMap() {
   function pinRow(p:Pin) {
     const row=element('div','atlas-row');
     const target=element('button','atlas-target');
-    target.style.setProperty('--pin',icons[p.group][0]);
-    target.append(element('strong','',name(p)),element('small','',options.get(p.group)+' · '+nearby(p)));
+    target.append(symbol(p),element('strong','',name(p)),element('small','',options.get(p.group)+' · '+nearby(p)));
     target.onclick=()=>focusPin(p,true);
     row.append(target,action(p,true));
     return row;
@@ -181,13 +202,12 @@ export function setupMap() {
   function marker(group:Pin[],where:L.LatLngExpression){
     const p=group[0],single=group.length===1;
     const done=group.every(v=>checked.has(v.id));
-    const [color,path]=icons[p.group];
+    const uniform=group.every(v=>symbolKey(v)===symbolKey(p));
     const pin=element('span','atlas-dot'+(single?'':' bundle')+(done?' checked':'')+(selected===p?' current':''));
-    pin.style.setProperty('--pin',single||group.every(v=>v.group===p.group)?color:'#eeeeff');
-    if(!single) pin.textContent=String(group.length);
-    else if(done) pin.textContent='✓';
-    else pin.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>';
-    const title=single?name(p):group.length+t('地点を表示',' locations');
+    if(uniform) pin.append(symbol(p));
+    else pin.classList.add('mixed');
+    if(!single) pin.append(element('span','atlas-count',String(group.length)));
+    const title=(single?name(p):group.length+t('地点を表示',' locations'))+(done?t('（チェック済み）',' (checked)'):'');
     const m=L.marker(where,{title,autoPanOnFocus:false,icon:L.divIcon({className:'atlas-marker',html:pin,iconSize:[38,38]}),zIndexOffset:selected===p?1000:0});
     m.on('click',()=>groupClick(group)).addTo(marks);
     m.getElement()?.setAttribute('aria-label',title);
