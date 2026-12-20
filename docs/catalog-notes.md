@@ -4,7 +4,9 @@
 
 ## 2026年12月20日追加分
 
-Museの追加分を取り込んだ後、車両10種と武器18種を追加しました。登録済みは車両43種と武器71種です。全モデルを網羅した件数ではありません。
+Museの追加分とランチャー3種の整理を含め、車両43種と武器73種を登録しました。全モデルを網羅した件数ではありません。
+
+- ランチャーの価格と性能は [GTA Playbook](https://gtaplaybook.com/gta6/guides/buying-weapons-and-ammo/) と [GTA6 Wikiの比較表](https://gta6wiki.eu/items/hauners-h-at/) を照合しました。装弾数は順に Boomer 1発、GLR40 6発、H-AT 1発です。
 
 - 車両のクラスと4項目の参考値は [GTA6Hype](https://www.gta6hype.com/vehicles/) のモデルと年式を照合しました。自転車、ヘリなど、同じ尺度で比較できない欄は空欄です。
 - 警棒・ナイフ類の通常価格は [GTA Point](https://gtapoint.com/gta-6-weapons-list-stats-prices-where-to-buy/) の店舗情報を参照しました。武器の場所と地図のリンクは [Open GTA 6 Map](https://github.com/fbritoferreira/gta6/tree/3524ee3cd83e498661b2cdd117847ae01b684bd8) の地点データを要約・照合しています。[地図の運用](map.md) に従い、別モデルや限定版には基本モデルの値を転記しません。

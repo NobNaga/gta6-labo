@@ -1,10 +1,16 @@
 import type {pins} from './mapData';
 
 type Pin=typeof pins[number];
+// A single saved location, visible in both the original package set and the code guide.
+export const shedId='hidden-package-331';
+export const labId='safe-070';
+export const inSafeGuide=(p:Pin)=>p.group==='safe'||p.id===shedId;
+export const shedTerms='0212 ペリカンバレー 桟橋小屋 ボート小屋 金庫 暗証番号 Pelican Valley boathouse boat shed door code Crabshack';
 const cash=(n:number)=>'$'+n.toLocaleString('en-US');
 
 export function matchesSafe(p:Pin,filter:string) {
   if(!filter) return true;
+  if(p.id===shedId)return filter==='fixed';
   if(filter==='cash') return !!p.safe?.cash;
   if(filter==='high') return (p.safe?.cash??0)>=1000;
   if(filter==='variable') return ['variable','onsite','clue'].includes(p.safe?.mode??'');
@@ -25,6 +31,8 @@ const names:Record<string,string>={
 };
 
 export function safeName(p:Pin,ja:boolean,label:string) {
+  if(p.id===shedId)return ja?'ペリカンバレーの桟橋小屋（扉）':'Pelican Valley boathouse door';
+  if(p.id===labId)return ja?'ペリカンバレーの廃研究所（金庫）':'Pelican Valley lab safe';
   // Some upstream labels include a code or payout without its level of certainty.
   const clean=label.replace(/\s*\((?:code \d+|no code|unlocked|\$[\d,]+)\)$/i,'');
   const title=(ja && names[p.id])||clean;
@@ -32,6 +40,7 @@ export function safeName(p:Pin,ja:boolean,label:string) {
 }
 
 export function safeTag(p:Pin,ja:boolean,filter:string) {
+  if(p.id===shedId)return ja?'扉 0212':'Door 0212';
   const s=p.safe;
   if(s?.cash && filter!=='fixed') return cash(s.cash)+(s.cashMax?'+':'');
   if(s?.mode==='fixed') return s.codes![0];
@@ -50,6 +59,11 @@ export function safeReadout(p:Pin,ja:boolean,compact=false) {
     el.className=cls;
     el.textContent=text;
     box.append(el);
+  }
+  if(p.id===shedId) {
+    part('safe-code',t('小屋の扉 0212','Boathouse door 0212'));
+    if(!compact)part('safe-hint',t('研究所の金庫（0072）の中に扉の番号のメモがあります。小屋の中にはバッグがあります。','The note inside the lab safe (0072) gives the door code. Look for a bag inside the shed.'));
+    return box;
   }
   if(p.bank) {
     const {min,max,vault}=p.bank;

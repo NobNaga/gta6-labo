@@ -3,7 +3,7 @@ import categories from './data/map/categories.json';
 import vehicles from './data/vehicles.json';
 import weapons from './data/weapons.json';
 import { japaneseLabel } from './mapLabels';
-import { safeName } from './mapSafes';
+import { inSafeGuide, safeName, shedId, shedTerms } from './mapSafes';
 import { reference } from './reference';
 import { hasSpoilers, type Lang, type Guide } from './guides';
 
@@ -39,7 +39,8 @@ export function directory(posts:Guide[],lang:Lang) {
   for(const group of names.values()) {
     const p=group[0];
     let label=ja?p.alias||japaneseLabel(p.name):p.name;
-    if(p.group==='safe') label=safeName(p,ja,label);
+    if(inSafeGuide(p)) label=safeName(p,ja,label);
+    if(p.id===shedId){shortcut(label,'group=safe&pin='+p.id,shedTerms);continue;}
     const same=group.length>1;
     const target=same?'q='+encodeURIComponent(p.name):'pin='+p.id;
     const words=[p.name,p.alias,labels.get(p.group),p.id==='safe-079'?'Evergreen Cabin 7304':'',

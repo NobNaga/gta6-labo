@@ -13,8 +13,10 @@
 
 | 図鑑 | category |
 | --- | --- |
-| 車両 | super（スーパーカー）、sports（スポーツカー）、suv、bike（バイク）、muscle（マッスルカー）、heli（ヘリ）、plane（飛行機）、boat（ボート） |
-| 武器 | pistol（ハンドガン）、assault（ライフル）、smg、shotgun、sniper（狙撃銃）、lmg（機関銃）、melee（近接武器）、throw（投擲武器） |
+| 車両 | super（スーパーカー）、sports（スポーツカー）、suv、bike（バイク）、muscle（マッスルカー）、heli（ヘリ）、plane（飛行機）、boat（ボート）、sedan（セダン）、coupe（クーペ）、pickup（ピックアップ）、offroad（オフロード）、cycle（自転車） |
+| 武器 | pistol（ハンドガン）、assault（ライフル）、smg、shotgun、sniper（狙撃銃）、lmg（機関銃）、melee（近接武器）、throw（投擲武器）、launcher（ランチャー） |
+
+[ランチャー](https://gta6labo.com/ja/weapons/?group=launcher) は Hillinger Boomer（`boomer`）、Deever Tech GLR40（`glr40`）、Hauners H-AT（`rocket-launcher`）を登録済みです。H-AT は旧「Rocket Launcher」のお気に入りとリンクを維持するため同じIDを使います。型番が不明な出現地点はモデル固有の地図リンクから除外します。
 
 ## 2. 数値の扱い
 

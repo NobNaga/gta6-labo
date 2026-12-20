@@ -80,6 +80,16 @@
 
 ## 金庫と銀行の登録
 
+### 同じ場所に金庫が2台ある場合
+
+`alsoFree` は任意項目です。主となる金庫とは別に、同じ地点に番号不要の金庫がもう1台あると確認できた場合のみ、`"alsoFree": true` を付けます。例は `"safe-154": {"mode":"variable","alsoFree":true}` です。主金庫の分類と過去の番号は維持し、詳細欄にもう1台の案内を追加します。番号不要の1台だけなら `"mode":"free"` を使います。未確認なら省略します。`false` は使えません。
+
+### ペリカンバレーの金庫と扉
+
+[研究所の金庫](https://gta6labo.com/ja/map/?group=safe&pin=safe-070) は `safe-070` で番号は0072です。金庫内のメモが示す0212は [桟橋小屋の扉](https://gta6labo.com/ja/map/?group=safe&pin=hidden-package-331) 用です。登録済みのバッグの地点 `hidden-package-331` を金庫マップと固定番号の絞り込みにも表示し、★とチェックを共有しています。二重登録は不要です。記事には `::map[桟橋小屋の扉]{pin="hidden-package-331"}` が使えます。[照合資料](https://www.playstationtrophies.org/game/grand-theft-auto-6/guide/gta-6-how-to-open-the-safe-in-the-pelican-valley-outpost)
+
+### 番号・金額・手がかり
+
 金庫は [safeInfo.json](../src/data/map/safeInfo.json) に既存の地点IDで追記します。Open GTA 6 Map の説明から番号と現金報告を抽出し、日英の手がかりを要約しています。更新時は地点名・座標・建物内の位置を照合してください。番号は先頭の0を残すため文字列で登録します。情報がない項目は省略します。
 
 - `fixed` は複数資料が一致する固定番号1件、`reported` は固定か不明な報告例です。`variable` は毎回現地確認が必要で、過去の番号は折りたたみます。店舗で番号の要否が未確認なら `onsite` を使います。

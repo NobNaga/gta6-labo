@@ -11,6 +11,8 @@ const models = {
   weapon: new Map(weapons.map(item => [item.name,item] as const)),
 };
 const spellings = new Map([
+  ['Rocket Launcher H-AT','Hauners H-AT'], ['Hauners H-AT Rocket Launchers','Hauners H-AT'],
+  ['Hauners H-AT Rocket Launcher (Casa Guardia roof)','Hauners H-AT'],
   ['Molotov Cocktails','Molotov Cocktail'], ['Molotov','Molotov Cocktail'], ['Golf Clubs','Golf Club'],
   ['Sticky Bombs','Sticky Bomb'], ['Frag Grenades','Frag Grenade'],
   ["Imponte Phoenix ('77)", "'77 Imponte Phoenix"], ["Imponte '77 Phoenix", "'77 Imponte Phoenix"],

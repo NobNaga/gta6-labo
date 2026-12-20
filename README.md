@@ -19,4 +19,4 @@ GTA6（Grand Theft Auto VI）の攻略まとめサイト。日英対応の静的
 - `src/content/ja/<slug>.md` と `src/content/en/<slug>.md` に同じファイル名で追加します。
 - 新規原稿は `draft: true` で作成し、`npm run dev` で下書きを確認します。
 - `npm run build` と `npm run preview` で公開用ページを確認できます。下書きは本番ビルドから除外されます。
-- [運用ルール](docs/operations.md) に沿って承認後に公開します。
+- [運用ルール](docs/operations.md) に沿って記事の公開は担当者に一任し、公開後に報告します。

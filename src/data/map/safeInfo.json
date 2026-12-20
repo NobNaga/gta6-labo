@@ -31,7 +31,7 @@
   "safe-067": {"mode":"reported","codes":["8880"]},
   "safe-068": {"mode":"variable","codes":["3340"]},
   "safe-069": {"mode":"reported","codes":["4567"],"note":["金庫は上階の事務所。番号は1階で確認。","Upstairs office safe. Look downstairs for the code."]},
-  "safe-070": {"mode":"fixed","codes":["0072"],"note":["先にブレーカーで通電。研究所のPCのパスワードは CLEAVES。","Restore power at the breaker first. Lab computer password is CLEAVES."]},
+  "safe-070": {"mode":"fixed","codes":["0072"],"note":["ブレーカーで通電し、PCに CLEAVES を入力。金庫内のメモに桟橋小屋の扉の番号（0212）。","Restore power and enter CLEAVES on the PC. The note in the safe gives the boathouse door code (0212)."]},
   "safe-075": {"mode":"onsite","cash":800,"note":["事務所の中。","Inside the office."]},
   "safe-077": {"mode":"free"},
   "safe-078": {"mode":"free"},

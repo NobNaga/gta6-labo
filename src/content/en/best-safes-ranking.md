@@ -59,8 +59,8 @@ Hideouts, motels and similar spots are reported to hide safes and lockboxes that
 | La Cascara Motel (Port Gellhorn) | 6969 | Top-floor safe, about $2,000–$6,000 |
 | Brooks Boatworks (Port Gellhorn) | 6823 | Warehouse safe |
 | Kingpin Bowling (Port Gellhorn) | 0300 | Office safe |
-| Crab research outpost (Pelican Valley) | 0072 | Safe |
-| Crab research outpost (Pelican Valley) | 0212 | Boat shed |
+| Pelican Valley research outpost | 0072 | [Note inside the lab safe](/en/map/?group=safe&pin=safe-070) |
+| Pelican Valley boathouse | 0212 | [Door keypad at the shed](/en/map/?group=safe&pin=hidden-package-331) |
 | Sunrise RV Park (Lake Cottonmouth) | 6769 | Dock warehouse |
 
 Two cautions. First, at Evergreen Cabin, reports say **the code will not work unless you have photographed two clue emails beforehand**, so gather the clues before you go. Second, at La Cascara Motel, the safe itself is reported to hold only a few thousand dollars, while some reports cite a much larger total for hidden money across the whole location; do not confuse the single safe with the location total.

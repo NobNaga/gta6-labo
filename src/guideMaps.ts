@@ -1,11 +1,14 @@
 import { parseFragment } from 'parse5';
 import { pins } from './mapData';
+import { inSafeGuide, labId, shedId } from './mapSafes';
 import { guideUrl, hasSpoilers, type Guide, type Lang } from './guides';
 import sections from './data/map/categories.json';
 
 const groups = new Map(sections.flatMap(s => s.items.map(([key,ja,en]) => [key,{ja,en}] as const)));
 const subsets: Record<string,string> = { spray:"Pay 'n' Spray", modshop:'Mod shop' };
 export const mapSets = new Map([...groups.keys()].map(key => [key,pins.filter(p => p.group===key)]));
+for (const id of [labId,shedId]) if (!pins.some(p=>p.id===id)) throw Error('Missing Pelican Valley pin '+id);
+mapSets.set('safe',pins.filter(inSafeGuide));
 for (const [key,type] of Object.entries(subsets)) mapSets.set(key,pins.filter(p => p.type===type));
 const byId = new Map(pins.map(p => [p.id,p]));
 

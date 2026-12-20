@@ -4,7 +4,7 @@ import { addTerrain } from './mapTerrain';
 import { japaneseLabel } from './mapLabels';
 import { read, toggleItem, write } from './storage';
 import { bearing, bindPosition, savedPosition, savePosition } from './mapPosition';
-import { matchesSafe, safeName, safeReadout, safeTag } from './mapSafes';
+import { inSafeGuide, labId, matchesSafe, safeName, safeReadout, safeTag, shedId, shedTerms } from './mapSafes';
 import { routes } from './mapRoutes';
 
 type Pin = typeof pins[number];
@@ -161,14 +161,15 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
   }));
   const name=(p:Pin)=>{
     const label=ja?p.alias||japaneseLabel(p.name):p.name;
-    if(p.group==='safe') return safeName(p,ja,label);
+    if(inSafeGuide(p)) return safeName(p,ja,label);
     return ['atm','towatm','charge'].includes(p.group)?label+' #'+p.id.split('-').at(-1):label;
   };
   const nearby=(p:Pin)=>t(townName(area.get(p)!)+' 方面','Near '+townName(area.get(p)!));
   const index=new Map(pins.map(p=>{
     const town=towns[area.get(p)!].name;
     return [p,fold([name(p),p.name,p.alias,japaneseLabel(p.name),p.type,options.get(p.group),town,jpTowns[town],
-      p.safe?.cash,p.safe?.cashMax,p.safe?.mode==='fixed'?p.safe.codes?.[0]:'',p.id==='safe-079'?'Evergreen Cabin エバーグリーンキャビン 7304':''].join(' '))];
+      p.safe?.cash,p.safe?.cashMax,p.safe?.mode==='fixed'?p.safe.codes?.[0]:'',p.id==='safe-079'?'Evergreen Cabin エバーグリーンキャビン 7304':'',
+      p.id===shedId?shedTerms:p.id===labId?'Pelican Valley Crab research outpost ペリカンバレー':''].join(' '))];
   }));
   const deepLink=(p:Pin)=>'/' + (ja?'ja':'en') + '/' + p.group + 's/?item=' + encodeURIComponent(p.item);
   function sync() {
@@ -289,13 +290,18 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
       link.href=deepLink(p); actions.append(link);
     }
     detail.replaceChildren(note,heading);
-    if(p.group==='safe'||p.bank) detail.append(safeReadout(p,ja));
+    if(inSafeGuide(p)||p.bank) detail.append(safeReadout(p,ja));
     else if (name(p)!==p.name && !['atm','charge'].includes(p.group)) detail.append(element('small','',p.name));
     if(!plan && ['store','liquor','loan','gas'].includes(p.group)) {
       detail.append(element('small','',t('暗証番号が必要な店舗金庫は毎回、現地のメモや店員から確認。','If a shop safe needs a code, check notes or ask staff each time.')));
     }
+    if(p.id===labId||p.id===shedId) {
+      const link=element('a','atlas-pair',p.id===labId?t('桟橋小屋の扉へ →','Boathouse door →'):t('研究所の金庫へ →','Lab safe →'));
+      link.href=(ja?'/ja/':'/en/')+'map/?group=safe&pin='+(p.id===labId?shedId:labId);
+      actions.append(link);
+    }
     detail.append(actions);
-    const matches=['pin:'+p.id,'type:'+p.type,'group:'+p.group].flatMap(k=>related[k]??[]);
+    const matches=['pin:'+p.id,'type:'+p.type,'group:'+p.group,...(p.id===shedId?['group:safe']:[])].flatMap(k=>related[k]??[]);
     const links=[...new Map(matches.map(l=>[l.href,l])).values()];
     if(links.length){
       const box=element('details','atlas-related');
@@ -335,7 +341,7 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     const plan=activePlan();
     if(plan) rank=plan.pins.indexOf(p)+1;
     target.append(symbol(p),element('strong','',(stars.has(p.id)?'★ ':'')+(rank?rank+'. ':'')+(plan?.labels?.get(p.id)??name(p))),sub);
-    if(p.group==='safe'||p.bank) target.append(safeReadout(p,ja,true));
+    if(inSafeGuide(p)||p.bank) target.append(safeReadout(p,ja,true));
     if(p===selected) target.setAttribute('aria-current','true');
     target.onclick=()=>focusPin(p,true);
     row.append(target,action(p,true));
@@ -382,7 +388,7 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     if(!single) pin.append(element('span','atlas-count',String(group.length)));
     else if(activePlan()) pin.append(element('span','atlas-step',String(activePlan()!.pins.indexOf(p)+1)));
     else if(stars.has(p.id)) pin.append(element('span','atlas-step','★'));
-    const tag=single && p.group==='safe' ? safeTag(p,ja,safeFilter):'';
+    const tag=single && inSafeGuide(p) ? safeTag(p,ja,safeFilter):'';
     if(tag && selected!==p){
       const cls=tag.startsWith('$')?'money':p.safe?.mode==='fixed'?'code':'hint';
       pin.append(element('span','safe-tag '+cls,tag));
@@ -461,8 +467,9 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     for(const b of safeButtons) b.setAttribute('aria-pressed',String(b.dataset.safe===safeFilter));
     const terms=search.value.trim().split(/\s+/).map(fold).filter(Boolean);
     const plan=activePlan();
+    const includesSafe=group==='safe'||(group==='custom'&&custom.includes('safe'));
     const scope=plan?.pins??pins.filter(p=>(group==='all'||p.group===group||(group==='shops'&&shops.has(p.group))
-      ||(group==='custom'&&custom.includes(p.group))||(group==='stars'&&stars.has(p.id)))&&matchesSafe(p,safeFilter));
+      ||(includesSafe&&inSafeGuide(p))||(group==='custom'&&custom.includes(p.group))||(group==='stars'&&stars.has(p.id)))&&matchesSafe(p,safeFilter));
     const count=scope.filter(p=>checked.has(checkId(p))).length;
     filtered=scope.filter(p=>(!remaining||!checked.has(checkId(p)))&&(item?p.item===item:terms.every(term=>index.get(p)!.includes(term))));
     get('.atlas-switch').hidden=!!plan;
