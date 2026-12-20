@@ -40,17 +40,19 @@ spoiler: true
 
 第3章の部屋のノートPCを調べると、ラ・ペルレのガレージの番号が分かります。そのガレージの中に入っているのが、ピンクのPfister Growlerです。車両図鑑に登録されている通常のGrowlerとは別の、ストーリーにひもづく1台ものとされています。第3章の最終ミッションを始めると回収の機会を失うという報告が複数あるので、第3章のうちに取りに行ってください。番号の調べ方は[PCのパスワード一覧](/ja/system/pc-passwords/)で紹介しています。
 
+::map[第3章のガレージ]{pin="garage-016"}
+
 ## 決まった場所に停まっている車両
 
 高級車の一部は、決まった場所に駐車されていることが図鑑に登録されています。持ち帰った車を自分の車として使うには登録が必要ですが、購入するより安く済む場合があります。常時出現が保証されるわけではないので、近くを通ったら確認する程度の気持ちでどうぞ。
 
 | 車両 | 分類 | 停まっている場所 | 登録費 |
 | --- | --- | --- | --- |
-| Grotti Itali RSX | スポーツカー | ベスプッチ島の別荘の車庫 | $40,650 |
-| Pegassi Vitello | スーパーカー | ワニング・サンズの別荘付近 | $43,750 |
-| Piccia Furia | スーパーカー | ピーコック・エステーツの邸宅周辺 | $66,250 |
-| Bravado Gauntlet Hellfire | マッスルカー | オーシャンビーチの公園南側、Aural Expert付近の駐車場 | $28,400 |
-| Pegassi Toros | SUV | ベイサイド通りのペガッシ・レジデンス付近 | $29,900 |
+| [Grotti Itali RSX](/ja/map/?group=vehicle&item=italirsx) | スポーツカー | ベスプッチ島の別荘の車庫 | $40,650 |
+| [Pegassi Vitello](/ja/map/?group=vehicle&item=vitello) | スーパーカー | ワニング・サンズの別荘付近 | $43,750 |
+| [Piccia Furia](/ja/map/?group=vehicle&item=furia) | スーパーカー | ピーコック・エステーツの邸宅周辺 | $66,250 |
+| [Bravado Gauntlet Hellfire](/ja/map/?group=vehicle&item=hellfire) | マッスルカー | オーシャンビーチの公園南側、Aural Expert付近の駐車場 | $28,400 |
+| [Pegassi Toros](/ja/map/?group=vehicle&item=toros) | SUV | ベイサイド通りのペガッシ・レジデンス付近 | $29,900 |
 
 ## 登録できない乗り物について
 

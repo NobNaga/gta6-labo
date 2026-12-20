@@ -6,6 +6,7 @@ import { read, toggleItem, write } from './storage';
 import { bearing, bindPosition, savedPosition, savePosition } from './mapPosition';
 import { inSafeGuide, labId, matchesSafe, safeName, safeReadout, safeTag, shedId, shedTerms } from './mapSafes';
 import { routes } from './mapRoutes';
+import { trackTool } from './toolMetrics';
 
 type Pin = typeof pins[number];
 const coords = (p:{x:number;y:number}):L.LatLngTuple => [-p.y,p.x];
@@ -155,22 +156,35 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
   const distance=(p:Pin)=>origin?Math.hypot(p.x-origin.lng,p.y+origin.lat):0;
   const orderedNear=()=>filtered.slice().sort((a,b)=>distance(a)-distance(b));
   const townName=(i:number)=>ja ? jpTowns[towns[i].name] ?? towns[i].name : towns[i].name;
-  const area=new Map(pins.map(p=>{
-    const d=towns.map(c=>Math.hypot(p.x-c.x,p.y-c.y));
-    return [p,d.indexOf(Math.min(...d))];
-  }));
+  const areas=new Map<Pin,number>();
+  function area(p:Pin) {
+    const cached=areas.get(p);
+    if(cached!==undefined) return cached;
+    let closest=0, distance=Infinity;
+    for(let i=0;i<towns.length;i++) {
+      const d=(p.x-towns[i].x)**2+(p.y-towns[i].y)**2;
+      if(d<distance) { closest=i; distance=d; }
+    }
+    areas.set(p,closest);
+    return closest;
+  }
   const name=(p:Pin)=>{
     const label=ja?p.alias||japaneseLabel(p.name):p.name;
     if(inSafeGuide(p)) return safeName(p,ja,label);
     return ['atm','towatm','charge'].includes(p.group)?label+' #'+p.id.split('-').at(-1):label;
   };
-  const nearby=(p:Pin)=>t(townName(area.get(p)!)+' 方面','Near '+townName(area.get(p)!));
-  const index=new Map(pins.map(p=>{
-    const town=towns[area.get(p)!].name;
-    return [p,fold([name(p),p.name,p.alias,japaneseLabel(p.name),p.type,options.get(p.group),town,jpTowns[town],
+  const nearby=(p:Pin)=>t(townName(area(p))+' 方面','Near '+townName(area(p)));
+  const index=new Map<Pin,string>();
+  function keywords(p:Pin) {
+    const cached=index.get(p);
+    if(cached) return cached;
+    const town=towns[area(p)].name;
+    const text=fold([name(p),p.name,p.alias,japaneseLabel(p.name),p.type,options.get(p.group),town,jpTowns[town],
       p.safe?.cash,p.safe?.cashMax,p.safe?.mode==='fixed'?p.safe.codes?.[0]:'',p.id==='safe-079'?'Evergreen Cabin エバーグリーンキャビン 7304':'',
-      p.id===shedId?shedTerms:p.id===labId?'Pelican Valley Crab research outpost ペリカンバレー':''].join(' '))];
-  }));
+      p.id===shedId?shedTerms:p.id===labId?'Pelican Valley Crab research outpost ペリカンバレー':''].join(' '));
+    index.set(p,text);
+    return text;
+  }
   const deepLink=(p:Pin)=>'/' + (ja?'ja':'en') + '/' + p.group + 's/?item=' + encodeURIComponent(p.item);
   function sync() {
     if(fullLink) {
@@ -211,6 +225,7 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     root.classList.toggle('is-picking',picking);
   }
   function setOrigin(point:L.LatLng) {
+    trackTool('map','position');
     origin=point; picking=false; mode='near';
     savePosition(point);positionUI();
     if(preview) root.dispatchEvent(new CustomEvent('map-position',{bubbles:true}));
@@ -251,6 +266,7 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     button.setAttribute('aria-label',compact ? name(p)+t('のチェック',' check') : label+' '+name(p));
     button.onclick=()=>{
       toggleItem(key,checkId(p));
+      trackTool('map','check');
       checked=new Set(read(key));
       if(remaining && checked.has(checkId(p))) hideDetail();
       filter(false);
@@ -471,7 +487,7 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     const scope=plan?.pins??pins.filter(p=>(group==='all'||p.group===group||(group==='shops'&&shops.has(p.group))
       ||(includesSafe&&inSafeGuide(p))||(group==='custom'&&custom.includes(p.group))||(group==='stars'&&stars.has(p.id)))&&matchesSafe(p,safeFilter));
     const count=scope.filter(p=>checked.has(checkId(p))).length;
-    filtered=scope.filter(p=>(!remaining||!checked.has(checkId(p)))&&(item?p.item===item:terms.every(term=>index.get(p)!.includes(term))));
+    filtered=scope.filter(p=>(!remaining||!checked.has(checkId(p)))&&(item?p.item===item:terms.every(term=>keywords(p).includes(term))));
     get('.atlas-switch').hidden=!!plan;
     routeBar.hidden=!plan;
     get('.atlas-status').hidden=!!plan;
@@ -520,6 +536,7 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     };
     const choose=(value:string)=>{
       select.value=value;item='';search.value='';remaining=false;mode=origin?'near':'bounds';
+      if(activePlan()) trackTool('map','route');
       if(activePlan()) mode='all';
       filter(true);
     };

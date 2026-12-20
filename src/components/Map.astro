@@ -123,7 +123,8 @@ if (pins.some(p=>!groups.has(p.group))) throw new Error('Missing map filter');
       <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
       <a href="/licenses/leaflet.txt">Leaflet</a>
     </div>
-    <script type="application/json" id="atlas-data" set:html={JSON.stringify({pins,towns,related}).replaceAll('<','\\u003c')}></script>
+    <script type="application/json" id="atlas-data" set:html={JSON.stringify({pins,towns,related},
+      (key,value)=>(key==='item'||key==='alias')&&value===''?undefined:value).replaceAll('<','\\u003c')}></script>
   </div>
 </Base>
 <script>

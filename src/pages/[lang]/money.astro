@@ -58,6 +58,7 @@ const methods=[
   </div>
 </Base>
 <script>
+  import { trackTool } from '../../toolMetrics';
   const root=document.querySelector<HTMLElement>('.money-tool')!;
   const ja=document.documentElement.lang==='ja';
   function amount(id:string){
@@ -85,6 +86,11 @@ const methods=[
     root.querySelector('#custom-result')!.textContent=runs(amount('net'));
   }
   root.addEventListener('input',renderMoney);
+  root.addEventListener('change', e=>{
+    if (e.target instanceof HTMLInputElement && e.target.value.trim() && !root.querySelector('[aria-invalid=true]')) {
+      trackTool('money','calculate');
+    }
+  });
   for(const input of root.querySelectorAll('input')){
     input.onfocus=()=>input.select();
     input.onblur=()=>{

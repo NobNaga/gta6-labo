@@ -148,6 +148,7 @@ const location = cars ? (ja ? '出現場所の例' : 'Where to look') : (ja ? '�
     <dialog aria-labelledby="catalog-dialog-title">
       <div class="cat-dialog-title"><h2 id="catalog-dialog-title"></h2>
         <button type="button" aria-label={ja ? '閉じる' : 'Close'}><Icon name="close"/></button>
+        <button type="button" class="cat-share" aria-live="polite">{ja ? 'リンクをコピー' : 'Copy link'}</button>
       </div>
       <div class="cat-columns" style={`--info-rows:${fields.length + (cars ? 2 : 1)}`}></div>
       {cars && <p>{saleNote}</p>}

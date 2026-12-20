@@ -13,7 +13,7 @@ export function normalize(text: string) {
     .replace(/\bgta\s*(vi|6)\b/g, 'gta6');
 }
 
-type Section = { id: string; heading: string; lines: string[] };
+export type Section = { id: string; heading: string; lines: string[] };
 type Hit = { score: number; id: string; excerpt: string };
 
 // Render the excerpt as text even when a user searches for HTML or special characters.
@@ -29,10 +29,9 @@ export function showExcerpt(target: HTMLElement, text: string, terms: string[]) 
   target.replaceChildren(text.slice(0, start), mark, text.slice(start + term.length));
 }
 
-export function searchIndex(row: HTMLElement) {
+export function searchIndex(row: HTMLElement, sections:Section[] = []) {
   const meta = normalize(row.dataset.search ?? '');
   const title = normalize(row.querySelector('a')?.title ?? '');
-  const sections: Section[] = JSON.parse(row.dataset.sections ?? '[]');
   const lines = sections.flatMap(({ id, heading, lines }) =>
     [heading, ...lines].filter(Boolean).map((line, i) => ({
       id, line, text: normalize(line), heading: i === 0 && !!heading,

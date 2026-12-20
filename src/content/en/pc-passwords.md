@@ -31,6 +31,10 @@ The research outpost in the Pelican Valley swamps is a chain of codes and one pa
 4. A note inside the safe gives the boathouse code "0212."
 5. Inside the boathouse is the Crabshack VF5, a unique SMG.
 
+::map[Outpost safe]{pin="safe-070"}
+
+::map[Boathouse door]{pin="hidden-package-331"}
+
 The safe codes also appear in the [best safes ranking](/en/basics/best-safes-ranking/), and the Crabshack VF5 is covered in the [free weapons guide](/en/howto/free-weapons-guide/).
 
 ## The Chapter 3 apartment laptop: Muffins, Queen, 15
@@ -43,6 +47,8 @@ The laptop sits in the bedroom of Bayside Apartments unit 201, the home you move
 
 Once you are in, a WhatUp message from Unknown gives the code "92665" for a garage in La Perle. Inside is a pink Pfister Growler, and both the car and the garage become yours.
 
+::map[Chapter 3 garage]{pin="garage-016"}
+
 Two cautions. First, starting the Chapter 3 finale, "The Cartel Heist," means leaving this apartment behind, so claim the car and garage before that. Second, a minority of reports give the middle answer as "King"; the crown drawing and the majority of sources point to "Queen," so pick Queen if you are unsure.
 
 ## Safes whose codes are on a laptop
@@ -51,9 +57,13 @@ Two cautions. First, starting the Chapter 3 finale, "The Cartel Heist," means le
 
 An email on the laptop next to the security monitors ends with the safe code "1819." The safe is upstairs, near the kitchen.
 
+::map[Watson Bay safe]{pin="safe-034"}
+
 ### Chatfield Storage & Logistics: 5800
 
 A container yard on Waxman Island. Inside an open red container sits a laptop; the reply in its email thread gives the safe code "5800." The safe is in the raised site office at the top of the outdoor stairs. A unique pistol, the Quarter Mile ES9, is also reported to be pickable in the yard.
+
+::map[Chatfield office safe]{pin="safe-028"}
 
 ## The thing with no password
 

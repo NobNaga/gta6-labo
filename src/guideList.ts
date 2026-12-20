@@ -1,4 +1,4 @@
-import { normalize, searchIndex, showExcerpt } from './search';
+import { normalize, searchIndex, showExcerpt, type Section } from './search';
 import { zeroResults } from './searchMetrics';
 import { setupQuickSearch } from './quickSearch';
 
@@ -12,7 +12,10 @@ export function setupGuideList(root: HTMLElement) {
   const input = document.querySelector<HTMLInputElement>('.search-field input[name=q]');
   const search = root.dataset.mode === 'search' ? input : null;
   const track = search ? zeroResults(search, 'articles') : null;
-  const quick = search ? setupQuickSearch(ja) : null;
+  let quick:ReturnType<typeof setupQuickSearch> | undefined;
+  const status = document.querySelector<HTMLElement>('#search-status');
+  let loading = false;
+  let failed = false;
   const category = root.querySelector('select');
   const toggle = root.querySelector<HTMLButtonElement>('.image-toggle');
   const count = root.querySelector<HTMLElement>('.list-count')!;
@@ -25,10 +28,44 @@ export function setupGuideList(root: HTMLElement) {
   }));
   let page = 1;
   let images = false;
+  async function loadIndex() {
+    if (!status || quick || loading) return;
+    loading=true;
+    failed=false;
+    status.hidden=false;
+    status.textContent=ja?'本文と図鑑・地図を読み込み中…':'Loading guides, catalogs and map…';
+    try {
+      const res=await fetch(status.dataset.index!);
+      if (!res.ok) throw new Error('Search data unavailable');
+      const data:{sections:Record<string,Section[]>; directory:string[][]}=await res.json();
+      for(const item of rows) item.lookup=searchIndex(item.row,data.sections[item.row.dataset.guide!]);
+      quick=setupQuickSearch(ja,data.directory);
+      status.hidden=true;
+    } catch {
+      failed=true;
+      status.textContent=ja?'本文を読み込めないため、記事名と概要のみ検索しています。':'Only titles and summaries are available. Reconnect to search full text.';
+    } finally {
+      loading=false;
+      render();
+    }
+  }
+  if (search) {
+    search.addEventListener('focus', loadIndex);
+    window.addEventListener('online',()=>{if(failed) void loadIndex();});
+  }
   try { images = localStorage.getItem(IMAGE_KEY) === '1'; } catch { /* Storage is optional. */ }
 
   function render() {
     const terms = normalize(search?.value ?? '').split(/\s+/).filter(Boolean);
+    if (terms.length && !failed && !quick && !loading) void loadIndex();
+    // Keep requested pagination until the complete set of matches is known.
+    if (terms.length && loading) {
+      count.textContent='';
+      if (empty) empty.hidden=true;
+      if (pager) pager.hidden=true;
+      for (const {row} of rows) row.hidden=true;
+      return;
+    }
     const selected = category?.value;
     const matches = rows.filter(item => {
       if (!item.lookup) return !selected || item.row.dataset.category === selected;
@@ -49,7 +86,7 @@ export function setupGuideList(root: HTMLElement) {
     }
     const total = matches.length;
     const tools=quick?.(search!.value)??0;
-    track?.(total === 0 && tools===0);
+    track?.(!!quick && total === 0 && tools===0);
     const pages = Math.max(1, Math.ceil((total - (home ? HOME_SIZE : 0)) / PAGE_SIZE) + (home ? 1 : 0));
     page = Math.min(Math.max(1, page), pages);
     const start = home ? 0 : (page - 1) * PAGE_SIZE;
@@ -68,7 +105,7 @@ export function setupGuideList(root: HTMLElement) {
     const range = total > 0 && end - start < total ? `${start + 1}–${end} / ` : '';
     count.textContent = ja ? `${range}${total}件` : `${range}${total} ${total === 1 ? 'guide' : 'guides'}`;
     if (empty) {
-      empty.hidden = total !== 0;
+      empty.hidden = total !== 0 || loading;
       empty.textContent=tools ? (ja?'このキーワードに一致する記事はありません。':'No matching articles.')
         : (ja?'一致する情報がありません。別のキーワードをお試しください。':'No matches. Try another keyword.');
     }

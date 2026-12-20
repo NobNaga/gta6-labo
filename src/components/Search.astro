@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { guides, type Lang } from '../guides';
 import SearchField from './SearchField.astro';
 import GuideList from './GuideList.astro';
-import { directory } from '../searchDirectory';
+import { searchData } from '../searchData';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ja = lang === 'ja';
@@ -14,7 +14,7 @@ const title = ja ? 'サイト内検索' : 'Site search';
   <h1 class="heading">{title}</h1>
   <SearchField {lang} />
   <p class="search-hint">{ja ? 'スペースで複数のキーワードを指定できます。' : 'Separate keywords with spaces.'}</p>
-  <script type="application/json" id="search-directory" set:html={JSON.stringify(directory(posts,lang)).replaceAll('<','\\u003c')}></script>
+  <p id="search-status" data-index={`/search-data/${searchData(posts,lang).id}.json`} role="status" hidden></p>
   <section class="quick-results" hidden>
     <h2>{ja?'すぐ開く':'Quick results'}</h2>
     <nav aria-label={ja?'マップ・図鑑・操作':'Map, catalogs and controls'}></nav>

@@ -1,0 +1,94 @@
+---
+interface Props { ja:boolean }
+const {ja}=Astro.props;
+---
+<details class="offline">
+  <summary>{ja?'ホーム画面に追加・オフライン閲覧':'Install and read offline'}</summary>
+  <p>{ja?'ブラウザの共有ボタンまたはメニューから「ホーム画面に追加」を選びます。':'Choose Add to Home Screen or Install from the browser menu or share sheet.'}</p>
+  <p>{ja?'保存した記事の本文・表、攻略マップ、図鑑、操作早見表などをこの端末で読めます。画像は対象外です。記事の追加・変更後は再度ダウンロードしてください。':'Download saved guides, tables, the map, catalogs and controls on this device. Article images are excluded. Refresh after saving or updating guides.'}</p>
+  <div>
+    <button type="button" data-download>{ja?'ダウンロード':'Download'}</button>
+    <button type="button" data-remove hidden>{ja?'オフライン版を削除':'Remove offline copy'}</button>
+  </div>
+  <p role="status" aria-live="polite"></p>
+</details>
+<style>
+  details { background:#151a2a; border:1px solid var(--line); border-radius:12px; margin-top:10px; padding:0 14px; }
+  summary { cursor:pointer; padding:14px 0; color:var(--cyan); font-weight:700; font-size:clamp(.85rem,3.8vw,1rem); }
+  p { font-size:.9rem; margin:0 0 12px; }
+  p:empty { margin:0; }
+  div { display:flex; gap:8px; flex-wrap:wrap; }
+  button { border:1px solid #48546c; color:var(--ink); padding:9px 12px; font-weight:650; min-height:44px; border-radius:8px; margin-bottom:12px; }
+  [data-download] { background:var(--cyan); color:#0c1321; }
+  button:disabled { opacity:.65; }
+</style>
+<script>
+  import { read } from '../storage';
+  const lang=document.documentElement.lang;
+  const ja=lang==='ja';
+  const box=document.querySelector<HTMLDetailsElement>('.offline')!;
+  const save=box.querySelector<HTMLButtonElement>('[data-download]')!;
+  const remove=box.querySelector<HTMLButtonElement>('[data-remove]')!;
+  const status=box.querySelector<HTMLElement>('[role=status]')!;
+  const key='gta6labo-offline-v1-'+lang;
+  const root='/'+lang+'/';
+  const supported='serviceWorker' in navigator && 'caches' in window;
+  const unsupported=ja?'このブラウザではオフライン版を保存できません。':'Offline storage is unavailable in this browser.';
+  const saved=()=>{
+    const ids=new Set(read('saved'));
+    return Array.from(document.querySelectorAll<HTMLElement>('[data-library=saved] li[data-id]'))
+      .filter(li=>ids.has(li.dataset.id!)).map(li=>li.querySelector('a')!.pathname);
+  };
+  async function refresh() {
+    if(!supported) { save.hidden=true; status.textContent=unsupported; return; }
+    try {
+      const start=await caches.match(root,{cacheName:key,ignoreVary:true});
+      remove.hidden=!start;
+      save.textContent=start?(ja?'更新':'Refresh'):(ja?'ダウンロード':'Download');
+      if(!start) return;
+      const entries=await (await caches.open(key)).keys();
+      const paths=new Set(entries.map(req=>new URL(req.url).pathname));
+      const pages=saved();
+      const count=pages.filter(path=>paths.has(path)).length;
+      status.textContent=ja?'オフラインで読めます。保存記事 '+count+' / '+pages.length+'件':'Available offline · '+count+' of '+pages.length+' saved guides';
+    } catch { status.textContent=unsupported; }
+  }
+  box.ontoggle=()=>{ if(box.open && !save.disabled) void refresh(); };
+  async function update(download:boolean) {
+    save.disabled=remove.disabled=true;
+    try {
+      if(download) {
+        status.textContent=ja?'ダウンロード中です。このページを開いたままお待ちください。':'Downloading. Keep this page open.';
+        const response=await fetch(root+'offline.json',{cache:'no-store'});
+        if(!response.ok) throw Error();
+        const {core,maps}:{core:string[],maps:Record<string,string[]>}=await response.json();
+        const files=new Set(core);
+        for(const path of saved()) {
+          if(!maps[path]) throw Error('Refresh the page before saving');
+          files.add(path);
+          for(const map of maps[path]) files.add(map);
+        }
+        const urls=[...files].map(path=>{
+          const url=new URL(path,location.origin);
+          if(url.origin!==location.origin || !url.pathname.startsWith(root) && !/^\/(_astro|assets|icons|search-data|map-points)\//.test(url.pathname)) throw Error();
+          return url.href;
+        });
+        const registration=await navigator.serviceWorker.register('/sw.js');
+        if(!registration.active) await navigator.serviceWorker.ready;
+        const cache=await caches.open(key);
+        // addAll commits atomically. Keep the prior download if a request fails.
+        await cache.addAll(urls.map(url=>new Request(url,{cache:'reload'})));
+        const stale=(await cache.keys()).filter(req=>!urls.includes(req.url));
+        await Promise.all(stale.map(req=>cache.delete(req)));
+      } else {
+        await caches.delete(key);
+        status.textContent=ja?'オフライン版を削除しました。お気に入りは残ります。':'Offline copy removed. Favorites are unchanged.';
+      }
+      await refresh();
+    } catch {
+      status.textContent=ja?'処理できませんでした。通信と空き容量を確認して再度お試しください。':'Check your connection and device storage, then try again.';
+    } finally { save.disabled=remove.disabled=false; }
+  }
+  save.onclick=()=>update(true);
+  remove.onclick=()=>update(false);
+</script>

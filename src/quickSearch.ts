@@ -1,10 +1,9 @@
 import {normalize} from './search';
 const fold=(s:string)=>normalize(s).replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/[・\s'’ー.-]/g,'');
-export function setupQuickSearch(ja:boolean) {
+export function setupQuickSearch(ja:boolean, data:string[][]) {
   const box=document.querySelector<HTMLElement>('.quick-results')!;
   const links=box.querySelector('nav')!;
   const more=box.querySelector('button')!;
-  const data:string[][]=JSON.parse(document.getElementById('search-directory')!.textContent!);
   const rows=data.map(([type,title,path,keywords])=>({type,title,path,name:fold(title),all:fold([type,title,keywords].join(' '))}));
   let matches:typeof rows=[];
   function show(n:number) {

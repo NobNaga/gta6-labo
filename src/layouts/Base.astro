@@ -60,13 +60,14 @@ const current = (href: string) => Astro.url.pathname === href ? 'page' : href !=
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      const cleanLocation = new URL(location.href);
-      cleanLocation.searchParams.delete('q');
-      gtag('set', { page_location: cleanLocation.href, page_referrer: document.referrer.split('?')[0] });
+      gtag('set', { page_location: location.origin + location.pathname, page_referrer: document.referrer.split(/[?#]/)[0] });
       gtag('config', 'G-JHHY98BYVG');
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/assets/sunset.svg" />
+    <link rel="apple-touch-icon" href="/icons/180.png" />
+    <link rel="manifest" href={base+'app.webmanifest'} />
+    <meta name="theme-color" content="#0d0e19" />
     <title>{title} | GTA6 Labo</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex,follow" />}
@@ -112,6 +113,9 @@ const current = (href: string) => Astro.url.pathname === href ? 'page' : href !=
         </nav>
       </div>
     </header>
+    <div id="offline-notice" hidden style="text-align:center;padding:8px;background:#232137;font-size:.88rem">
+      {ja?'オフライン閲覧中　':'Offline · '}<a style="color:var(--cyan)" href={base+'saved/'}>{ja?'保存した記事へ':'Saved guides'}</a>
+    </div>
     <main class:list={['wrap', { narrow: !wide }]} id="main">
       <slot />
     </main>
@@ -137,6 +141,11 @@ const current = (href: string) => Astro.url.pathname === href ? 'page' : href !=
       import { setupPopularity } from '../popularity';
       setupLibrary();
       setupPopularity();
+      const notice=document.getElementById('offline-notice')!;
+      function connection() { notice.hidden=navigator.onLine; }
+      connection();
+      window.addEventListener('online',connection);
+      window.addEventListener('offline',connection);
     </script>
   </body>
 </html>

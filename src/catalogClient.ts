@@ -1,5 +1,6 @@
 import { read, write, toggleItem } from './storage';
 import { setupTables } from './tables';
+import { trackTool } from './toolMetrics';
 
 export function setupCatalog() {
   const ja = document.documentElement.lang === 'ja';
@@ -52,8 +53,39 @@ export function setupCatalog() {
     });
     return { id, li, tr, buttons, actions, statsCells, name, text, stats, star, pick };
   });
-  function show(items: HTMLElement[]) {
+  const tool = root.dataset.kind === 'vehicles' ? 'vehicles' : 'weapons';
+  const language = document.querySelector<HTMLAnchorElement>('a.language');
+  const share = dialog.querySelector<HTMLButtonElement>('.cat-share')!;
+  const copyLabel = share.textContent;
+  const link = new URL(location.pathname, location.origin);
+  function syncDialog(items: HTMLElement[]) {
+    link.search = '';
+    url.searchParams.delete('item');
+    url.searchParams.delete('compare');
+    if (items.length) {
+      const key = items.length === 2 ? 'compare' : 'item';
+      const value = items.map(li=>li.dataset.id).join(',');
+      link.searchParams.set(key, value);
+      url.searchParams.set(key, value);
+    }
+    if (language) language.search = link.search;
+    if (url.href !== location.href) history.replaceState(history.state,'',url);
+  }
+  share.onclick = async () => {
+    const href = link.href;
+    trackTool(tool, 'share');
+    try {
+      await navigator.clipboard.writeText(href);
+      if (link.href === href) share.textContent = ja ? 'コピー済み' : 'Copied';
+    } catch {
+      window.prompt(ja ? 'リンクをコピーしてください' : 'Copy this link', href);
+    }
+  };
+  function show(items: HTMLElement[], linked = false) {
     const two = items.length > 1;
+    if (!linked) trackTool(tool, two ? 'compare' : 'detail');
+    syncDialog(items);
+    share.textContent = copyLabel;
     const columns = dialog.querySelector<HTMLElement>('.cat-columns')!;
     columns.replaceChildren();
     for (const li of items) {
@@ -67,12 +99,7 @@ export function setupCatalog() {
     dialog.showModal();
     dialog.scrollTop = 0;
   }
-  dialog.addEventListener('close', () => {
-    if (url.searchParams.has('item')) {
-      url.searchParams.delete('item');
-      history.replaceState(null,'',url);
-    }
-  });
+  dialog.addEventListener('close', () => { if (!dialog.open) syncDialog([]); });
   dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => {
     const bounds = dialog.getBoundingClientRect();
@@ -249,7 +276,14 @@ export function setupCatalog() {
   render();
   setupTables('.cat-table table');
   const linked = rows.find(row=>row.id===url.searchParams.get('item'));
-  if (linked) show([linked.li]);
+  const ids = url.searchParams.get('compare')?.split(',') ?? [];
+  const pair = ids.length === 2 && ids[0] !== ids[1] ? ids.map(id=>rows.find(row=>row.id===id)) : [];
+  if (pair[0] && pair[1]) {
+    ids.forEach(id=>chosen.add(id));
+    updateTray();
+    show([pair[0].li, pair[1].li], true);
+  } else if (linked) show([linked.li], true);
+  else if (url.searchParams.has('item') || url.searchParams.has('compare')) syncDialog([]);
   if (moneySort()) showPrices(true);
   if (group) groups.find(b=>b.dataset.group===group)?.scrollIntoView({block:'nearest',inline:'nearest'});
 }

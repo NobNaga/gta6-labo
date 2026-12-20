@@ -18,6 +18,25 @@ const sitemap = [...files].filter(file => /^sitemap-\d+\.xml$/.test(file)).map(r
 const articles = JSON.parse(read('article-ids.json'));
 const fail = (page, reason) => problems.add(page + '  ' + reason);
 
+if (!read('404.html').includes('noindex') || !files.has('sw.js')) throw Error('Missing 404 page or service worker');
+for (const lang of ['ja','en']) {
+  const root='/'+lang+'/';
+  const {core,maps}=JSON.parse(read(lang+'/offline.json'));
+  const index=JSON.parse(read(core.find(path=>path.startsWith('/search-data/')).slice(1)));
+  const manifest=JSON.parse(read(lang+'/app.webmanifest'));
+  if(manifest.start_url!==root || !core.includes(root)) fail(root,'起動先の設定を確認してください');
+  for(const {src,sizes} of manifest.icons) {
+    const {width,height}=await sharp('dist'+src).metadata();
+    if(sizes!==width+'x'+height) fail(root,'アイコンのサイズが一致しません '+src);
+  }
+  for(const path of [...core,...Object.keys(maps),...Object.values(maps).flat()]) links.push([root,path]);
+  for(const id of articles[lang]) {
+    if(!index.sections[id]?.length || !Object.keys(maps).some(url=>url.endsWith('/'+id+'/'))) {
+      fail(root,'全文検索またはオフラインの対象から漏れています '+id);
+    }
+  }
+}
+
 function walk(node, visit) {
   if (node.tagName) visit(node, Object.fromEntries(node.attrs.map(a => [a.name, a.value])));
   for (const child of node.childNodes ?? []) walk(child, visit);

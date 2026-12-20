@@ -141,6 +141,8 @@ body:has(.catalog dialog[open]) { overflow: hidden; }
 .cat-dialog-title { position: sticky; top: 0; background: #141827; z-index: 1; padding-block: 6px; }
 .cat-dialog-title h2 { font-size: 1.18rem; }
 .cat-dialog-title button { width: 44px; height: 44px; display: grid; place-items: center; }
+.cat-dialog-title .cat-share { order:1; width:auto; margin-left:auto; padding:0 8px; font-size:.85rem; color:var(--cyan); white-space:nowrap; }
+.cat-dialog-title button:first-of-type { order:2; }
 .cat-columns { display: flex; gap: 18px; justify-content: center; }
 .cat-columns > div { min-width: 0; flex: 1; display: flex; flex-direction: column; }
 .cat-columns .catalog-img { border-radius: 9px; overflow: hidden; }

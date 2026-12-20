@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import LibraryList from '../../components/LibraryList.astro';
 import Backup from '../../components/Backup.astro';
+import Offline from '../../components/Offline.astro';
 import { languages, guides } from '../../guides';
 
 export function getStaticPaths() {
@@ -30,6 +31,7 @@ const description = ja ? '保存した記事・操作と最近見た記事を、
       <a href={`/${lang}/weapons/?saved=1`}><Icon name="star"/>{ja ? '保存した武器' : 'My weapons'}<Icon name="next" size={16}/></a>
     </nav>
     <Backup {ja}/>
+    <Offline {ja}/>
     <a class="my-controls-link" href={`/${lang}/map/?group=stars`}><Icon name="map"/>{ja?'保存した地点':'Saved places'}<Icon name="next" size={17}/></a>
     <a class="my-controls-link" href={`/${lang}/progress/`}><Icon name="collectibles"/>{ja?'収集の進み具合':'Collectible tracker'}<Icon name="next" size={17}/></a>
     <LibraryList {posts} {lang} mode="saved" />

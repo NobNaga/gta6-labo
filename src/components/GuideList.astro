@@ -1,6 +1,5 @@
 ---
 import Icon from './Icon.astro';
-import { articleData } from '../articleData';
 import { categories, slugs, guideUrl, hasSpoilers, type Guide, type Lang } from '../guides';
 
 interface Props {
@@ -53,7 +52,7 @@ const label = ja ? {
       const short = split > 0 ? title.slice(0, split) : title;
       return (
         <li data-category={data.category} data-spoiler={spoiler || undefined}
-          data-sections={search ? JSON.stringify(articleData(post).sections) : undefined}
+          data-guide={search ? post.id : undefined}
           data-search={search ? [data.category, category, data.title, data.description].join(' ') : undefined}>
           <a class="guide-link" href={guideUrl(post)} title={data.title}>
             {mixed && <span class="guide-category">{category}</span>}
