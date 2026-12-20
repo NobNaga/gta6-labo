@@ -1,0 +1,65 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import sharp from 'sharp';
+import { variants } from './image-tools.mjs';
+import { ageDays, parsePost, inspectPair, catalogGaps, safeGaps } from './quality.mjs';
+
+const sample=parsePost('---\r\npubDate: 2026-12-01\r\ncategory: missions\r\n---\r\n::map[地点]{pin="safe-034"}\r\n');
+const today=Date.parse('2026-12-21');
+const compare=(other)=>inspectPair(sample,other,today).issues;
+
+test('missing translation, mismatched dates, maps, and spoiler settings',()=>{
+  assert.deepEqual(sample.maps,['pin=safe-034']);
+  assert.deepEqual(compare({...sample,spoiler:true}),[]);
+  assert.deepEqual(compare(undefined),['英語版が未公開・未登録']);
+  assert.deepEqual(compare({...sample,draft:true}),['英語版が未公開・未登録']);
+  const other={...sample,maps:['pin=safe-028'],updatedDate:new Date(today),spoiler:false};
+  assert.deepEqual(compare(other),['ネタバレ設定','更新日','記事内の地図']);
+});
+test('one-sided changes, old articles, recent reviews and news',()=>{
+  const old={...sample,commit:'new'};
+  const edited={...old,commit:'newer'};
+  const later=Number(sample.pubDate)+ageDays*86400000;
+  assert.equal(inspectPair(old,edited,later).issues.length,1);
+  assert.equal(inspectPair(old,old,later).stale.length,2);
+  for(const data of [{category:'news'},{review:{date:new Date(later)}},{updatedDate:new Date(later)}]) {
+    const post={...sample,...data};
+    assert.deepEqual(inspectPair(post,post,later),{issues:[],stale:[]});
+  }
+});
+test('zero is data, unsupported stats stay out of the main list',()=>{
+  const location={ja:'場所',en:'place'};
+  const melee={category:'melee',location};
+  assert.deepEqual(catalogGaps('weapons',melee),{check:[],conditional:['価格']});
+  assert.deepEqual(catalogGaps('weapons',{...melee,price:0}),{check:[],conditional:[]});
+  assert.deepEqual(catalogGaps('vehicles',{category:'boat',location}),{check:[],conditional:['登録費','売却例']});
+  assert.deepEqual(catalogGaps('weapons',{category:'pistol',damage:0,range:0,price:0,capacity:1}).check,['入手場所']);
+});
+test('avoid treating variable and clue safes as missing fixed numbers',()=>{
+  const modes=['free','fixed','variable','clue','onsite','reported','unknown','required'];
+  const pins=[...modes,'missing'].map(id=>({id,group:'safe'}));
+  pins.push({id:'bank',group:'bank'});
+  const groups=safeGaps(pins,Object.fromEntries(modes.map(mode=>[mode,{mode}])));
+  for(const [key,group] of Object.entries(groups)) assert.deepEqual(group.map(p=>p.id),[key]);
+  assert.equal(Object.values(groups).flat().length,4);
+});
+test('list images preserve portrait aspect, small images are not enlarged or recompressed',async()=>{
+  const input=await sharp({create:{width:400,height:500,channels:3,background:'navy'}}).webp().toBuffer();
+  const {small,full}=await variants(input,{preview:true});
+  assert.deepEqual(full,input);
+  const info=await sharp(small).metadata();
+  assert.equal(info.height,144);
+  assert.equal(info.width,115);
+  const tiny=await variants(small,{preview:true});
+  assert.equal((await sharp(tiny.small).metadata()).width,115);
+});
+test('compressed diagrams keep original dimensions and never increase in bytes',async()=>{
+  const input=await sharp({create:{width:560,height:440,channels:3,noise:{type:'gaussian',mean:128,sigma:60}}}).webp({lossless:true}).toBuffer();
+  assert(input.length>=500000);
+  const {full,small}=await variants(input,{diagram:true});
+  assert(full.length<input.length);
+  const info=await sharp(full).metadata();
+  assert.equal(info.width,560);
+  assert.equal(info.height,440);
+  assert.equal(small,undefined);
+});

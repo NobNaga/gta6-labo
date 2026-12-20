@@ -5,13 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/offline.mjs && node scripts/check-site.mjs",
+    "build": "astro build && node scripts/images.mjs && node scripts/offline.mjs && node scripts/check-site.mjs",
+    "report": "node scripts/report.mjs",
+    "test": "node --test scripts/quality.test.mjs",
     "check": "npm run build",
     "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "astro": "^5.0.0",
+    "js-yaml": "^4.3.3",
     "leaflet": "^1.9.4",
     "marked": "^18.4.2",
     "parse5": "^8.1.1",
