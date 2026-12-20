@@ -2,6 +2,22 @@ import { read, write } from './storage';
 
 export function setupReader() {
   const ja = document.documentElement.lang === 'ja';
+  const theme = document.querySelector<HTMLButtonElement>('.article-theme')!;
+  const key = 'gta6labo:articleTheme';
+  const applyTheme = (dark:boolean) => {
+    document.documentElement.dataset.article = dark ? 'dark' : 'light';
+    theme.setAttribute('aria-pressed',String(dark));
+  };
+  applyTheme(document.documentElement.dataset.article==='dark');
+  theme.hidden = false;
+  theme.onclick = () => {
+    applyTheme(document.documentElement.dataset.article!=='dark');
+    try { localStorage.setItem(key,document.documentElement.dataset.article!); } catch { /* In-page only. */ }
+  };
+  window.addEventListener('storage', e=>{ if(e.key===key || e.key===null) applyTheme(e.newValue==='dark'); });
+  window.addEventListener('pageshow', e=>{
+    if(e.persisted) try { applyTheme(localStorage.getItem(key)==='dark'); } catch {}
+  });
   const tabs = document.querySelector<HTMLElement>('.reader-tabs')!;
   const prose = document.querySelector<HTMLElement>('.prose')!;
   const toc = prose.querySelector<HTMLDetailsElement>('.mobile-toc');
@@ -40,6 +56,8 @@ export function setupReader() {
     matches[current].classList.remove('active');
     current = (current + delta + matches.length) % matches.length;
     const mark = matches[current];
+    const row = mark.closest<HTMLDetailsElement>('details.row-detail');
+    if(row) row.open=true;
     mark.classList.add('active');
     counter.textContent = (current + 1) + '/' + matches.length;
     mark.scrollIntoView({ block: 'center', inline: 'nearest' });
@@ -53,7 +71,7 @@ export function setupReader() {
     while (walker.nextNode()) {
       const node = walker.currentNode as Text;
       const parent = node.parentElement;
-      if (!node.data.trim() || !parent || !parent.getClientRects().length ||
+      if (!node.data.trim() || !parent || (!parent.getClientRects().length && !parent.closest('.row-detail')) ||
           parent.closest('button,script,style,.table-tools,.platform,.sources,.mini-atlas')) continue;
       nodes.push(node);
     }

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, appendFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import sharp from 'sharp';
-import { ageDays, parsePost, inspectPair, catalogGaps, safeGaps } from './quality.mjs';
+import { ageDays, parsePost, inspectPair, catalogGaps, safeGaps, readability } from './quality.mjs';
 
 const now=Date.now();
 const day=new Date(now+9*3600000).toISOString().slice(0,10);
@@ -29,6 +29,7 @@ try {
 
 const pages={ja:new Map(),en:new Map()};
 const issues=[],stale=[],covers=new Set(),badImages=[];
+const reading={ja:[],en:[]},repeated=[];
 const decoded=new Map();
 async function valid(file) {
   if(!decoded.has(file)) decoded.set(file,await sharp('public'+file).raw().toBuffer().then(()=>true,()=>false));
@@ -43,6 +44,10 @@ for(const [lang,posts] of Object.entries(pages)) {
     post.commit=changed.get(path);
     posts.set(id,post);
     if(post.draft) continue;
+    const {flags,boilerplate}=readability(post.body,lang);
+    const article='['+code(id)+']('+project+'/blob/main/'+path+')';
+    if(flags.length) reading[lang].push([article,flags.join('、')]);
+    if(boilerplate) repeated.push(article);
     if(!post.image || post.image==='/assets/guide-default.webp') covers.add(id);
     else if(post.image.startsWith('/assets/') && !await valid(post.image)) badImages.push([code(lang+'/'+id),code(post.image)]);
   }
@@ -97,6 +102,7 @@ table(['対象','確認する項目'],[
   ['日英の差・関連先',issues.length+'本'],
   ['画像',badImages.length+'件の参照不良、共通画像の利用 '+covers.size+'本'],
   ['見直し候補',stale.length+'本'],
+  ['読みやすさの確認候補','ja '+reading.ja.length+'本 / en '+reading.en.length+'本'],
   ...catalogs.map(c=>[c.title+'図鑑',c.items.length+'件中、確認候補 '+c.rows.length+'件、金額の適用可否を別途確認 '+c.conditional.length+'件']),
   ['金庫',pins.length+'地点中、番号が必要で未判明 '+safe.required.length+'件、固定か未確認 '+safe.reported.length+'件、番号情報なし '+safe.unknown.length+'件、分類未登録 '+safe.missing.length+'件'],
 ]);
@@ -108,6 +114,13 @@ table(['指定元','画像ファイルがない、または読み込み不可'],
 add('ニュース以外で、公開・更新・確認の最新日から'+ageDays+'日以上経過したものを見直し候補にしています。','');
 table(['記事','経過日数'],stale);
 if(covers.size) add('共通画像の利用は正常です。専用画像は任意です。','',[...covers].map(code).join('、'),'');
+add('## 読みやすさ','',
+  '長い冒頭・段落・見出し、長文セル、多列の表を確認するための目安です。表の番号は原稿での登場順です。[判定基準と表の指定方法]('+project+'/blob/main/docs/article-design.md)','');
+for(const [lang,rows] of Object.entries(reading)) {
+  rows.sort((a,b)=>b[1].split('、').length-a[1].split('、').length);
+  fold(lang==='ja'?'日本語の原稿':'英語の原稿',['記事','確認候補'],rows);
+}
+if(repeated.length>1) fold('同じ書き出し「結論から書きます。」',['記事'],repeated.map(link=>[link]));
 for(const c of catalogs) {
   add('## '+c.title+'図鑑','', '[登録データ]('+project+'/blob/main/src/data/'+c.kind+'.json) · [運用規約]('+project+'/blob/main/docs/catalog.md)','');
   table(['名前','ID','確認候補'],c.rows);

@@ -2,7 +2,36 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
 import { variants } from './image-tools.mjs';
-import { ageDays, parsePost, inspectPair, catalogGaps, safeGaps } from './quality.mjs';
+import { ageDays, parsePost, inspectPair, catalogGaps, safeGaps, readability } from './quality.mjs';
+import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import remarkArticle from './remark-article.mjs';
+
+test('Markdown annotations preserve the visible text, full table and links',async()=>{
+  const parser=await createMarkdownProcessor({remarkPlugins:[remarkArticle]});
+  const table='| When | Action | Notes |\n| --- | --- | --- |\n| 1 | 2 | [Link](/ja/) |';
+  const result=await parser.render('> [!TIP]\n> **要点**です。\n\n> [!WARNING] 注意\n\n::table[quick]\n\n'+table);
+  assert.match(result.code,/data-callout="tip"/);
+  assert.match(result.code,/data-callout="warning"/);
+  assert.match(result.code,/data-table-style="quick"/);
+  assert.match(result.code,/href="\/ja\/"/);
+  assert.doesNotMatch(result.code,/::table|\[!TIP\]/);
+  const invalid=(value,columns)=>()=>remarkArticle()({children:[
+    {type:'paragraph',children:[{value}],position:{start:{offset:0},end:{offset:value.length}}},
+    {type:'table',children:[{children:Array(columns)}]},
+  ]},{value,fail:message=>{throw Error(message);}});
+  assert.throws(invalid('::table[facts]',3),/列数/);
+  assert.throws(invalid('::table[invalid]',2),/種類/);
+});
+test('readability counts text, ignores long URLs, and flags dense tables',()=>{
+  const table='| A | B | C |\n|---|---|---|\n| 1 | 2 | '+'語'.repeat(36)+' |';
+  assert.deepEqual(readability('::table[quick]\n\n'+table,'ja').flags,[]);
+  assert.deepEqual(readability('[リンク](https://example.com/'+'a'.repeat(200)+')','ja').flags,[]);
+  const {flags,boilerplate}=readability('結論から書きます。'+'字'.repeat(150)+'\n\n## '+'題'.repeat(29)+'\n\n'+'文'.repeat(180)+'\n\n'+table,'ja');
+  assert.equal(boilerplate,true);
+  assert.equal(flags.length,4);
+  assert.equal(readability('a'.repeat(359),'en').flags.length,0);
+  assert.equal(readability('a'.repeat(360),'en').flags.length,1);
+});
 
 const sample=parsePost('---\r\npubDate: 2026-12-01\r\ncategory: missions\r\n---\r\n::map[地点]{pin="safe-034"}\r\n');
 const today=Date.parse('2026-12-21');

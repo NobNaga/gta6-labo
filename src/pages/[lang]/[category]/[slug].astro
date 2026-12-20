@@ -6,10 +6,11 @@ import Icon from '../../../components/Icon.astro';
 import Platform from '../../../components/Platform.astro';
 import ArticleBody from '../../../components/ArticleBody.astro';
 import ReaderTools from '../../../components/ReaderTools.astro';
+import '../../../styles/article.css';
 import { articleData } from '../../../articleData';
 import { relatedGuides } from '../../../related';
 import { onFoot } from '../../../reference';
-import { languages, categories, guides, guideUrl, hasSpoilers } from '../../../guides';
+import { languages, categories, guides, guideUrl, hasSpoilers, thumbnail } from '../../../guides';
 
 export async function getStaticPaths() {
   const posts = (await Promise.all(languages.map(guides))).flat();
@@ -56,18 +57,30 @@ const tocTitle = ja ? '目次' : 'On this page';
     "author": { "@type": "Organization", "name": "GTA6 Labo" },
     "publisher": { "@type": "Organization", "name": "GTA6 Labo" }
   }).replaceAll('<', '\\u003c')} />
-  <nav class="crumbs" aria-label={ja ? 'パンくず' : 'Breadcrumb'}>
-    <a href={`/${lang}/`}>{ja ? 'ホーム' : 'Home'}</a><Icon name="next" size={15}/>
-    <a href={`/${lang}/${data.category}/`}>{categories[data.category][lang]}</a>
-  </nav>
+  <div class="article-nav">
+    <nav class="crumbs" aria-label={ja ? 'パンくず' : 'Breadcrumb'}>
+      <a href={`/${lang}/`}>{ja ? 'ホーム' : 'Home'}</a><Icon name="next" size={15}/>
+      <a href={`/${lang}/${data.category}/`}>{categories[data.category][lang]}</a>
+    </nav>
+    <button class="article-theme" hidden type="button" aria-pressed="false">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 14a9 9 0 0 1-11-11A9 9 0 1 0 21 14Z"/>
+      </svg>
+      <span>{ja?'ダーク':'Dark'}</span>
+      <span class="theme-track" aria-hidden="true"></span>
+    </button>
+  </div>
   <article data-guide-id={data.draft ? undefined : post.id}>
-    <h1>{data.draft && (ja ? '【下書き】' : '[Draft] ')}{data.title}</h1>
+    <div class="article-title">
+      <h1>{data.draft && (ja ? '【下書き】' : '[Draft] ')}{data.title}</h1>
+      {data.image && <img class="article-hero article-hero-top" width="64" height="48" src={thumbnail(data.image)} loading="lazy" alt="" />}
+    </div>
     <div class="byline">
       <span>{data.updatedDate ? (ja ? '更新日' : 'Updated') : (ja ? '公開日' : 'Published')} <time datetime={date}>{date.replaceAll('-', '.')}</time></span>
       {!data.draft && <button type="button" class="save-guide" hidden aria-pressed="false">
         <Icon name="bookmark" size={17}/><span>{ja ? '保存' : 'Save'}</span>
       </button>}
-      {(controls || data.category === 'howto') && <a href={`/${lang}/controls/`}><Icon name="howto" size={18}/>{ja ? '操作早見表' : 'Controls reference'}</a>}
+      {(controls || data.category === 'howto') && <a href={`/${lang}/controls/`}><Icon name="howto" size={18}/>{ja ? '操作早見表' : 'Controls'}</a>}
     </div>
     {review && checked && <p class="review-note">
       <strong>{review.method === 'official'
@@ -89,7 +102,6 @@ const tocTitle = ja ? '目次' : 'On this page';
         </span>
       </summary>}
       <ReaderTools {lang} />
-      {data.image && <img class="article-hero article-hero-top" src={data.image} loading={protectedGuide?'lazy':'eager'} alt="" />}
       <div class="reading">
         <aside>
           {data.image && <img class="article-hero" src={data.image} loading="lazy" alt="" />}
@@ -100,7 +112,7 @@ const tocTitle = ja ? '目次' : 'On this page';
         </aside>
         <div class="prose">
           {controls && <Platform {lang} />}
-          <ArticleBody {lang} {toc} {tocTitle} {basic} image={data.image}><Content /></ArticleBody>
+          <ArticleBody {lang} {toc} {tocTitle} {basic}><Content /></ArticleBody>
           {data.sources.length > 0 && <div class="sources">
             <strong>{ja ? '出典' : 'Sources'}</strong>
             <ul>{data.sources.map(s => <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>)}</ul>
@@ -137,5 +149,7 @@ const tocTitle = ja ? '目次' : 'On this page';
 </Base>
 <script>
   import { setupTables } from '../../../tables';
+  import { prepareArticleTables } from '../../../articleTables';
+  prepareArticleTables();
   setupTables('.prose table');
 </script>

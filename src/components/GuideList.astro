@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { categories, slugs, guideUrl, hasSpoilers, type Guide, type Lang } from '../guides';
+import { categories, slugs, guideUrl, hasSpoilers, thumbnail, type Guide, type Lang } from '../guides';
 
 interface Props {
   posts: Guide[];
@@ -13,9 +13,6 @@ const home = mode === 'home';
 const search = mode === 'search';
 const related = mode === 'related';
 const mixed = home || search;
-// The production build writes these smaller files after Astro copies public/.
-const thumbnail = (src:string) => import.meta.env.DEV ? src :
-  src.replace(/^\/assets\/((?:thumb-[\w-]+|guide-default)\.webp)$/, '/assets/preview/$1');
 const available = slugs.filter(s => posts.some(p => p.data.category === s));
 const label = ja ? {
   all: '全攻略', filter: 'カテゴリで絞り込む', images: '画像表示', results: '検索結果',

@@ -44,9 +44,14 @@ const links = [
 const current = (href: string) => Astro.url.pathname === href ? 'page' : href !== base && Astro.url.pathname.startsWith(href) ? 'location' : undefined;
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-article={article ? 'light' : undefined}>
   <head>
     <meta charset="utf-8" />
+    {article && <script is:inline>
+      try {
+        if (localStorage.getItem('gta6labo:articleTheme') === 'dark') document.documentElement.dataset.article = 'dark';
+      } catch {}
+    </script>}
     <script define:vars={{ defaultGuideImage }}>
       document.addEventListener('error', event => {
         const img = event.target;

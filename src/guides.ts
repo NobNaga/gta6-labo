@@ -20,6 +20,9 @@ export function hasSpoilers(post: Guide) {
 }
 
 export const defaultGuideImage = '/assets/guide-default.webp';
+// The production build writes these smaller files after Astro copies public/.
+export const thumbnail = (src:string) => import.meta.env.DEV ? src :
+  src.replace(/^\/assets\/((?:thumb-[\w-]+|guide-default)\.webp)$/, '/assets/preview/$1');
 const images = new Map<string, Promise<string>>();
 function guideImage(src?: string) {
   if (!src) return defaultGuideImage;

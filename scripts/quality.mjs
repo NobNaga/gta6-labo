@@ -1,4 +1,5 @@
 import { load } from 'js-yaml';
+import { marked } from 'marked';
 
 export function parsePost(text) {
   const match=/^\uFEFF?---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(text);
@@ -7,7 +8,40 @@ export function parsePost(text) {
   const body=text.slice(match[0].length).replace(/^```[^\n]*\n[\s\S]*?^```/gm,'');
   const maps=[...body.matchAll(/^::map\[.*?\]\{(pin|group)="([^"]+)"\}/gm)]
     .map(m=>m[1]+'='+m[2]).sort();
-  return {...metadata,maps};
+  return {...metadata,maps,body};
+}
+
+// Triage editorial effort without changing the published text. Count the visible
+// label of a Markdown link, not its URL. Keep fenced examples out of the totals.
+const inline=tokens=>tokens.map(t=>t.type==='image'||t.type==='html'?'':t.tokens?inline(t.tokens):t.text??'').join('').trim();
+const length=s=>Array.from(s).length;
+export function readability(body,lang) {
+  const ja=lang==='ja';
+  const blocks=marked.lexer(body).filter(t=>t.type!=='space');
+  const text=blocks.filter(t=>t.type==='paragraph'&&!/^::(?:map|table)\[/.test(t.text))
+    .map(t=>inline(t.tokens)).filter(Boolean);
+  const opening=text[0]??'';
+  const flags=[];
+  if(length(opening)>=(ja?150:360)) flags.push('冒頭 '+length(opening)+'字');
+  const long=text.slice(1).map(length).filter(n=>n>=(ja?180:450));
+  if(long.length) flags.push('長い段落 '+long.length+'か所（最長'+Math.max(...long)+'字）');
+  const headings=blocks.filter(t=>t.type==='heading' && t.depth<=3 && length(inline(t.tokens))>(ja?28:55));
+  if(headings.length) flags.push('長い見出し '+headings.length+'件');
+  let number=0;
+  for(const [i,t] of blocks.entries()) {
+    if(t.type!=='table') continue;
+    number++;
+    const style=/^::table\[(\w+)\]/.exec(blocks[i-1]?.text??'')?.[1];
+    const reasons=[];
+    if(t.header.length>=5 && !['ranking','compare'].includes(style)) reasons.push(t.header.length+'列');
+    const longCell=t.rows.some(row=>row.some((cell,index)=>{
+      if(style==='quick' && index===2) return false;
+      return length(inline(cell.tokens))>=(ja?35:80);
+    }));
+    if(longCell) reasons.push('長文セル');
+    if(reasons.length) flags.push('表'+number+'（'+reasons.join('・')+'）');
+  }
+  return {flags,boilerplate:ja && opening.startsWith('結論から書きます。')};
 }
 
 export const ageDays=90;

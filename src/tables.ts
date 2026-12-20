@@ -31,7 +31,8 @@ export function setupTables(selector: string) {
     bar.append(note, button);
     bar.hidden = true;
     const scrollHint = table.dataset.scrollHint;
-    if (rows().length > limit || scrollHint) wrap.before(bar);
+    const article = !!table.closest('.prose');
+    if (article || rows().length > limit || scrollHint) wrap.before(bar);
     let expanded = false;
 
     function update() {
@@ -39,8 +40,8 @@ export function setupTables(selector: string) {
       const visible = rows().filter(row => !row.hidden);
       const long = visible.length > limit;
       if (!long) expanded = false;
-      const horizontal = wrap.scrollWidth > wrap.clientWidth;
-      bar.hidden = !(long || (horizontal && scrollHint)) || !table.offsetWidth;
+      const horizontal = wrap.scrollWidth > wrap.clientWidth + 1;
+      bar.hidden = !(long || (horizontal && (article || scrollHint))) || !table.offsetWidth;
       button.hidden = !long;
       const compact = long && !expanded;
       wrap.classList.toggle('compact-table', compact);
@@ -55,6 +56,10 @@ export function setupTables(selector: string) {
         button.textContent = expanded ? (ja ? '折りたたむ' : 'Collapse') : (ja ? 'すべて表示' : 'Show all');
         button.setAttribute('aria-expanded', String(expanded));
       }
+      if(article && horizontal) {
+        const hint = ja ? '横にスクロール →' : 'Scroll sideways →';
+        note.textContent = long ? (ja?'全'+visible.length+'件 · ':visible.length+' rows · ') + hint : hint;
+      }
       if (scrollHint) note.textContent = horizontal ? scrollHint : expanded ? '' : ja ? '上下にスクロール' : 'Scroll for more';
       if (horizontal || wrap.scrollHeight > wrap.clientHeight) wrap.tabIndex = 0;
       else wrap.removeAttribute('tabindex');
@@ -63,7 +68,9 @@ export function setupTables(selector: string) {
       expanded = !expanded;
       update();
     });
-    new ResizeObserver(update).observe(table);
+    const observer=new ResizeObserver(update);
+    observer.observe(table);
+    if(article) observer.observe(wrap);
     if (scrollHint) window.addEventListener('resize', update);
     updates.push(update);
     update();

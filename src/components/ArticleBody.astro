@@ -8,10 +8,9 @@ interface Props {
   lang: Lang;
   toc: { slug: string; text: string }[];
   tocTitle: string;
-  image?: string;
   basic?: ArticleTable;
 }
-const { toc, tocTitle, image, basic, lang } = Astro.props;
+const { toc, tocTitle, basic, lang } = Astro.props;
 const html = await Astro.slots.render('default');
 const blocks = parseFragment(html, { sourceCodeLocationInfo: true }).childNodes.filter(n => 'tagName' in n);
 const firstTable = blocks.findIndex(n => n.nodeName === 'table');
@@ -33,7 +32,6 @@ const showToc = toc.length > 1 && split > 0;
   <summary>{tocTitle === 'On this page' ? 'Contents' : tocTitle}<span>{toc.length}</span></summary>
   <nav aria-label={tocTitle}>
     <ol>{toc.map(h => <li><a href={'#' + h.slug}>{h.text}</a></li>)}</ol>
-    {image && <img src={image} alt="" loading="lazy" />}
   </nav>
 </details>}
 {mappedBlocks(html.slice(split),lang).map(block =>
