@@ -1,0 +1,49 @@
+[
+  { "ja":"金融", "en":"Money", "places":true, "items":[
+    ["bank","銀行","Banks","Bank"],
+    ["atm","ATM","ATMs","ATM"],
+    ["towatm","牽引可能なATM","Towable ATMs","Towable ATM"],
+    ["loan","ローン店","Payday loans","Payday loan"]
+  ]},
+  { "ja":"買い物", "en":"Shopping", "places":true, "items":[
+    ["store","コンビニ","Convenience stores","Convenience store"],
+    ["ammo","武器店","Gun stores","Ammu-Nation"],
+    ["fence","質屋・故買屋","Fences","Fence"],
+    ["liquor","酒屋","Liquor stores","Liquor store"],
+    ["electronics","家電・携帯ショップ","Electronics & phones","Electronics","Phone Store"]
+  ]},
+  { "ja":"車両関連", "en":"Vehicle services", "places":true, "items":[
+    ["gas","ガソリンスタンド","Gas stations","Gas station"],
+    ["repair","修理・改造店","Vehicle shops","Pay 'n' Spray","Mod shop"],
+    ["garage","ガレージ","Garages","Garage"],
+    ["wash","洗車場","Car washes","Car wash"],
+    ["charge","EV充電器","EV chargers","EV charger"],
+    ["dealer","車両販売店","Dealerships","Car Dealership"],
+    ["rental","レンタル店","Vehicle rentals","Vehicle rental"],
+    ["parking","立体駐車場","Parking garages","Parking Garage"]
+  ]},
+  { "ja":"ファッション", "en":"Style", "places":true, "items":[
+    ["clothes","服屋","Clothing stores","Clothes shop"],
+    ["shoes","靴屋","Shoe stores","Shoe shop"],
+    ["hair","美容室・理髪店","Hair salons","Hair salon"],
+    ["tattoo","タトゥー店","Tattoo shops","Tattoo parlour"]
+  ]},
+  { "ja":"飲食・レジャー", "en":"Food & leisure", "places":true, "items":[
+    ["food","飲食店","Food & drink","Food and drink"],
+    ["cafe","カフェ・テイクアウト","Cafés & takeout","Café and takeout"],
+    ["streetfood","屋台","Street food","Street food"],
+    ["bar","バー","Bars","Bar"],
+    ["club","ナイトクラブ","Nightclubs","Nightclub"],
+    ["gym","ジム","Gyms","Gym"]
+  ]},
+  { "ja":"公共施設", "en":"Public services", "places":true, "items":[
+    ["hospital","病院","Hospitals","Hospital"],
+    ["police","警察署","Police stations","Police station"],
+    ["fire","消防署","Fire stations","Fire station"]
+  ]},
+  { "ja":"車両・武器・収集物", "en":"Vehicles, weapons & collectibles", "places":false, "items":[
+    ["weapon","武器","Weapons"],["vehicle","車両","Vehicles"],["underwater","水中の発見物","Dive sites"],
+    ["flamingo","フラミンゴ","Flamingos"],["package","隠しパッケージ","Hidden packages"],
+    ["safe","金庫","Safes"],["stunt","スタントジャンプ","Stunt jumps"]
+  ]}
+]

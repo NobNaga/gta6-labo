@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import { pins, towns } from '../mapData';
+import sections from '../data/map/categories.json';
 import type { Lang } from '../guides';
 import 'leaflet/dist/leaflet.css';
 import '../styles/map.css';
@@ -9,14 +10,9 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ja = lang === 'ja';
 const title = ja ? '攻略マップ' : 'Interactive map';
-const description = ja ? 'GTA6の武器・車両・収集物を地図で検索。水中の発見物の収集率や未収集地点を確認できます。' : 'Explore GTA VI weapons, vehicles and collectibles, check off locations and track underwater discoveries.';
-const categories = [
-  ['all','すべてのカテゴリ','All categories'],['weapon','武器','Weapons'],['vehicle','車両','Vehicles'],['underwater','水中の発見物','Dive sites'],
-  ['flamingo','フラミンゴ','Flamingos'],['package','隠しパッケージ','Hidden packages'],['safe','金庫','Safes'],
-  ['stunt','スタントジャンプ','Stunt jumps'],['ammo','武器店','Gun stores'],['repair','修理・改造店','Vehicle shops'],['garage','ガレージ','Garages'],
-];
-const search = ja ? '地点名・車名・武器名で検索' : 'Place, vehicle or weapon';
-const groups = new Set(categories.map(c=>c[0]));
+const description = ja ? 'GTA6の地図で現在地を指定し、近くの銀行・ATM・コンビニを検索。武器や車両の場所、収集物のチェックにも対応。' : 'Pick your position in GTA VI to find the closest banks, ATMs and shops. Search for weapons and vehicles or track collectibles.';
+const search = ja ? '店名・地名・車名・武器名で検索' : 'Shop, place, vehicle or weapon';
+const groups = new Set(sections.flatMap(s=>s.items.map(c=>c[0])));
 if (pins.some(p=>!groups.has(p.group))) throw new Error('Missing map filter');
 ---
 <Base {lang} {title} {description} wide image="/assets/guide-default.webp">
@@ -29,18 +25,39 @@ if (pins.some(p=>!groups.has(p.group))) throw new Error('Missing map filter');
     <div class="atlas-query">
       <label><Icon name="search" size={19}/><input type="search" placeholder={search} aria-label={search} /></label>
       <select aria-label={ja?'カテゴリ':'Category'}>
-        {categories.map(([key,j,e])=><option value={key}>{ja?j:e}</option>)}
+        <option value="all">{ja?'すべてのカテゴリ':'All categories'}</option>
+        <option value="shops">{ja?'店舗・施設すべて':'Shops & services'}</option>
+        {sections.map(section=><optgroup label={ja?section.ja:section.en}>
+          {section.items.map(([key,j,e])=><option data-place={section.places?'1':undefined} value={key}>{ja?j:e}</option>)}
+        </optgroup>)}
       </select>
       <button class="atlas-hide" type="button" aria-pressed="false">{ja?'未収集のみ':'Remaining'}</button>
     </div>
+    <div class="atlas-tools">
+      <button class="atlas-pick" type="button" aria-pressed="false">
+        <Icon name="locate" size={18}/><span>{ja?'現在地を指定':'Set position'}</span>
+      </button>
+      <button type="button" class="atlas-forget" hidden>{ja?'解除':'Clear pin'}</button>
+      <div class="atlas-quick">
+        {[['bank','銀行','Banks'],['atm','ATM','ATMs'],['store','コンビニ','Stores'],['gas','給油','Gas'],['ammo','武器店','Gun stores'],['repair','修理','Repair'],['shops','店舗・施設','All shops']].map(([key,j,e])=>
+          <button type="button" data-preset={key} aria-pressed="false">{ja?j:e}</button>)}
+      </div>
+    </div>
     <div class="atlas-status">
       <output aria-live="polite"></output>
+      <button type="button" class="atlas-jump" hidden>{ja?'近い順 ↓':'Nearest ↓'}</button>
       <button type="button" class="atlas-reset">{ja?'条件クリア':'Clear filters'}</button>
     </div>
     <div class="atlas-layout">
       <div class="atlas-map">
         <div id="leonida" role="region" aria-label={ja?'レオニダ州の地図':'Map of Leonida'}></div>
+        <span class="atlas-cross" aria-hidden="true"></span>
         <button class="atlas-fit" type="button" title={ja?'該当する地点をすべて表示':'Fit all matches'}>{ja?'全域':'Fit'}</button>
+        <button class="atlas-center" type="button" hidden aria-label={ja?'現在地に戻る':'Back to my position'}><Icon name="locate" size={21}/></button>
+        <div class="atlas-prompt" role="status" hidden>
+          <span>{ja?'ゲーム内の現在地をタップ':'Tap your in-game position'}</span>
+          <button type="button">{ja?'中心に設定':'Use center'}</button>
+        </div>
         <div class="atlas-panel" hidden>
           <button type="button" class="atlas-close" aria-label={ja?'閉じる':'Close'}><Icon name="close"/></button>
           <div class="atlas-detail"></div>
@@ -49,7 +66,8 @@ if (pins.some(p=>!groups.has(p.group))) throw new Error('Missing map filter');
       </div>
       <div class="atlas-side">
         <div class="atlas-switch">
-          <button type="button" data-list="bounds">{ja?'地図の範囲内':'In view'}</button>
+          <button type="button" data-list="near">{ja?'近い順':'Nearest'}</button>
+          <button type="button" data-list="bounds">{ja?'範囲内':'In view'}</button>
           <button type="button" data-list="all">{ja?'全地点':'All matches'}</button>
         </div>
         <div class="atlas-list"></div>
@@ -57,6 +75,8 @@ if (pins.some(p=>!groups.has(p.group))) throw new Error('Missing map filter');
     </div>
     <noscript>{ja?'マップにはJavaScriptが必要です。':'Enable JavaScript to use this map.'}</noscript>
     <div class="atlas-guide">
+      <p>{ja?'「現在地を指定」で地図をタップ、または地図を長押しすると、ゲーム内の現在地から近い順に並びます。方角と点線は直線での目安です。現在地はこのブラウザに保存され、「解除」で消せます。端末のGPSは使いません。':'Choose Set position and tap the map, or press and hold on the map. Nearest sorts by straight-line distance. The dashed line shows direction only. Your in-game position is saved in this browser until you clear it. No GPS is used.'}</p>
+      <p>{ja?'通常のATMと牽引可能なATMは別々の報告で、同じ場所が含まれます。':'ATM and towable ATM reports may refer to the same location.'}</p>
       <p>{ja?'数字をタップして拡大。ピンか一覧の名前を押すと詳細が開きます。チェックはこのブラウザに保存されます。':'Tap a number to zoom, or a pin or name for details. Checks are saved in this browser.'}</p>
       <p>{ja?'地点はコミュニティ報告を含む参考情報です。出現は進行度や時間帯で変わります。地名は最寄りの町を目安にしています。水中の発見物のみ全33件を基準に集計し、ほかは当サイトの掲載地点数を表示します。':'Community reports, not guaranteed spawns. Place labels use the nearest listed town. Only underwater discoveries use a total of 33. Other counts refer to listed locations.'}
         <a href={`/${lang}/collectibles/collectibles-intro/`}>{ja?'収集ガイド':'Collectibles guide'}</a></p>

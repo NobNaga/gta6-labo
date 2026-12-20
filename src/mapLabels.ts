@@ -1,5 +1,9 @@
 // Preserve full game names for English search and show the original alongside translations.
 const translations = new Map(Object.entries({
+  'Fleeca':'フリーカ銀行','Lombank':'ロンバンク','Shorefront':'ショアフロント銀行',
+  'Gibson Brothers Bank':'ギブソン・ブラザーズ銀行','Druthers State Bank':'ドラザーズ州立銀行',
+  'Towable ATM':'牽引可能なATM','Electric Vehicle Charger':'EV充電器',
+  "Pay 'n' Spray":'ペイ＆スプレー',
   'Wrecked Submarine':'沈没した潜水艦', 'Freighter Wreck':'貨物船の残骸', 'Aquatic Bones':'海中の骨',
   'Sailboat Wreck':'ヨットの残骸','Urca de Cinco Torres':'ウルカ・デ・シンコ・トーレス',
   'Wrecked Galleon':'沈没したガレオン船','Nuestra Señora del Ocio':'ヌエストラ・セニョーラ・デル・オシオ',

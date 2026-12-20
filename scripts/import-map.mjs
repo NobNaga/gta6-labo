@@ -21,7 +21,14 @@ const valid = x => Number.isFinite(x) && x >= 0 && x < 1024;
 const locations = read('locations');
 const towns = locations.filter(p=>p.type==='City / Town').map(({name,x,y})=>({name,x,y}));
 const kinds = new Set(['vehicle','weapon','underwater','flamingo','package','safe','stunt']);
-const categories = new Map([['Ammu-Nation','ammo'],['Garage','garage'],["Pay 'n' Spray",'repair'],['Mod shop','repair']]);
+const sections = JSON.parse(readFileSync('src/data/map/categories.json', 'utf8'));
+const categories = new Map();
+for (const section of sections) for (const [key,,, ...types] of section.items) {
+  for (const type of types) {
+    assert(!categories.has(type), 'Repeated map type: ' + type);
+    categories.set(type,key);
+  }
+}
 const pins = [];
 for (const {id,kind,name,type,x,y,edition} of locations) {
   const group = kinds.has(kind) ? kind : categories.get(type);
