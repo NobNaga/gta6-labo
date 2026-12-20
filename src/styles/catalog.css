@@ -9,7 +9,7 @@
 .catalog-top a,.cat-info a { font-weight: 650; text-decoration: none; gap: 5px; padding: 6px 0; }
 .catalog-top a { font-size: .93rem; }
 .cat-strip {
-  display: grid; grid-template-columns: 84px repeat(8,minmax(110px,1fr)); gap: 10px;
+  display: grid; grid-template-columns: 84px; grid-auto-flow: column; grid-auto-columns: minmax(110px,1fr); gap: 10px;
   overflow-x: auto; scroll-snap-type: x proximity; padding: 3px 2px 10px;
   scrollbar-width: thin; scrollbar-color: #49506c transparent; margin: 15px -2px 6px;
 }
@@ -177,7 +177,7 @@ body:has(.catalog dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 760px) {
   .catalog-items { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .cat-strip { grid-template-columns: 68px repeat(8,100px); gap: 8px; margin-top: 10px; }
+  .cat-strip { grid-template-columns: 68px; grid-auto-columns: 100px; gap: 8px; margin-top: 10px; }
   .cat-strip button { grid-template-rows: 52px auto; font-size: .8rem; gap: 4px; padding-bottom: 5px; }
   .catalog-query { gap: 6px; }
   .catalog-query label { padding-left: 10px; gap: 6px; }
