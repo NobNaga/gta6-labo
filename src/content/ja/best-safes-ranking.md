@@ -7,7 +7,6 @@ category: basics
 related: [bank-vault-robbery, money-ranking, money-making]
 sources: []
 draft: false
-spoiler: true
 ---
 
 GTA6で一番お金が入っている金庫は、**大型銀行の金庫室**です。最大クラスはLombankの2行で、1回の見込み額は **$135,000〜$205,000** と報告されています。

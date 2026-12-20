@@ -7,7 +7,6 @@ category: basics
 related: [beginner-tips, collectibles-intro, mission-chapter1-list]
 sources: []
 draft: false
-spoiler: true
 ---
 
 GTA6のトロフィーは全55個で、内訳はプラチナ1個、ゴールド2個、シルバー6個、ブロンズ46個です。すべてシングルプレイで獲得できます。

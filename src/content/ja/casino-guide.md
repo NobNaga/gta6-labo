@@ -7,7 +7,6 @@ category: basics
 related: [money-making, money-ranking, basics-overview]
 sources: []
 draft: false
-spoiler: true
 ---
 
 GTA6のバイスシティにはカジノの建物がありますが、**中には入れません**。ギャンブル要素はゲーム全体に存在せず、ストーリーを最終章（第5章）までクリアしても開きません。

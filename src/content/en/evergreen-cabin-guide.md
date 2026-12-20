@@ -7,7 +7,6 @@ category: howto
 related: [best-safes-ranking, money-making, stash-bag-guide]
 sources: []
 draft: false
-spoiler: true
 ---
 
 This article contains **major spoilers** for one of Lake Tallaloko's hidden secrets. If you want to solve the puzzle yourself, stop here.

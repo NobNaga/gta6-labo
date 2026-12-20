@@ -7,7 +7,6 @@ category: basics
 related: [money-making, money-ranking, basics-overview]
 sources: []
 draft: false
-spoiler: true
 ---
 
 Here is the short answer: GTA 6 does have casino buildings in Vice City, but **you cannot go inside them**. The doors stay locked, and there is no poker, blackjack, roulette or slot machines anywhere in the game. Finishing the story, all the way through the final chapter (Chapter 5), does not open them, and no unlock mission or side mission exists. This article touches on late-story progress, so stop here if you want to avoid that.

@@ -7,7 +7,6 @@ category: system
 related: [best-vehicles-ranking, key-cloner-guide, pc-passwords]
 sources: []
 draft: false
-spoiler: true
 ---
 
 Here is the short version: rare vehicles in GTA 6 come through four routes — cars a mission lets you register for free, cars you steal or receive during the story, cars parked at fixed locations, and one-off cars that vanish if you do not claim them in time. This guide works from the 43 models registered in the [vehicle catalog](/en/vehicles/) and explains how each is obtained. It touches on Chapter 3 and Chapter 4 progress, so avoid it if you are playing unspoiled.

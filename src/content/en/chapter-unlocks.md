@@ -7,7 +7,6 @@ category: basics
 related: [mission-chapter1-list, mission-chapter2-list, key-cloner-guide, bank-vault-robbery, cheat-codes, evergreen-cabin-guide]
 sources: []
 draft: false
-spoiler: true
 ---
 
 Here is the short answer: GTA 6 unlocks its systems step by step as the chapters advance, and the three big turning points for making money are car selling in Chapter 2, the Key Cloner and small bank robberies in Chapter 3, and the bank vault robbery late in Chapter 4. If something will not work, it usually just has not unlocked yet, so check this table first. This article covers progress up to Chapter 5 and the post-story unlocks, so stop here if you want to avoid spoilers. Timings and requirements are based on what our existing guides state; anything with weaker backing is marked as "reported" rather than stated as fact.

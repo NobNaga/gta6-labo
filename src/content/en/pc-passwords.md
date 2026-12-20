@@ -7,7 +7,6 @@ category: system
 related: [free-weapons-guide, best-safes-ranking, evergreen-cabin-guide]
 sources: []
 draft: false
-spoiler: true
 ---
 
 Here is the short version: only two passwords are typed (or picked) directly at a PC login in GTA 6 — "CLEAVES" at the Pelican Valley research outpost, and "Muffins, Queen, 15" on the laptop in your Chapter 3 apartment. Everything else is a safe or door code that you learn by reading email or messages on a PC. This guide lists only entries that multiple sources agree on. It touches on progress up to Chapter 3 and on hidden content, so avoid it if you are playing unspoiled.

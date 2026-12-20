@@ -7,7 +7,6 @@ category: basics
 related: [mission-chapter1-list, mission-chapter2-list, key-cloner-guide, bank-vault-robbery, cheat-codes, evergreen-cabin-guide]
 sources: []
 draft: false
-spoiler: true
 ---
 
 GTA6の解放要素はチャプターの進行に沿って段階的に開いていきます。稼ぎ方の格が上がる節目は、第2章の車売却、第3章のキークローナーと小型銀行強盗、第4章終盤の金庫室強盗の3つです。

@@ -7,7 +7,6 @@ category: howto
 related: [money-making, money-ranking, bank-vault-robbery, vehicle-customization]
 sources: []
 draft: false
-spoiler: true
 ---
 
 Here is the short answer: **keyless cars in GTA 6, such as luxury cars, supercars and EVs, will not start even if you smash a window and get inside**. To steal one you need the Key Cloner, a phone plugin (key_cloner_v1.6.9). It is handed to you during a Chapter 3 story mission, and there is no way to get it earlier. This article touches on story progress up to Chapter 3, so stop here if you want to avoid spoilers.

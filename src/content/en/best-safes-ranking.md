@@ -7,7 +7,6 @@ category: basics
 related: [bank-vault-robbery, money-ranking, money-making]
 sources: []
 draft: false
-spoiler: true
 ---
 
 Here is the short answer: the safes holding the most money in GTA 6 are the **large-bank vaults**. The top class is the two Lombank branches, with reported expected payouts of **$135,000–$205,000** per run. However, vaults only unlock near the end of Chapter 4. Until then, your targets are the small-bank safes (up to the $45,000 class) and hidden safes that open with fixed codes. This article touches on story progress through Chapter 4, so stop here if you want to avoid spoilers.

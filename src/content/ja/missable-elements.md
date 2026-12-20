@@ -7,7 +7,6 @@ category: basics
 related: [trophy-list, mission-chapter2-list, dacity-coin-sell-timing]
 sources: []
 draft: false
-spoiler: true
 ---
 
 GTA6で本当に取り返しがつかなくなる要素は多くありません。共通する原因は1つで、**本作にはミッションのリプレイ機能がない**ことです。

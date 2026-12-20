@@ -7,7 +7,6 @@ category: basics
 related: [trophy-list, mission-chapter2-list, dacity-coin-sell-timing]
 sources: []
 draft: false
-spoiler: true
 ---
 
 Here is the short answer: GTA 6 does not have many truly missable elements, but they all share one cause. **The game has no mission replay**, so once you pass a cutoff, you cannot go back through a menu and pick up what you left behind. The fix is simple: keep a manual save in a separate slot before each milestone mission, and finish the local errands before you cross each point of no return. This guide lists the reported missables in the order you reach them, separating the well-agreed ones from the disputed ones. It touches on story beats from every chapter, so stop here if you want to avoid spoilers.

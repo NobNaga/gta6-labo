@@ -7,7 +7,6 @@ category: basics
 related: [beginner-tips, collectibles-intro, mission-chapter1-list]
 sources: []
 draft: false
-spoiler: true
 ---
 
 Here is the short answer: GTA6 has 55 trophies, made up of 1 Platinum, 2 Gold, 6 Silver and 46 Bronze. Every one is earned in single player, with no online, DLC or difficulty trophies. On Xbox Series X|S the same 55 appear as achievements worth 1,000 Gamerscore in total, with the Platinum replaced by a 0G achievement. This guide lists all 55 names, grades and requirements, and flags the one trophy to watch first.

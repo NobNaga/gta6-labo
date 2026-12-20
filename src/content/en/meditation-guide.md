@@ -7,7 +7,6 @@ category: howto
 related: [focus-ability, trophy-list, missable-elements]
 sources: []
 draft: false
-spoiler: true
 ---
 
 The short answer: **yes, meditation is worth doing.** It raises Focus permanently, and unlike Strength or Cardio, **Focus never drops when you stop training**. That said, if all you want is to raise Focus as fast as possible, looping shooting range challenges is reported to be quicker. This guide lays out what meditation does, how many spots and sessions there are, how it ties into trophies, and who should bother with it. It touches on early and late story locations, so skip it if you want to stay completely spoiler-free.

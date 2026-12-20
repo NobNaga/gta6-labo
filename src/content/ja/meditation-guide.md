@@ -7,7 +7,6 @@ category: howto
 related: [focus-ability, trophy-list, missable-elements]
 sources: []
 draft: false
-spoiler: true
 ---
 
 **瞑想はやる意味があります。** 瞑想で上がるフォーカスは永続的に伸びて、筋力や持久力と違って**サボっても下がりません**。

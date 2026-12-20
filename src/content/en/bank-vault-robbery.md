@@ -7,7 +7,6 @@ category: missions
 related: [money-making, money-ranking, dacity-coin-sell-timing]
 sources: []
 draft: false
-spoiler: true
 ---
 
 Here is the short answer: **you cannot open a large bank's vault door yourself in GTA 6**. If the lockpicking skills you learned do not work on it, that is not a bug. According to multiple guide reports that agree with each other, explosives, the drill, and the snap gun all fail on the vault door. The only one who opens it is the guard from a Gruppe 6 security van, and only while a cash delivery is in progress. In other words, the van and the guard are the key. This article touches on story progress up to late Chapter 4, so stop here if you want to avoid spoilers.

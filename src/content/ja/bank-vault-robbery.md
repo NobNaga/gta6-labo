@@ -7,7 +7,6 @@ category: missions
 related: [money-making, money-ranking, dacity-coin-sell-timing]
 sources: []
 draft: false
-spoiler: true
 ---
 
 GTA6の大型銀行にある金庫室の扉は、**プレイヤー自身では開けられません**。扉を開けるのは現金輸送車（Gruppe 6）の警備員だけで、現金の搬入が行われている間だけ開いています。
