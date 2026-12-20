@@ -1,4 +1,7 @@
 import points from './data/map/points.json';
+import safeInfo from './data/map/safeInfo.json';
+import bankTake from './data/map/bankTake.json';
+import { z } from 'astro:content';
 import vehicles from './data/vehicles.json';
 import weapons from './data/weapons.json';
 
@@ -13,9 +16,24 @@ const spellings = new Map([
   ['SM-69 Sniper Rifle','Shrewsbury SM-69'], ['FF-SR Sniper Rifle','Fairview FF-SR'],
   ['Fairview FF-SR Sniper Rifle (billboard)','Fairview FF-SR'],
 ]);
+// Keep reported combinations as strings, including any leading zeroes.
+const safeSchema=z.object({
+  mode:z.enum(['fixed','reported','variable','onsite','free','clue','required','unknown']),
+  codes:z.array(z.string().regex(/^\d{4,6}$/)).nonempty().optional(),
+  cash:z.number().int().positive().optional(),
+  cashMax:z.number().int().positive().optional(),
+  alsoFree:z.literal(true).optional(),
+  note:z.tuple([z.string().min(1),z.string().min(1)]).optional(),
+}).strict().refine(s=>!s.cashMax || (!!s.cash && s.cashMax>s.cash))
+  .refine(s=>s.mode==='fixed'?s.codes?.length===1:s.mode==='reported'?!!s.codes:s.mode==='variable'||!s.codes);
+const banks=new Map(Object.entries(bankTake));
+const safes=new Map(Object.entries(safeInfo).map(([id,info])=>[id,safeSchema.parse(info)] as const));
+const safeIds=new Set(points.pins.filter(p=>p.group==='safe').map(p=>p.id));
+for(const id of safes.keys()) if(!safeIds.has(id)) throw new Error('Missing safe pin: '+id);
 export const pins = points.pins.map(({group,name,...rest}) => {
   const model = (group === 'vehicle' || group === 'weapon') && models[group].get(spellings.get(name) ?? name);
-  return { ...rest, group, name, item: model ? model.id : '', alias: model ? model.alias : '' };
+  return { ...rest, group, name, item: model ? model.id : '', alias: model ? model.alias : '',
+    safe:safes.get(rest.id),bank:group==='bank'?banks.get(rest.id):undefined };
 });
 export const towns = points.towns;
 const ids = new Set<string>();

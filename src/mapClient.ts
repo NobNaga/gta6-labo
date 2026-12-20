@@ -4,6 +4,7 @@ import { addTerrain } from './mapTerrain';
 import { japaneseLabel } from './mapLabels';
 import { read, toggleItem } from './storage';
 import { bearing, bindPosition, savedPosition, savePosition } from './mapPosition';
+import { matchesSafe, safeName, safeReadout, safeTag } from './mapSafes';
 
 type Pin = typeof pins[number];
 const coords = (p:{x:number;y:number}):L.LatLngTuple => [-p.y,p.x];
@@ -111,6 +112,9 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
   let origin=savedPosition(), picking=false;
   let mode:'near'|'bounds'|'all'=origin?'near':'bounds';
   const group=params.get('group') ?? 'all';
+  const safeFilters=get('.atlas-safe-filters');
+  const safeButtons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-safe]'));
+  let safeFilter=group==='safe' && safeButtons.some(b=>b.dataset.safe===params.get('safe'))?params.get('safe')!:'';
   if(!preview) {
     select.value=options.has(group) ? group : 'all';
     search.value=params.get('q') ?? '';
@@ -147,12 +151,14 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
   }));
   const name=(p:Pin)=>{
     const label=ja?p.alias||japaneseLabel(p.name):p.name;
+    if(p.group==='safe') return safeName(p,ja,label);
     return ['atm','towatm','charge'].includes(p.group)?label+' #'+p.id.split('-').at(-1):label;
   };
   const nearby=(p:Pin)=>t(townName(area.get(p)!)+' 方面','Near '+townName(area.get(p)!));
   const index=new Map(pins.map(p=>{
     const town=towns[area.get(p)!].name;
-    return [p,fold([name(p),p.name,p.alias,japaneseLabel(p.name),p.type,options.get(p.group),town,jpTowns[town]].join(' '))];
+    return [p,fold([name(p),p.name,p.alias,japaneseLabel(p.name),p.type,options.get(p.group),town,jpTowns[town],
+      p.safe?.cash,p.safe?.cashMax,p.safe?.mode==='fixed'?p.safe.codes?.[0]:'',p.id==='safe-079'?'Evergreen Cabin エバーグリーンキャビン 7304':''].join(' '))];
   }));
   const deepLink=(p:Pin)=>'/' + (ja?'ja':'en') + '/' + p.group + 's/?item=' + encodeURIComponent(p.item);
   function sync() {
@@ -164,7 +170,7 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     }
     const url=new URL(location.href);
     for(const [k,v] of Object.entries({group:select.value==='all'?'':select.value,q:item?'':search.value,item,
-      remaining:remaining?'1':'',pin:selected?.id ?? ''})) {
+      remaining:remaining?'1':'',pin:selected?.id ?? '',safe:safeFilter})) {
       if(v) url.searchParams.set(k,v);
       else url.searchParams.delete(k);
     }
@@ -250,7 +256,11 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
       link.href=deepLink(p); actions.append(link);
     }
     detail.replaceChildren(note,heading);
-    if (name(p)!==p.name && !['atm','charge'].includes(p.group)) detail.append(element('small','',p.name));
+    if(p.group==='safe'||p.bank) detail.append(safeReadout(p,ja));
+    else if (name(p)!==p.name && !['atm','charge'].includes(p.group)) detail.append(element('small','',p.name));
+    if(['store','liquor','loan','gas'].includes(p.group)) {
+      detail.append(element('small','',t('暗証番号が必要な店舗金庫は毎回、現地のメモや店員から確認。','If a shop safe needs a code, check notes or ask staff each time.')));
+    }
     detail.append(actions);
     const matches=['pin:'+p.id,'type:'+p.type,'group:'+p.group].flatMap(k=>related[k]??[]);
     const links=[...new Map(matches.map(l=>[l.href,l])).values()];
@@ -290,6 +300,7 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     const sub=element('small','',options.get(p.group)+' · '+nearby(p));
     if(isNear()) sub.prepend(element('b','atlas-direction',bearing(origin!,p,ja)+'  '));
     target.append(symbol(p),element('strong','',(rank?rank+'. ':'')+name(p)),sub);
+    if(p.group==='safe'||p.bank) target.append(safeReadout(p,ja,true));
     if(p===selected) target.setAttribute('aria-current','true');
     target.onclick=()=>focusPin(p,true);
     row.append(target,action(p,true));
@@ -301,7 +312,8 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     const visible=inView?filtered.filter(p=>map.getBounds().contains(coords(p))):filtered;
     const center=map.getCenter();
     const dist=(p:Pin)=>Math.hypot(p.x-center.lng,p.y+center.lat);
-    const ordered=isNear()?orderedNear():inView ? visible.sort((a,b)=>dist(a)-dist(b)) : visible;
+    const ordered=isNear()?orderedNear():['cash','high'].includes(safeFilter)?
+      visible.slice().sort((a,b)=>(b.safe?.cashMax??b.safe?.cash??0)-(a.safe?.cashMax??a.safe?.cash??0)):inView ? visible.sort((a,b)=>dist(a)-dist(b)) : visible;
     for(const b of root.querySelectorAll<HTMLButtonElement>('[data-list]')){
       b.setAttribute('aria-pressed',String(mode===b.dataset.list));
     }
@@ -333,7 +345,12 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     if(uniform) pin.append(symbol(p));
     else pin.classList.add('mixed');
     if(!single) pin.append(element('span','atlas-count',String(group.length)));
-    const title=(single?name(p):group.length+t('地点を表示',' locations'))+(done?t('（チェック済み）',' (checked)'):'');
+    const tag=single && p.group==='safe' ? safeTag(p,ja,safeFilter):'';
+    if(tag && selected!==p){
+      const cls=tag.startsWith('$')?'money':p.safe?.mode==='fixed'?'code':'hint';
+      pin.append(element('span','safe-tag '+cls,tag));
+    }
+    const title=(single?name(p)+(tag?' · '+tag:''):group.length+t('地点を表示',' locations'))+(done?t('（チェック済み）',' (checked)'):'');
     const m=L.marker(where,{title,autoPanOnFocus:false,icon:L.divIcon({className:'atlas-marker',html:pin,iconSize:[38,38]}),zIndexOffset:selected===p?1000:0});
     m.on('click',()=>groupClick(group)).addTo(marks);
     m.getElement()?.setAttribute('aria-label',title);
@@ -350,7 +367,8 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     const bounds=map.getBounds();
     // Cluster in screen space. Keep the selected point individually accessible at every scale.
     const buckets=new Map<string,{center:L.Point;group:Pin[]}>();
-    const radius=43;
+    const safesOnly=preview?pins[0].group==='safe':select.value==='safe';
+    const radius=safesOnly?55:43;
     for (const p of filtered){
       if(!bounds.contains(coords(p))||p===selected) continue;
       const pos=map.latLngToContainerPoint(coords(p));
@@ -380,7 +398,7 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
       const pos=[0,-29,29,-55,55].map(y=>center.add([0,y])).find(v=>
         v.x>half && v.x<size.x-half && v.y>13 && v.y<size.y-13 &&
         !(v.x+half>size.x-56 && v.y<(origin?210:160)) &&
-        !obstacles.some(p=>Math.abs(p.x-v.x)<half+16 && Math.abs(p.y-v.y)<27) &&
+        !obstacles.some(p=>Math.abs(p.x-v.x)<half+(safesOnly?25:16) && Math.abs(p.y-v.y)<(safesOnly?46:27)) &&
         !textPositions.some(p=>Math.abs(p.x-v.x)<half+48&&Math.abs(p.y-v.y)<35));
       if(!pos)return;
       textPositions.push(pos);
@@ -401,8 +419,11 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
       sync();draw();return;
     }
     const group=select.value;
+    if(group!=='safe') safeFilter='';
+    safeFilters.hidden=group!=='safe';
+    for(const b of safeButtons) b.setAttribute('aria-pressed',String(b.dataset.safe===safeFilter));
     const terms=search.value.trim().split(/\s+/).map(fold).filter(Boolean);
-    const scope=pins.filter(p=>group==='all'||p.group===group||(group==='shops'&&shops.has(p.group)));
+    const scope=pins.filter(p=>(group==='all'||p.group===group||(group==='shops'&&shops.has(p.group)))&&matchesSafe(p,safeFilter));
     const count=scope.filter(p=>checked.has(p.id)).length;
     filtered=scope.filter(p=>(!remaining||!checked.has(p.id))&&(item?p.item===item:terms.every(term=>index.get(p)!.includes(term))));
     hide.setAttribute('aria-pressed',String(remaining));
@@ -422,6 +443,10 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     sync(); draw();
   }
   if(!preview) {
+    for(const b of safeButtons) b.onclick=()=>{
+      safeFilter=b.dataset.safe??'';
+      filter(true);
+    };
     select.onchange=()=>{item='';search.value='';filter(true);};
     for(const b of root.querySelectorAll<HTMLButtonElement>('[data-preset]')){
       b.onclick=()=>{

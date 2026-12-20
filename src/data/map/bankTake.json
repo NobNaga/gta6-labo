@@ -1,0 +1,112 @@
+{
+  "bank-001": {
+    "min": 10000,
+    "max": 30000,
+    "vault": false
+  },
+  "bank-002": {
+    "min": 75000,
+    "max": 135000,
+    "vault": true
+  },
+  "bank-006": {
+    "min": 5000,
+    "max": 20000,
+    "vault": false
+  },
+  "bank-007": {
+    "min": 5000,
+    "max": 20000,
+    "vault": false
+  },
+  "bank-008": {
+    "min": 10000,
+    "max": 30000,
+    "vault": false
+  },
+  "bank-009": {
+    "min": 5000,
+    "max": 20000,
+    "vault": false
+  },
+  "bank-010": {
+    "min": 5000,
+    "max": 20000,
+    "vault": false
+  },
+  "bank-011": {
+    "min": 5000,
+    "max": 15000,
+    "vault": false
+  },
+  "bank-012": {
+    "min": 5000,
+    "max": 20000,
+    "vault": false
+  },
+  "bank-013": {
+    "min": 15000,
+    "max": 45000,
+    "vault": false
+  },
+  "bank-014": {
+    "min": 15000,
+    "max": 45000,
+    "vault": false
+  },
+  "bank-015": {
+    "min": 5000,
+    "max": 15000,
+    "vault": false
+  },
+  "bank-016": {
+    "min": 5000,
+    "max": 15000,
+    "vault": false
+  },
+  "bank-017": {
+    "min": 15000,
+    "max": 45000,
+    "vault": false
+  },
+  "bank-018": {
+    "min": 5000,
+    "max": 15000,
+    "vault": false
+  },
+  "bank-019": {
+    "min": 100000,
+    "max": 150000,
+    "vault": true
+  },
+  "bank-020": {
+    "min": 65000,
+    "max": 110000,
+    "vault": true
+  },
+  "bank-021": {
+    "min": 135000,
+    "max": 205000,
+    "vault": true
+  },
+  "bank-022": {
+    "min": 100000,
+    "max": 150000,
+    "vault": true
+  },
+  "bank-023": {
+    "min": 135000,
+    "max": 205000,
+    "vault": true
+  },
+  "bank-024": {
+    "min": 75000,
+    "max": 135000,
+    "vault": true
+  },
+  "bank-025": {
+    "min": 95000,
+    "max": 140000,
+    "vault": true
+  }
+}

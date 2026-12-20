@@ -12,7 +12,7 @@ spoiler: true
 
 This article contains **major spoilers** for one of Lake Tallaloko's hidden secrets. If you want to solve the puzzle yourself, stop here.
 
-The short answer: the Evergreen Cabin lockbox opens with the keypad code **7304**. But **knowing the number is not enough**. Reports agree that you must first **photograph** two clue emails with your phone; without those photos, entering the code does nothing. This guide walks through the full process, including floor-plan diagrams, so you can cash in the jewelry without a wasted trip.
+Enter **7304** on the upstairs door keypad at Evergreen Cabin to reach the room with the lockbox. But **knowing the number is not enough**. Reports agree that you must first **photograph** two clue emails with your phone; without those photos, entering the code does nothing. This guide walks through the full process, including floor-plan diagrams, so you can cash in the jewelry without a wasted trip.
 
 All figures and steps below are **reported values** that match across multiple guides, not officially published numbers.
 
@@ -117,7 +117,7 @@ Berg's poem tells you the order to read them in, and Fielding's cipher table map
 
 ## Troubleshooting checklist
 
-If 7304 does not open the lockbox, check the following:
+If 7304 does not open the door, check the following:
 
 - [ ] Are both emails saved **as photos in your phone gallery**? (Reading them is reportedly not enough)
 - [ ] Have you **finished Chapter 2**?

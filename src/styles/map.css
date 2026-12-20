@@ -17,6 +17,27 @@
 .atlas-quick { overflow-x:auto; scrollbar-width:thin; scrollbar-color:#3d4960 transparent; }
 .atlas-quick button { background:#1c2236; border:1px solid #404a63; }
 .atlas-quick button[aria-pressed=true] { border-color:var(--cyan); background:#142f3a; color:var(--cyan); }
+.atlas-safe-filters { display:flex; margin-top:8px; gap:6px; overflow:auto; scrollbar-width:thin; }
+.atlas-safe-filters button { padding:0 10px; min-height:36px; flex:none; white-space:nowrap; border-radius:8px; font-size:.81rem; font-weight:650; border:var(--rule); }
+.atlas-safe-filters button[aria-pressed=true] { background:var(--gold); color:#131927; border-color:transparent; }
+.safe-tag {
+  position:absolute; top:calc(100% + 2px); padding:2px 4px; border:1px solid currentColor;
+  color:#e6eafb; background:#101528; font-size:11px; font-variant-numeric:tabular-nums;
+  line-height:1.1; white-space:nowrap; border-radius:5px; pointer-events:none;
+}
+.safe-tag.money,.safe-money { color:var(--gold); }
+.safe-tag.code,.safe-code { color:var(--cyan); }
+.safe-info,.safe-summary { display:flex; flex-wrap:wrap; gap:2px 10px; margin-top:4px; font-weight:700; line-height:1.45; font-size:.91rem; font-variant-numeric:tabular-nums; }
+.safe-info .safe-code,.safe-info .safe-money { font-size:1.08rem; }
+.safe-info .safe-hint,.safe-past { width:100%; font-size:.83rem; font-weight:450; }
+.safe-summary,.safe-unknown,.safe-past { font-size:.8rem; }
+.safe-unknown,.safe-past { color:var(--muted); font-weight:450; }
+.safe-past summary { cursor:pointer; padding:5px 0; }
+.safe-free { color:#99edbe; }
+.safe-example,.safe-variable,.safe-door,.safe-clue { color:#ffd298; }
+.safe-door { width:100%; }
+.atlas-panel:has(.safe-info) { max-height:56%; }
+.atlas-panel:has(.safe-info) .atlas-actions { margin-top:7px; }
 .atlas-tools button:hover,.atlas-prompt button:hover { filter:brightness(1.22); }
 .atlas-origin { border:3px solid white; background:#038aff; border-radius:50%; box-shadow:0 0 0 2px #09203e,0 0 0 8px #3abaff55; pointer-events:none; }
 .atlas-center { position:absolute; top:154px; right:10px; display:grid; place-items:center; width:42px; height:42px; border:1px solid var(--cyan); background:#111a30; color:var(--cyan); border-radius:10px; }

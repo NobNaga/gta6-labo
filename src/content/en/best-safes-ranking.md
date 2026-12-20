@@ -55,7 +55,7 @@ Hideouts, motels and similar spots are reported to hide safes and lockboxes that
 
 | Location | Code | Reported contents |
 | --- | --- | --- |
-| Evergreen Cabin (Lake Taraloco) | 7304 | Jewellery in a lockbox, about $60,000–$67,200 |
+| Evergreen Cabin (Lake Taraloco) | 7304 (upstairs door) | Jewellery in a lockbox, about $60,000–$67,200 |
 | La Cascara Motel (Port Gellhorn) | 6969 | Top-floor safe, about $2,000–$6,000 |
 | Brooks Boatworks (Port Gellhorn) | 6823 | Warehouse safe |
 | Kingpin Bowling (Port Gellhorn) | 0300 | Office safe |
@@ -64,6 +64,10 @@ Hideouts, motels and similar spots are reported to hide safes and lockboxes that
 | Sunrise RV Park (Lake Cottonmouth) | 6769 | Dock warehouse |
 
 Two cautions. First, at Evergreen Cabin, reports say **the code will not work unless you have photographed two clue emails beforehand**, so gather the clues before you go. Second, at La Cascara Motel, the safe itself is reported to hold only a few thousand dollars, while some reports cite a much larger total for hidden money across the whole location; do not confuse the single safe with the location total.
+
+::map[Safe locations and combinations]{group="safe"}
+
+[Safes with $1,000 or more reported](/en/map/?group=safe&safe=high) · [Safes with fixed codes](/en/map/?group=safe&safe=fixed)
 
 ## Bank and store safe codes change every time
 

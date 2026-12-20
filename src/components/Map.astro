@@ -42,9 +42,13 @@ if (pins.some(p=>!groups.has(p.group))) throw new Error('Missing map filter');
       </button>
       <button type="button" class="atlas-forget" hidden>{ja?'解除':'Clear pin'}</button>
       <div class="atlas-quick">
-        {[['bank','銀行','Banks'],['atm','ATM','ATMs'],['store','コンビニ','Stores'],['gas','給油','Gas'],['ammo','武器店','Gun stores'],['repair','修理','Repair'],['shops','店舗・施設','All shops']].map(([key,j,e])=>
+        {[['bank','銀行','Banks'],['safe','金庫','Safes'],['atm','ATM','ATMs'],['store','コンビニ','Stores'],['gas','給油','Gas'],['ammo','武器店','Gun stores'],['repair','修理','Repair'],['shops','店舗・施設','All shops']].map(([key,j,e])=>
           <button type="button" data-preset={key} aria-pressed="false">{ja?j:e}</button>)}
       </div>
+    </div>
+    <div class="atlas-safe-filters" role="group" aria-label={ja?'金庫の絞り込み':'Safe filters'} hidden>
+      {[['','すべて','All'],['fixed','固定番号','Fixed codes'],['high','$1,000以上','$1,000+'],['cash','金額あり','Cash reports'],['free','番号不要','No code'],['variable','現地確認','Variable']].map(([key,j,e])=>
+        <button type="button" data-safe={key} aria-pressed="false">{ja?j:e}</button>)}
     </div>
     <div class="atlas-status">
       <output aria-live="polite"></output>
@@ -76,6 +80,8 @@ if (pins.some(p=>!groups.has(p.group))) throw new Error('Missing map filter');
           {ja?'地点はコミュニティ報告を含み、出現は進行度や時間帯で変わります。地名は最寄りの町を示します。通常のATMと牽引可能なATMの報告には重複があります。':'Locations include community reports. Spawns may vary with progress and time. Labels use the nearest listed town. ATM and towable ATM reports may overlap.'}</p>
         <p>{ja?'水中の発見物のみ全33件を基準に集計し、ほかは掲載地点数を表示します。':'Only underwater discoveries use a total of 33. Other counts refer to listed locations.'}
           <a href={`/${lang}/collectibles/collectibles-intro/`}>{ja?'収集ガイド':'Collectibles guide'}</a></p>
+        <p><strong>{ja?'金庫の番号と金額':'Safe codes and payouts'}</strong>
+          {ja?'銀行や店舗の番号は変わるため、現地のメモや店員から確認してください。固定番号と金額は攻略情報とプレイヤーの報告に基づきます。金額は金庫内の現金の報告例で、実際の入手額は変わる場合があります。':'Bank and shop codes can change. Check notes and staff on site. Fixed codes and cash amounts come from guides and player reports. Actual cash may vary.'}</p>
         <p>{ja?'地図データから地点を抜粋・分類し、地形と道路を簡略化して描画しています。':'Locations are selected, categorized and localized. Roads and coastlines are simplified and restyled.'}</p>
       </div>
     </details>

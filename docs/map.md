@@ -72,6 +72,15 @@
 
 2026年12月20日の店舗追加後は37カテゴリ、3,612地点です。依頼専用の Vehicle request と版限定のフラグが付いたものは除外しました。施設や車両は同じ名前で複数の場所に出現します。地点数をゲーム内の収集対象の総数として紹介しません。収集率は総数・対象を照合した水中の発見物33件だけに表示します。チェックはプレイヤーの自己申告で、ゲーム全体の達成度とは別に扱います。
 
+## 金庫と銀行の登録
+
+金庫は [safeInfo.json](../src/data/map/safeInfo.json) に既存の地点IDで追記します。Open GTA 6 Map の説明から番号と現金報告を抽出し、日英の手がかりを要約しています。更新時は地点名・座標・建物内の位置を照合してください。番号は先頭の0を残すため文字列で登録します。情報がない項目は省略します。
+
+- `fixed` は複数資料が一致する固定番号1件、`reported` は固定か不明な報告例です。`variable` は毎回現地確認が必要で、過去の番号は折りたたみます。店舗で番号の要否が未確認なら `onsite` を使います。
+- `free` は番号不要、`clue` は手がかりあり、`required` は番号が必要で値は不明、`unknown` は番号の情報なしです。`note` は日本語と英語の順で同じ内容を記載します。Evergreen Cabin の7304は事前撮影が必要な2階の扉用で、金庫の固定番号には含めません。
+- `cash` は金庫単体の現金報告額（ドル整数）です。範囲報告は下限を `cash`、上限を `cashMax` に入れます。高額の条件は下限が1,000ドル以上で、近い順以外は上限の降順です。宝石の換金額や建物全体の合計は除外します。銀行の強盗全体の見込み額は取り込み時に [bankTake.json](../src/data/map/bankTake.json) へ別に保存します。
+- 記事では [高額金庫](https://gta6labo.com/ja/map/?group=safe&safe=high) や [固定番号](https://gta6labo.com/ja/map/?group=safe&safe=fixed) のURLを使えます。英語版は先頭を /en/ に変更します。掲載前に[日本語のランキング記事](../src/content/ja/best-safes-ranking.md) と [英語版](../src/content/en/best-safes-ranking.md) と照合してください。照合用の資料は [固定番号と変動の区別](https://www.gta6choices.com/questions/safe-codes)、[地点別コード](https://www.gta6heists.com/robberies/safe-codes)、[小屋の条件](https://www.videogameschronicle.com/guide/how-to-open-the-evergreen-cabin-and-get-the-tallaloko-knife-in-gta-6/) です。
+
 ## 更新手順
 
 1. [取り込みスクリプト](../scripts/import-map.mjs) の revision の GitHub 版から `public/data/` にある locations.json、land.json、roads.json を作業用の同じディレクトリに保存します。普段のビルドは外部サイトへの接続不要です。

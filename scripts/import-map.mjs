@@ -30,11 +30,19 @@ for (const section of sections) for (const [key,,, ...types] of section.items) {
   }
 }
 const pins = [];
-for (const {id,kind,name,type,x,y,edition} of locations) {
+const bankTake = {};
+for (const {id,kind,name,type,x,y,edition,description} of locations) {
   const group = kinds.has(kind) ? kind : categories.get(type);
   if (!group || edition || type==='Vehicle request') continue;
   assert(valid(x) && valid(y) && name.trim() && /^[a-z0-9-]+$/.test(id),id);
   pins.push({id,group,x,y,name,type});
+  if (group==='bank') {
+    const amount=description?.match(/Take value: \$([\d,]+) - \$([\d,]+)/);
+    if (!amount) continue;
+    const [min,max]=amount.slice(1).map(v=>Number(v.replaceAll(',','')));
+    assert(min>0 && max>=min,id);
+    bankTake[id]={min,max,vault:description.includes('Robbery: Vault')};
+  }
 }
 assert.equal(new Set(pins.map(p=>p.id)).size,pins.length);
 const dive = pins.filter(p=>p.group==='underwater');
@@ -63,4 +71,5 @@ for(const {geometry,properties} of read('roads').features) {
 }
 writeFileSync('src/data/map/terrain.bin',Buffer.concat(shapes));
 writeFileSync('src/data/map/points.json',JSON.stringify({revision,towns,pins}));
+writeFileSync('src/data/map/bankTake.json',JSON.stringify(bankTake,null,2)+'\n');
 console.log('Map points',pins.length,Object.entries(Object.groupBy(pins,p=>p.group)).map(([k,v])=>[k,v.length]));
