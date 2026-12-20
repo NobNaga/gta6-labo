@@ -14,7 +14,7 @@ export function parsePost(text) {
 // Triage editorial effort without changing the published text. Count the visible
 // label of a Markdown link, not its URL. Keep fenced examples out of the totals.
 const inline=tokens=>tokens.map(t=>t.type==='image'||t.type==='html'?'':t.tokens?inline(t.tokens):t.text??'').join('').trim();
-const length=s=>Array.from(s).length;
+const length=s=>Array.from(s.replace(/:(?:ps5|xbox)\[([^\]\n]+)\]/gi,'$1')).length;
 export function readability(body,lang) {
   const ja=lang==='ja';
   const blocks=marked.lexer(body).filter(t=>t.type!=='space');

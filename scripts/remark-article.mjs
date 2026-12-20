@@ -2,6 +2,28 @@
 // intact for no-JS reading, full-text search and the shared controls reference.
 const columnCounts = {quick:[3],facts:[2],codes:[2,3],ranking:[],compare:[],controls:[],normal:[]};
 
+// Keep button names in the rendered Markdown for no-JS readers and indexing.
+function annotateInputs(node) {
+  if (!node.children || ['heading','link','linkReference','image','definition'].includes(node.type)) return;
+  node.children=node.children.flatMap(child=>{
+    if (child.type!=='text') {
+      annotateInputs(child);
+      return child;
+    }
+    const parts=[];
+    let from=0;
+    for (const match of child.value.matchAll(/:(ps5|xbox)\[([^\]\n]+)\]/gi)) {
+      if (match.index>from) parts.push({type:'text',value:child.value.slice(from,match.index)});
+      parts.push({type:'emphasis',data:{hName:'span',hProperties:{'data-pad-input':match[1].toLowerCase()}},
+        children:[{type:'text',value:match[2]}]});
+      from=match.index+match[0].length;
+    }
+    if (!from) return child;
+    if (from<child.value.length) parts.push({type:'text',value:child.value.slice(from)});
+    return parts;
+  });
+}
+
 export default function remarkArticle() {
   return (tree,file)=>{
     const blocks=tree.children;
@@ -31,5 +53,6 @@ export default function remarkArticle() {
       table.data={hProperties:{'data-table-style':key}};
       blocks.splice(i,1);
     }
+    annotateInputs(tree);
   };
 }

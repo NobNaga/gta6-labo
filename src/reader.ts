@@ -42,11 +42,15 @@ export function setupReader() {
   window.addEventListener('pageshow', () => setSize(read('readerSize')[0]));
 
   let matches: HTMLElement[] = [];
+  // Search one continuous string even when a run contains several button icons.
+  const matchedInputs = new Map<Element,Node[]>();
   let current = 0;
   function clear() {
     const parents = new Set(matches.map(mark => mark.parentNode));
     for (const mark of matches) mark.replaceWith(...mark.childNodes);
     parents.forEach(parent => parent?.normalize());
+    for (const [run,icons] of matchedInputs) run.replaceChildren(...icons);
+    matchedInputs.clear();
     matches = [];
     current = 0;
     counter.textContent = '';
@@ -66,6 +70,12 @@ export function setupReader() {
     clear();
     const term = field.value.trim();
     if (!term || !find.open) return;
+    for (const run of prose.querySelectorAll('.pad-run')) {
+      const text=run.textContent??'';
+      if (!text.toLowerCase().includes(term.toLowerCase())) continue;
+      matchedInputs.set(run, Array.from(run.childNodes));
+      run.textContent=text;
+    }
     const walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT);
     const nodes: Text[] = [];
     while (walker.nextNode()) {

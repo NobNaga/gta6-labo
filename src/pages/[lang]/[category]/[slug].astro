@@ -4,6 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import GuideList from '../../../components/GuideList.astro';
 import Icon from '../../../components/Icon.astro';
 import Platform from '../../../components/Platform.astro';
+import '../../../styles/padKeys.css';
 import ArticleBody from '../../../components/ArticleBody.astro';
 import ReaderTools from '../../../components/ReaderTools.astro';
 import '../../../styles/article.css';
@@ -150,6 +151,8 @@ const tocTitle = ja ? '目次' : 'On this page';
 <script>
   import { setupTables } from '../../../tables';
   import { prepareArticleTables } from '../../../articleTables';
+  import { setupPadKeys } from '../../../padKeys';
+  setupPadKeys();
   prepareArticleTables();
   setupTables('.prose table');
 </script>

@@ -68,7 +68,17 @@ export function setupTables(selector: string) {
       expanded = !expanded;
       update();
     });
-    const observer=new ResizeObserver(update);
+    // Reflowing button combinations can change both the table and its scroll
+    // limit. Write the new limit outside the observer's delivery cycle.
+    let pending = false;
+    const observer=new ResizeObserver(() => {
+      if (pending) return;
+      pending=true;
+      requestAnimationFrame(() => {
+        pending=false;
+        update();
+      });
+    });
     observer.observe(table);
     if(article) observer.observe(wrap);
     if (scrollHint) window.addEventListener('resize', update);

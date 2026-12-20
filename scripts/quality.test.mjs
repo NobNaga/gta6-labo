@@ -5,6 +5,28 @@ import { variants } from './image-tools.mjs';
 import { ageDays, parsePost, inspectPair, catalogGaps, safeGaps, readability } from './quality.mjs';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import remarkArticle from './remark-article.mjs';
+import { padInputs } from '../src/padKeys.ts';
+
+test('platform inputs preserve localized directions, case, combinations and prose',()=>{
+  const keys=(text,device)=>[...padInputs(text,device)].map(m=>m.key);
+  assert.deepEqual(keys('△○×□ L1/R1 L2＋R2 L3＋R3','ps5'),
+    ['Triangle','Circle','Cross','Square','L1','R1','L2','R2','L3','R3']);
+  assert.deepEqual(keys('十字キー右長押し＋Y→LB/RB LT+RT A B X LS RS','xbox'),
+    ['Pad','Y','LB','RB','LT','RT','A','B','X','LS','RS']);
+  assert.deepEqual([...padInputs('D-pad Up / Down、十字キー左右、十字キー左','ps5')].map(m=>m.arrow),['↕','↔','←']);
+  assert.deepEqual(keys('A car on Xbox, ABC, R1, L2','xbox'),[]);
+  assert.deepEqual(keys('Hold R1 until the circle fills. L20 RB','ps5'),['R1']);
+});
+
+test('explicit inline inputs retain button text, leave code and links alone', async()=>{
+  const parser=await createMarkdownProcessor({remarkPlugins:[remarkArticle]});
+  const {code}=await parser.render('**:ps5[L2＋△]** と :xbox[Y]。A。[:ps5[□]](/ja/) `:xbox[B]`');
+  assert.match(code,/<strong><span data-pad-input="ps5">L2＋△<\/span><\/strong>/);
+  assert.match(code,/<span data-pad-input="xbox">Y<\/span>。A。/);
+  assert.match(code,/<a href="\/ja\/">:ps5\[□\]<\/a>/);
+  assert.match(code,/<code>:xbox\[B\]<\/code>/);
+  assert.deepEqual(readability('文'.repeat(147)+':ps5[△]','ja').flags,[]);
+});
 
 test('Markdown annotations preserve the visible text, full table and links',async()=>{
   const parser=await createMarkdownProcessor({remarkPlugins:[remarkArticle]});
