@@ -53,21 +53,9 @@ The first clue is at the BURG research facility on the seabed.
 
 The second clue is at the Popper's convenience store in Watson Bay. The PC is in the back office.
 
-```text
-[Popper's convenience store - floor plan]
+![Floor plan of Popper's convenience store (schematic diagram)](/assets/fig-poppers-floorplan.webp)
 
-  Entrance
-     |
-     v
- +-------------+
- |  Sales floor |  shelves, register
- +------+------+
-        | staff-only door
- +------+------+
- |  Back office |
- |  PC on desk  | <- photograph Fielding's email here
- +-------------+
-```
+*This floor plan is a schematic diagram. The actual store layout may differ slightly.*
 
 - Enter the store and go through the staff-only door at the back of the sales floor
 - On the desk PC, open Marcus Fielding's email (subject: "TALLALOKO CODE DECIPHERED????") and photograph it with your phone
@@ -77,20 +65,9 @@ The second clue is at the Popper's convenience store in Watson Bay. The PC is in
 
 With both emails photographed, head to the cabin.
 
-```text
-[Evergreen Cabin - floor plan]
+![Floor plan of the Evergreen Cabin (schematic diagram)](/assets/fig-cabin-floorplan.webp)
 
- 2F +------------------------+
-    | Keypad door -> ritual room |
-    | Lockbox (jewelry)          |
-    | Tallaloko Knife            |
-    +-----------+------------+
-                | stairs
- 1F +-----------+------------+
-    | Entrance -> living room   |
-    | Shelf by the TV (card)    |
-    +---------------------------+
-```
+*This floor plan is a schematic diagram. The actual cabin layout may differ slightly.*
 
 The flow looks like this:
 
