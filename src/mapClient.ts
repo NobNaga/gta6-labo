@@ -2,9 +2,10 @@ import * as L from 'leaflet';
 import type { pins } from './mapData';
 import { addTerrain } from './mapTerrain';
 import { japaneseLabel } from './mapLabels';
-import { read, toggleItem } from './storage';
+import { read, toggleItem, write } from './storage';
 import { bearing, bindPosition, savedPosition, savePosition } from './mapPosition';
 import { matchesSafe, safeName, safeReadout, safeTag } from './mapSafes';
+import { routes } from './mapRoutes';
 
 type Pin = typeof pins[number];
 const coords = (p:{x:number;y:number}):L.LatLngTuple => [-p.y,p.x];
@@ -112,11 +113,20 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
   let origin=savedPosition(), picking=false;
   let mode:'near'|'bounds'|'all'=origin?'near':'bounds';
   const group=params.get('group') ?? 'all';
+  const choices=Array.from(root.querySelectorAll<HTMLInputElement>('.atlas-options-panel input'));
+  const plans=preview?[]:routes(pins,ja);
+  const activePlan=()=>plans.find(r=>'route-'+r.id===select?.value);
+  let custom=choices.map(c=>c.value).filter(k=>params.get('groups')?.split(',').includes(k));
+  let stars=new Set(read('map:stars'));
+  const routeBar=get('.atlas-route');
+  const checkId=(p:Pin)=>activePlan()?.id==='evergreen'?'evergreen-'+p.id:p.id;
   const safeFilters=get('.atlas-safe-filters');
   const safeButtons=Array.from(root.querySelectorAll<HTMLButtonElement>('[data-safe]'));
   let safeFilter=group==='safe' && safeButtons.some(b=>b.dataset.safe===params.get('safe'))?params.get('safe')!:'';
   if(!preview) {
     select.value=options.has(group) ? group : 'all';
+    if(group==='custom'&&!custom.length) select.value='all';
+    if(activePlan()) mode='all';
     search.value=params.get('q') ?? '';
   }
   let item=params.get('item') ?? '';
@@ -141,7 +151,7 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
   const labels=L.layerGroup().addTo(map);
   const marks=L.layerGroup().addTo(map);
   const guides=L.layerGroup().addTo(map);
-  const isNear=()=>mode==='near' && !!origin;
+  const isNear=()=>mode==='near' && !!origin && !activePlan();
   const distance=(p:Pin)=>origin?Math.hypot(p.x-origin.lng,p.y+origin.lat):0;
   const orderedNear=()=>filtered.slice().sort((a,b)=>distance(a)-distance(b));
   const townName=(i:number)=>ja ? jpTowns[towns[i].name] ?? towns[i].name : towns[i].name;
@@ -170,7 +180,7 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     }
     const url=new URL(location.href);
     for(const [k,v] of Object.entries({group:select.value==='all'?'':select.value,q:item?'':search.value,item,
-      remaining:remaining?'1':'',pin:selected?.id ?? '',safe:safeFilter})) {
+      remaining:remaining?'1':'',pin:selected?.id ?? '',safe:safeFilter,groups:select.value==='custom'?custom.join(','):''})) {
       if(v) url.searchParams.set(k,v);
       else url.searchParams.delete(k);
     }
@@ -204,6 +214,7 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     savePosition(point);positionUI();
     if(preview) root.dispatchEvent(new CustomEvent('map-position',{bubbles:true}));
     if(!preview&&select.value==='all'&&!search.value.trim()) select.value='shops';
+    if(activePlan()) mode='all';
     filter(true);
     if(preview) focusPin(orderedNear()[0]);
   }
@@ -215,6 +226,8 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
   }
   function drawGuides(){
     guides.clearLayers();
+    const plan=activePlan();
+    if(plan && filtered.length>1) L.polyline(filtered.map(coords),{color:'#ffcf68',weight:2,dashArray:'5 6',interactive:false}).addTo(guides);
     if(!origin) return;
     if(isNear()&&selected) {
       const points=[origin,L.latLng(coords(selected))];
@@ -230,15 +243,15 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     detail.replaceChildren();
   }
   function action(p:Pin,compact=false) {
-    const done=checked.has(p.id);
+    const done=checked.has(checkId(p));
     const label=done?t('チェック済み','Checked'):t('チェックする','Check off');
     const button=element('button','atlas-check',compact?(done?'✓':''):(done?'✓ ':'')+label);
     button.setAttribute('aria-pressed',String(done));
     button.setAttribute('aria-label',compact ? name(p)+t('のチェック',' check') : label+' '+name(p));
     button.onclick=()=>{
-      toggleItem(key,p.id);
+      toggleItem(key,checkId(p));
       checked=new Set(read(key));
-      if(remaining && checked.has(p.id)) hideDetail();
+      if(remaining && checked.has(checkId(p))) hideDetail();
       filter(false);
       if(selected===p) showDetail(p);
       else if(!panel.hidden && !selected) hideDetail();
@@ -247,10 +260,30 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
   }
   function showDetail(p:Pin) {
     const heading=element('strong','',name(p));
+    const plan=activePlan();
+    if(plan) heading.textContent=(plan.pins.indexOf(p)+1)+'. '+(plan.labels?.get(p.id)??name(p));
     const note=element('small','',options.get(p.group)+' · '+nearby(p));
     if(isNear()) note.prepend(element('b','atlas-direction',bearing(origin!,p,ja)+'  '));
     const actions=element('div','atlas-actions');
     actions.append(action(p));
+    const star=element('button','atlas-star',stars.has(p.id)?'★':'☆');
+    star.setAttribute('aria-label',t('地点を保存','Save place'));
+    star.setAttribute('aria-pressed',String(stars.has(p.id)));
+    star.onclick=()=>{
+      toggleItem('map:stars',p.id);
+      stars=new Set(read('map:stars'));
+      if(select?.value==='stars'&&!stars.has(p.id)) hideDetail();
+      filter(false);
+      if(selected===p) showDetail(p);
+    };
+    const share=element('button','atlas-copy',t('リンク','Copy link'));
+    share.onclick=async()=>{
+      const link=new URL((ja?'/ja/':'/en/')+'map/',location.origin);
+      link.search=new URLSearchParams({group:plan?'route-'+plan.id:p.group,pin:p.id}).toString();
+      try { await navigator.clipboard.writeText(link.href); share.textContent=t('コピー済み','Copied'); }
+      catch { window.prompt(t('リンクをコピー','Copy link'),link.href); }
+    };
+    actions.append(star,share);
     if(p.item) {
       const link=element('a','',t('図鑑で見る','Catalog')+' →');
       link.href=deepLink(p); actions.append(link);
@@ -258,7 +291,7 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     detail.replaceChildren(note,heading);
     if(p.group==='safe'||p.bank) detail.append(safeReadout(p,ja));
     else if (name(p)!==p.name && !['atm','charge'].includes(p.group)) detail.append(element('small','',p.name));
-    if(['store','liquor','loan','gas'].includes(p.group)) {
+    if(!plan && ['store','liquor','loan','gas'].includes(p.group)) {
       detail.append(element('small','',t('暗証番号が必要な店舗金庫は毎回、現地のメモや店員から確認。','If a shop safe needs a code, check notes or ask staff each time.')));
     }
     detail.append(actions);
@@ -299,7 +332,9 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     const target=element('button','atlas-target');
     const sub=element('small','',options.get(p.group)+' · '+nearby(p));
     if(isNear()) sub.prepend(element('b','atlas-direction',bearing(origin!,p,ja)+'  '));
-    target.append(symbol(p),element('strong','',(rank?rank+'. ':'')+name(p)),sub);
+    const plan=activePlan();
+    if(plan) rank=plan.pins.indexOf(p)+1;
+    target.append(symbol(p),element('strong','',(stars.has(p.id)?'★ ':'')+(rank?rank+'. ':'')+(plan?.labels?.get(p.id)??name(p))),sub);
     if(p.group==='safe'||p.bank) target.append(safeReadout(p,ja,true));
     if(p===selected) target.setAttribute('aria-current','true');
     target.onclick=()=>focusPin(p,true);
@@ -318,7 +353,7 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
       b.setAttribute('aria-pressed',String(mode===b.dataset.list));
     }
     list.replaceChildren(...ordered.slice(0,limit).map((p,i)=>pinRow(p,isNear()?i+1:undefined)));
-    if(!visible.length) list.append(element('p','',filtered.length?t('この範囲に地点がありません。「全域」で表示できます。','No points here. Use Fit map.'):t('条件に合う地点がありません。','No matches.')));
+    if(!visible.length) list.append(element('p','',select.value==='stars'&&!stars.size?t('地点を開いて☆を押すと、ここに保存できます。','Open a place and tap ☆ to save it.'):filtered.length?t('この範囲に地点がありません。「全域」で表示できます。','No points here. Use Fit map.'):t('条件に合う地点がありません。','No matches.')));
     if(visible.length>limit) {
       const more=element('button','atlas-more',t('さらに表示','Show more')+' · '+limit+'/'+visible.length);
       more.onclick=()=>{limit+=30;renderList();};
@@ -339,12 +374,14 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
   }
   function marker(group:Pin[],where:L.LatLngExpression){
     const p=group[0],single=group.length===1;
-    const done=group.every(v=>checked.has(v.id));
+    const done=group.every(v=>checked.has(checkId(v)));
     const uniform=group.every(v=>symbolKey(v)===symbolKey(p));
     const pin=element('span','atlas-dot'+(single?'':' bundle')+(done?' checked':'')+(selected===p?' current':''));
     if(uniform) pin.append(symbol(p));
     else pin.classList.add('mixed');
     if(!single) pin.append(element('span','atlas-count',String(group.length)));
+    else if(activePlan()) pin.append(element('span','atlas-step',String(activePlan()!.pins.indexOf(p)+1)));
+    else if(stars.has(p.id)) pin.append(element('span','atlas-step','★'));
     const tag=single && p.group==='safe' ? safeTag(p,ja,safeFilter):'';
     if(tag && selected!==p){
       const cls=tag.startsWith('$')?'money':p.safe?.mode==='fixed'?'code':'hint';
@@ -423,11 +460,26 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     safeFilters.hidden=group!=='safe';
     for(const b of safeButtons) b.setAttribute('aria-pressed',String(b.dataset.safe===safeFilter));
     const terms=search.value.trim().split(/\s+/).map(fold).filter(Boolean);
-    const scope=pins.filter(p=>(group==='all'||p.group===group||(group==='shops'&&shops.has(p.group)))&&matchesSafe(p,safeFilter));
-    const count=scope.filter(p=>checked.has(p.id)).length;
-    filtered=scope.filter(p=>(!remaining||!checked.has(p.id))&&(item?p.item===item:terms.every(term=>index.get(p)!.includes(term))));
+    const plan=activePlan();
+    const scope=plan?.pins??pins.filter(p=>(group==='all'||p.group===group||(group==='shops'&&shops.has(p.group))
+      ||(group==='custom'&&custom.includes(p.group))||(group==='stars'&&stars.has(p.id)))&&matchesSafe(p,safeFilter));
+    const count=scope.filter(p=>checked.has(checkId(p))).length;
+    filtered=scope.filter(p=>(!remaining||!checked.has(checkId(p)))&&(item?p.item===item:terms.every(term=>index.get(p)!.includes(term))));
+    get('.atlas-switch').hidden=!!plan;
+    routeBar.hidden=!plan;
+    get('.atlas-status').hidden=!!plan;
+    const customOption=select.querySelector<HTMLOptionElement>('[value=custom]')!;
+    customOption.text=group==='custom'?custom.map(k=>options.get(k)).join(' + '):options.get('custom')!;
+    if(plan){
+      mode='all';
+      const next=filtered.find(p=>!checked.has(checkId(p)));
+      const button=routeBar.querySelector('button')!;
+      button.hidden=!next;
+      if(next)button.onclick=()=>focusPin(next,true);
+      routeBar.querySelector('span')!.textContent=count+'/'+scope.length+' · '+(count===scope.length?t('完了','Complete'):t('直線での目安','Direct lines'));
+    }
     hide.setAttribute('aria-pressed',String(remaining));
-    hide.textContent=group==='shops'||shops.has(group)?t('未チェック','Unchecked'):t('未収集のみ','Remaining');
+    hide.textContent=plan||group==='shops'||shops.has(group)?t('未チェック','Unchecked'):t('未収集のみ','Remaining');
     for(const b of root.querySelectorAll<HTMLButtonElement>('[data-preset]')){
       b.setAttribute('aria-pressed',String(group===b.dataset.preset));
     }
@@ -447,17 +499,45 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
       safeFilter=b.dataset.safe??'';
       filter(true);
     };
-    select.onchange=()=>{item='';search.value='';filter(true);};
+    const dialog=get<HTMLDialogElement>('.atlas-options-panel');
+    const apply=get<HTMLButtonElement>('[data-apply]');
+    const values=()=>choices.filter(c=>c.checked).map(c=>c.value);
+    const refreshApply=()=>{
+      const n=values().length;
+      apply.disabled=!n;
+      apply.textContent=t('地図に表示','Show on map')+' ('+n+')';
+    };
+    const openOptions=()=>{
+      for(const c of choices)c.checked=select.value==='custom'?custom.includes(c.value):select.value===c.value;
+      refreshApply();dialog.showModal();get('.atlas-modal-body').scrollTop=0;
+    };
+    const choose=(value:string)=>{
+      select.value=value;item='';search.value='';remaining=false;mode=origin?'near':'bounds';
+      if(activePlan()) mode='all';
+      filter(true);
+    };
+    get('.atlas-options').onclick=openOptions;
+    get('.atlas-exit').onclick=()=>choose('all');
+    get('[data-cancel]').onclick=()=>dialog.close();
+    dialog.onchange=refreshApply;
+    get('[data-clear]').onclick=()=>{for(const c of choices)c.checked=false;refreshApply();};
+    apply.onclick=()=>{custom=values();dialog.close();choose(custom.length===1?custom[0]:'custom');};
+    for(const b of root.querySelectorAll<HTMLButtonElement>('[data-plan]'))b.onclick=()=>{dialog.close();choose('route-'+b.dataset.plan);};
+    select.onchange=()=>{
+      if(select.value==='custom'){
+        const old=new URL(location.href).searchParams.get('group')??'all';
+        select.value=options.has(old)?old:'all';openOptions();return;
+      }
+      choose(select.value);
+    };
     for(const b of root.querySelectorAll<HTMLButtonElement>('[data-preset]')){
       b.onclick=()=>{
-        select.value=b.dataset.preset!;
-        if(origin) mode='near';
-        item='';search.value='';filter(true);
+        choose(b.dataset.preset!);
       };
     }
     search.oninput=()=>{item='';filter(true);};
     hide.onclick=()=>{remaining=!remaining;filter(true);};
-    reset.onclick=()=>{select.value='all';item='';search.value='';remaining=false;filter(true);};
+    reset.onclick=()=>choose('all');
   }
   get('.atlas-fit').onclick=()=>{hideDetail();sync();fit(filtered);draw();};
   function close(){picking=false;positionUI();hideDetail();sync();draw();}
@@ -491,19 +571,33 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
   window.addEventListener('storage',e=>{
     if(e.key===null || e.key==='gta6labo:map:position') {
       origin=savedPosition();mode=origin?'near':'bounds';picking=false;positionUI();
-    } else if(e.key!=='gta6labo:map:checked') return;
+    } else if(e.key!=='gta6labo:map:checked' && e.key!=='gta6labo:map:stars') return;
+    stars=new Set(read('map:stars'));
     checked=new Set(read(key));hideDetail();filter(e.key!=='gta6labo:map:checked');
   });
   positionUI();
   filter(!!(preview || origin || item || search.value || select.value!=='all' || remaining));
   if (initial && filtered.includes(initial)) focusPin(initial);
+  if(!preview) {
+    const [lat,lng,z]=read('map:view').map(Number);
+    if(!origin&&!params.size && lat>=-1024&&lat<=0&&lng>=0&&lng<=1024&&z>=-1&&z<=8)
+      map.setView([lat,lng],z,{animate:false});
+    const remember=()=>{
+      const center=map.getCenter();
+      if(!picking&&!selected) write('map:view',[String(center.lat),String(center.lng),String(map.getZoom())]);
+    };
+    map.on('dragend',remember);
+    map.on('zoomend',()=>{if(!selected&&select.value==='all'&&!search.value&&!origin) remember();});
+    window.addEventListener('pageshow',e=>{if(e.persisted)refresh();});
+  }
   function refresh(){
     map.invalidateSize({pan:false});
+    stars=new Set(read('map:stars'));
     checked=new Set(read(key));
     origin=savedPosition();
     mode=origin?'near':'bounds';
     picking=false;positionUI();filter(true);
-    if(initial) focusPin(initial);
+    if(initial&&filtered.includes(initial)) focusPin(initial);
   }
   if(preview) document.addEventListener('map-position',e=>{
     if(e.target!==root && root.offsetWidth) refresh();

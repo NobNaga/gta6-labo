@@ -67,6 +67,8 @@ Two cautions. First, at Evergreen Cabin, reports say **the code will not work un
 
 ::map[Safe locations and combinations]{group="safe"}
 
+[Follow the cash run route](/en/map/?group=route-cash)
+
 [Safes with $1,000 or more reported](/en/map/?group=safe&safe=high) · [Safes with fixed codes](/en/map/?group=safe&safe=fixed)
 
 ## Bank and store safe codes change every time

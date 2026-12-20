@@ -13,6 +13,9 @@ export function directory(posts:Guide[],lang:Lang) {
   const add=(type:string,title:string,path:string,keywords='')=>rows.push([type,title,path,keywords]);
   const labels=new Map(categories.flatMap(s=>s.items.map(([id,j,e])=>[id,ja?j:e] as const)));
   const map=ja?'マップ':'Map';
+  add(map,ja?'小屋の宝石を巡る5地点':'Evergreen Cabin route','map/?group=route-evergreen','Evergreen Cabin エバーグリーン 攻略ルート 宝石');
+  add(map,ja?'高額金庫巡り':'Cash run route','map/?group=route-cash','金庫巡回 金策ルート safe route');
+  add(map,ja?'水中の発見物を巡る':'Dive site route','map/?group=route-dive','水中 収集 ルート underwater');
   const shortcut=(label:string,params:string,more:string)=>add(map,label,'map/?'+params,more);
   shortcut(ja?'高額金庫（$1,000以上）':'Safes with $1,000+', 'group=safe&safe=high','高額金庫 おすすめ金庫 金策 high value safes');
   shortcut(ja?'固定番号の金庫':'Fixed safe codes','group=safe&safe=fixed','金庫コード 暗証番号 隠し金庫 safe code');

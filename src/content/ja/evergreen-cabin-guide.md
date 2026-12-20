@@ -30,6 +30,8 @@ spoiler: true
 
 ::map[Evergreen Cabinの金庫（タラロコ湖）]{pin="safe-079"}
 
+[メール撮影から宝石の売却まで、5地点を地図でチェック](/ja/map/?group=route-evergreen)
+
 ## 開けるための前提条件
 
 コードが効くようになるには、次の3つをすべて満たす必要があります。

@@ -67,6 +67,8 @@ spoiler: true
 
 ::map[金庫の場所と暗証番号]{group="safe"}
 
+[高額金庫を巡るルートを開く](/ja/map/?group=route-cash)
+
 [現金1,000ドル以上の報告がある金庫を見る](/ja/map/?group=safe&safe=high) ・ [固定番号の金庫を見る](/ja/map/?group=safe&safe=fixed)
 
 ## 銀行・店舗の金庫コードは毎回変わります

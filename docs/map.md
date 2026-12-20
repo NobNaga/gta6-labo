@@ -83,6 +83,10 @@
 
 ## 更新手順
 
+複数カテゴリは `?group=custom&groups=bank,safe,fence` の形式です。★は `?group=stars` で呼び出せます。★とチェックは別々にブラウザに保存し、お気に入り画面からバックアップできます。
+
+[ルート定義](../src/mapRoutes.ts) は日英共通です。小屋の手順は [Evergreen Cabin攻略](../src/content/ja/evergreen-cabin-guide.md) の場所と入手順を照合し、収集とは独立して記録します。高額金庫と水中発見物は通常のマップとチェックを共有します。点線は直線での目安です。ルートを追加するときは地点ID、記事へのリンク、[検索候補](../src/searchDirectory.ts) も確認します。
+
 1. [取り込みスクリプト](../scripts/import-map.mjs) の revision の GitHub 版から `public/data/` にある locations.json、land.json、roads.json を作業用の同じディレクトリに保存します。普段のビルドは外部サイトへの接続不要です。
 2. 新版に切り替える場合はライセンス、カテゴリ、IDの継続性、位置の変更、版・依頼条件を調べ、承認できるデータの revision と SHA-256 を更新します。既存IDが別の地点を指さないようにします。ID変更時はチェック状態を移行してください。
 3. リポジトリのルートから `node scripts/import-map.mjs <保存したディレクトリ>` を実行します。生成される [points.json](../src/data/map/points.json) と terrain.bin は対で更新します。地図は一辺1,024単位で、左上を原点として右・下が正です。

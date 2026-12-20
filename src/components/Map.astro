@@ -6,6 +6,7 @@ import sections from '../data/map/categories.json';
 import { guides, type Lang } from '../guides';
 import { guideIndex } from '../guideMaps';
 import MapSurface from './MapSurface.astro';
+import { routes } from '../mapRoutes';
 import 'leaflet/dist/leaflet.css';
 import '../styles/map.css';
 interface Props { lang: Lang }
@@ -16,6 +17,7 @@ const title = ja ? '攻略マップ' : 'Interactive map';
 const description = ja ? 'GTA6の地図で現在地を指定し、近くの銀行・ATM・コンビニを検索。武器や車両の場所、収集物のチェックにも対応。' : 'Pick your position in GTA VI to find the closest banks, ATMs and shops. Search for weapons and vehicles or track collectibles.';
 const search = ja ? '店名・地名・車名・武器名で検索' : 'Shop, place, vehicle or weapon';
 const groups = new Set(sections.flatMap(s=>s.items.map(c=>c[0])));
+const plans=routes(pins,ja);
 if (pins.some(p=>!groups.has(p.group))) throw new Error('Missing map filter');
 ---
 <Base {lang} {title} {description} wide image="/assets/guide-default.webp">
@@ -29,6 +31,11 @@ if (pins.some(p=>!groups.has(p.group))) throw new Error('Missing map filter');
       <label><Icon name="search" size={19}/><input type="search" placeholder={search} aria-label={search} /></label>
       <select aria-label={ja?'カテゴリ':'Category'}>
         <option value="all">{ja?'すべてのカテゴリ':'All categories'}</option>
+        <option value="stars">{ja?'★ 保存した地点':'★ Saved places'}</option>
+        <option value="custom">{ja?'複数カテゴリを選択':'Choose categories'}</option>
+        <optgroup label={ja?'攻略ルート':'Routes'}>
+          {plans.map(r=><option value={'route-'+r.id}>{r.title} · {r.pins.length}</option>)}
+        </optgroup>
         <option value="shops">{ja?'店舗・施設すべて':'Shops & services'}</option>
         {sections.map(section=><optgroup label={ja?section.ja:section.en}>
           {section.items.map(([key,j,e])=><option data-place={section.places?'1':undefined} value={key}>{ja?j:e}</option>)}
@@ -42,9 +49,29 @@ if (pins.some(p=>!groups.has(p.group))) throw new Error('Missing map filter');
       </button>
       <button type="button" class="atlas-forget" hidden>{ja?'解除':'Clear pin'}</button>
       <div class="atlas-quick">
+        <button type="button" data-preset="stars" aria-label={ja?'保存した地点':'Saved places'}>★</button>
+        <button type="button" class="atlas-options">{ja?'複数・ルート':'Filters & routes'}</button>
         {[['bank','銀行','Banks'],['safe','金庫','Safes'],['atm','ATM','ATMs'],['store','コンビニ','Stores'],['gas','給油','Gas'],['ammo','武器店','Gun stores'],['repair','修理','Repair'],['shops','店舗・施設','All shops']].map(([key,j,e])=>
           <button type="button" data-preset={key} aria-pressed="false">{ja?j:e}</button>)}
       </div>
+    </div>
+    <dialog class="atlas-options-panel" aria-labelledby="atlas-options-title">
+      <div class="atlas-modal-top"><strong id="atlas-options-title">{ja?'攻略ルート':'Routes'}</strong>
+        <button type="button" data-cancel aria-label={ja?'閉じる':'Close'}><Icon name="close"/></button></div>
+      <div class="atlas-modal-body">
+        {plans.map(r=><button type="button" data-plan={r.id}>{r.title}<span>{r.pins.length} {ja?'地点':'stops'} ›</span></button>)}
+        <h2>{ja?'複数カテゴリを表示':'Show categories together'}</h2>
+        {sections.map(s=><fieldset><legend>{ja?s.ja:s.en}</legend><div>{s.items.map(([key,j,e])=>
+          <label><input type="checkbox" value={key}/>{ja?j:e}</label>)}</div></fieldset>)}
+      </div>
+      <div class="atlas-modal-actions">
+        <button type="button" data-clear>{ja?'選択解除':'Clear'}</button>
+        <button type="button" data-apply>{ja?'地図に表示':'Show on map'}</button>
+      </div>
+    </dialog>
+    <div class="atlas-route" hidden>
+      <span role="status"></span><button type="button">{ja?'次の地点へ':'Next stop'}</button>
+      <button type="button" class="atlas-exit">{ja?'終了':'Exit'}</button>
     </div>
     <div class="atlas-safe-filters" role="group" aria-label={ja?'金庫の絞り込み':'Safe filters'} hidden>
       {[['','すべて','All'],['fixed','固定番号','Fixed codes'],['high','$1,000以上','$1,000+'],['cash','金額あり','Cash reports'],['free','番号不要','No code'],['variable','現地確認','Variable']].map(([key,j,e])=>
@@ -70,6 +97,8 @@ if (pins.some(p=>!groups.has(p.group))) throw new Error('Missing map filter');
     <details class="atlas-guide">
       <summary>{ja?'マップの使い方・注意点':'Map help and notes'}<Icon name="next" size={17}/></summary>
       <div>
+        <p><strong>{ja?'ルートと★保存':'Routes and stars'}</strong>
+          {ja?'地点の★で行き先を保存。「複数・ルート」でカテゴリを組み合わせるか、番号順に巡るルートを選べます。点線は地点を直線で結んだ目安です。小屋の手順は収集物と別に記録します。':'Star places to save them. Use Filters & routes to combine categories or visit numbered stops. Lines connect stops directly. Cabin tasks are tracked separately from collectibles.'}</p>
         <p><strong>{ja?'場所を探す':'Find a place'}</strong>
           {ja?'数字をタップすると拡大します。ピンや一覧の名前を選ぶと詳細が開きます。':'Tap a number to zoom in. Select a pin or list entry for details.'}</p>
         <p><strong>{ja?'近い順に並べる':'Find nearby places'}</strong>

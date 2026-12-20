@@ -37,6 +37,8 @@ Counts vary slightly between guides and may shift with updates, so treat these n
 
 ::map[Underwater discoveries]{group="underwater"}
 
+[Visit the 33 dive sites in sequence](/en/map/?group=route-dive)
+
 ## When it does not work
 
 - If you cannot find your progress, open the pause menu, then Map, then Progress and the Collections sections. Each type shows how many you still need.

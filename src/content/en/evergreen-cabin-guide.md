@@ -30,6 +30,8 @@ It is one of the richest hidden safes in the game, which is why it leads the bon
 
 ::map[The Evergreen Cabin safe (Lake Tallaloko)]{pin="safe-079"}
 
+[Track the five stops from photographing emails to selling the jewelry](/en/map/?group=route-evergreen)
+
 ## The prerequisites
 
 All three conditions must be met before the code works:
