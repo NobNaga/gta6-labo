@@ -49,3 +49,5 @@ Even after the stars fade, traits the police memorized can remain as Heat marks 
 - CCTV mark: destroy the recording
 
 All marks fade with time. You can review your record under Progress, Status, then Wanted & Heat in the menu.
+
+::map[Find Pay 'n' Spray]{group="spray"}

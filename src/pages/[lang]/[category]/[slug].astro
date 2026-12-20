@@ -100,7 +100,7 @@ const tocTitle = ja ? '目次' : 'On this page';
         </aside>
         <div class="prose">
           {controls && <Platform {lang} />}
-          <ArticleBody {toc} {tocTitle} {basic} image={data.image}><Content /></ArticleBody>
+          <ArticleBody {lang} {toc} {tocTitle} {basic} image={data.image}><Content /></ArticleBody>
           {data.sources.length > 0 && <div class="sources">
             <strong>{ja ? '出典' : 'Sources'}</strong>
             <ul>{data.sources.map(s => <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>)}</ul>

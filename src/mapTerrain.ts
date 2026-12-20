@@ -24,10 +24,14 @@ function decode(data:ArrayBuffer) {
 }
 
 // Draw local vectors in the same 1024 x 1024 space as the pins. No tile server.
-export async function addTerrain(map:L.Map) {
+let cached:Promise<Line[]>|undefined;
+async function loadTerrain() {
   const response = await fetch(terrain);
   if (!response.ok) throw new Error('Terrain unavailable');
-  const lines = decode(await response.arrayBuffer());
+  return decode(await response.arrayBuffer());
+}
+export async function addTerrain(map:L.Map) {
+  const lines = await (cached ??= loadTerrain().catch(error=>{cached=undefined;throw error;}));
   class Terrain extends L.GridLayer {
     createTile(coords:L.Coords) {
       const canvas = document.createElement('canvas');

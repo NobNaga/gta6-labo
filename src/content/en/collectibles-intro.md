@@ -35,6 +35,8 @@ Counts vary slightly between guides and may shift with updates, so treat these n
 - **Save the underwater set for later.** The underwater discoveries are one of the few sets required in full. Wait until you have scuba gear and a metal detector from the relevant mission before committing to them.
 - **Do not panic about missables.** Everything the 100% checklist needs reportedly stays available in free roam after the story. Push the plot forward first if you prefer.
 
+::map[Underwater discoveries]{group="underwater"}
+
 ## When it does not work
 
 - If you cannot find your progress, open the pause menu, then Map, then Progress and the Collections sections. Each type shows how many you still need.

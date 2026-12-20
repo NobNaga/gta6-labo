@@ -29,6 +29,8 @@ Here is the short version. The two habits that matter most early on are **saving
 4. A shotgun is often suggested as the most forgiving first long gun. Do not overspend early; pick up body armor as soon as you can, too.
 5. Food and drink restore health, stamina and Focus. A quick stop at a convenience store before heading out keeps runs stable.
 
+::map[Find a convenience store]{group="store"}
+
 ## Getting around and exploring
 
 You can scan vehicles with your phone as you come across them. Scanning before you swap rides lets your collection progress build up naturally. For long trips, the game reportedly uses a ride-hailing app with a ride-skip option rather than map-based fast travel.

@@ -1,13 +1,17 @@
 ---
 import { parseFragment } from 'parse5';
 import type { ArticleTable } from '../articleData';
+import { mappedBlocks } from '../guideMaps';
+import GuideMap from './GuideMap.astro';
+import type { Lang } from '../guides';
 interface Props {
+  lang: Lang;
   toc: { slug: string; text: string }[];
   tocTitle: string;
   image?: string;
   basic?: ArticleTable;
 }
-const { toc, tocTitle, image, basic } = Astro.props;
+const { toc, tocTitle, image, basic, lang } = Astro.props;
 const html = await Astro.slots.render('default');
 const blocks = parseFragment(html, { sourceCodeLocationInfo: true }).childNodes.filter(n => 'tagName' in n);
 const firstTable = blocks.findIndex(n => n.nodeName === 'table');
@@ -19,7 +23,8 @@ const split = replaceList?.endOffset ?? blocks[introEnd]?.sourceCodeLocation?.en
 // Only split the rendered slot between top-level Markdown blocks.
 const showToc = toc.length > 1 && split > 0;
 ---
-<Fragment set:html={html.slice(0, replaceList?.startOffset ?? split)} />
+{mappedBlocks(html.slice(0, replaceList?.startOffset ?? split),lang).map(block =>
+  typeof block==='string'?<Fragment set:html={block} />:<GuideMap {lang} info={block} />)}
 {basic && replaceList && <table aria-label={basic.heading}>
   <thead><tr>{basic.headers.map(header => <th scope="col">{header}</th>)}</tr></thead>
   <tbody>{basic.rows.map(row => <tr>{row.map(cell => <td>{cell}</td>)}</tr>)}</tbody>
@@ -31,4 +36,5 @@ const showToc = toc.length > 1 && split > 0;
     {image && <img src={image} alt="" loading="lazy" />}
   </nav>
 </details>}
-<Fragment set:html={html.slice(split)} />
+{mappedBlocks(html.slice(split),lang).map(block =>
+  typeof block==='string'?<Fragment set:html={block} />:<GuideMap {lang} info={block} />)}

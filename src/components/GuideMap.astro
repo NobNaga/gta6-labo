@@ -1,0 +1,89 @@
+---
+import type { Lang } from '../guides';
+import type { GuideMap } from '../guideMaps';
+import Icon from './Icon.astro';
+import MapSurface from './MapSurface.astro';
+interface Props { lang:Lang; info:GuideMap }
+const {lang,info}=Astro.props;
+const ja=lang==='ja';
+---
+<details class="guide-map" data-set={info.set}>
+  <summary>
+    <Icon name="map" size={19}/>
+    <span>{info.label}</span>
+    {!info.single && <small>{info.count}{ja?'地点':' locations'}</small>}
+    <span class="map-toggle">{ja?'地図':'Map'}<Icon name="next" size={15}/></span>
+  </summary>
+  <div class="atlas mini-atlas" data-name={info.groupLabel}>
+    <div class="atlas-tools">
+      <button type="button" class="atlas-pick" hidden aria-pressed="false">
+        <Icon name="locate" size={17}/><span>{ja?'現在地を指定':'Set position'}</span>
+      </button>
+      <button type="button" class="atlas-forget" hidden>{ja?'解除':'Clear pin'}</button>
+      <a class="map-full" href={info.href}>{ja?'攻略マップで開く':'Full map'} <Icon name="arrow" size={15}/></a>
+    </div>
+    <MapSurface {ja} mini/>
+    <div class="mini-credit">
+      <span>{ja?'加工元':'Adapted'} © <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map (fbritoferreira)</a></span>
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+      <a href="/licenses/leaflet.txt">Leaflet</a>
+    </div>
+  </div>
+</details>
+<script>
+  for (const box of document.querySelectorAll<HTMLDetailsElement>('.guide-map')) {
+    const root=box.querySelector<HTMLElement>('.mini-atlas')!;
+    let state:'idle'|'loading'|'ready'='idle';
+    let refresh:()=>void;
+    async function open(){
+      if (!box.open || state==='loading') return;
+      if (state==='ready') {refresh();return;}
+      state='loading';
+      try {
+        const [client,response]=await Promise.all([
+          import('../miniMap'),fetch('/map-points/'+box.dataset.set+'.json')
+        ]);
+        if(!response.ok) throw new Error('No locations');
+        const data=await response.json();
+        if(!box.open){state='idle';return;}
+        refresh=client.mount(root,data);
+        state='ready';
+      } catch {
+        root.querySelector<HTMLElement>('.atlas-load')!.textContent=document.documentElement.lang==='ja'
+          ? '読み込めませんでした。攻略マップで開いてください。':'Could not load. Open the full map instead.';
+        state='idle';
+      }
+    }
+    box.addEventListener('toggle',open);
+    if(box.open) open();
+  }
+</script>
+<style is:global>
+  .guide-map { margin:1rem 0; border:1px solid #38465c; background:#141c2c; border-radius:12px; font-size:.94rem; line-height:1.45; }
+  .guide-map > summary { display:flex; align-items:center; gap:10px; cursor:pointer; list-style:none; min-height:52px; padding:10px 14px; font-weight:700; }
+  .guide-map > summary::-webkit-details-marker { display:none; }
+  .guide-map > summary > svg,.map-toggle { color:var(--cyan); }
+  .guide-map > summary small { color:var(--muted); white-space:nowrap; font-weight:500; }
+  .guide-map[open],.guide-map:hover { border-color:#57b6b5; }
+  .map-toggle,.mini-atlas .map-full { display:inline-flex; align-items:center; gap:3px; margin-left:auto; flex:none; white-space:nowrap; font-size:.86rem; }
+  .map-toggle svg { transform:rotate(90deg); }
+  .guide-map[open] .map-toggle svg { transform:rotate(-90deg); }
+  .mini-atlas { padding:0 10px 8px; }
+  .mini-atlas .atlas-tools { display:flex; align-items:center; margin:0 0 9px; gap:5px; min-height:34px; }
+  .mini-atlas .atlas-tools button { padding:0 7px; font-size:.8rem; }
+  .mini-atlas .atlas-tools .atlas-forget { padding:0 2px; }
+  .mini-atlas .map-full { text-decoration:none; font-weight:650; }
+  .mini-atlas .atlas-map { height:clamp(300px,43svh,390px); background:#092336; position:relative; border-radius:9px; }
+  .mini-atlas .atlas-load { position:absolute; top:8px; left:8px; }
+  .mini-atlas .atlas-panel { padding:8px 10px; }
+  .mini-atlas .atlas-actions { margin-top:5px; }
+  .mini-credit { display:flex; flex-wrap:wrap; gap:1px 6px; font-size:.69rem; color:var(--muted); margin:7px 1px 0; }
+  .mini-credit a { color:inherit; }
+  @media(max-width:480px) {
+    .guide-map > summary { padding:9px 10px; gap:7px; font-size:.88rem; }
+    .mini-atlas .map-full { font-size:.78rem; }
+    .mini-atlas .atlas-tools { flex-wrap:wrap; }
+    .mini-atlas .atlas-pick { gap:3px; }
+    .mini-atlas .atlas-tools .atlas-pick { padding:0 4px; }
+  }
+</style>

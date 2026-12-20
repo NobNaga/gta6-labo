@@ -16,6 +16,8 @@ Early in Chapter 1, a mission takes Jason's pickup to Coastal Auto Care in Key L
 
 There are reported to be 14 shops in total, two of them exclusive to the Ultimate Edition. Each one leans toward a vehicle type: muscle cars, tuners, lowriders, bikes and more.
 
+::map[Coastal Auto Care]{pin="vehicle-mod-shop-006"}
+
 ## Finding the right shop
 
 1. Open the map and use the Vehicles category to filter for Mod Shops.
@@ -23,6 +25,8 @@ There are reported to be 14 shops in total, two of them exclusive to the Ultimat
 3. While you drive, the shop that matches your current vehicle gets a blue marker. That is the shop holding the dedicated parts for it.
 
 A non-specialist shop will still repair your car and fit basic tuning, but its exclusive catalogue stays hidden. For a car you care about, the trip to the blue-marked shop is worth it.
+
+::map[Mod shops in the standard edition]{group="modshop"}
 
 ## What the menu offers
 

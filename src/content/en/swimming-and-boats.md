@@ -32,6 +32,8 @@ On a free dive you only have your lung capacity. Head back up with Cross before 
 
 Wrecks and underwater discoveries are concentrated in the sea south of Leonida. Do not chase them deep on a single breath.
 
+::map[Underwater discoveries]{group="underwater"}
+
 ## Boat controls
 
 Boats share most of their layout with cars and bikes.

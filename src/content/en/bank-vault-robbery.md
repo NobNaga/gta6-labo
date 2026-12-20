@@ -25,6 +25,8 @@ Two steps are needed before vaults become a target:
 
 One caution: this optional mission is **reportedly missable**. Chapter 4 is said to have a point of no return, so it is safer to finish the mission before passing it.
 
+::map[Cafe Orquídea]{pin="cafe-takeout-089"}
+
 ## How to rob a vault, step by step
 
 The reported procedure is as follows:
@@ -36,6 +38,8 @@ The reported procedure is as follows:
 5. **Open the deposit boxes along the walls.** Focus highlights which boxes hold loot, and they can be broken open with weapons or all at once with a sticky bomb.
 6. **Escape through the back door.** The marked bills are cashed out at Yasmani's shop.
 
+::map[Yasmani’s shop]{pin="fence-013"}
+
 ## Repeating it in free roam
 
 After unlocking vaults, you can also **buy a security van tip from Yasmani for $10,000**, according to reports. It pinpoints a van, which makes repeat runs much more reliable than waiting for one to appear. For how this fits into overall money making, see our [money making guide](/en/system/money-making/) and the [money efficiency ranking](/en/basics/money-ranking/).
@@ -43,6 +47,8 @@ After unlocking vaults, you can also **buy a security van tip from Yasmani for $
 ## Expected payouts
 
 There are reportedly **eight** large banks with vaults, paying roughly **$65,000 to $205,000** per run. Payouts vary by bank, with the top tier being the Lombank locations at **$135,000 to $205,000**. These figures come from guide reports, not from any official announcement. Compared with the strict sell window of [DacityCoin](/en/missions/dacity-coin-sell-timing/), vault robberies are the more repeatable late-game income source.
+
+::map[All banks, including small branches]{group="bank"}
 
 ## Summary
 

@@ -54,7 +54,7 @@ export function setupReader() {
       const node = walker.currentNode as Text;
       const parent = node.parentElement;
       if (!node.data.trim() || !parent || !parent.getClientRects().length ||
-          parent.closest('button,script,style,.table-tools,.platform,.sources')) continue;
+          parent.closest('button,script,style,.table-tools,.platform,.sources,.mini-atlas')) continue;
       nodes.push(node);
     }
     const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

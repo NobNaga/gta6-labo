@@ -28,6 +28,8 @@ While standing still, the camera moves into your character's head and you can lo
 
 Guns without an optic cannot use this view, so fitting sights to your long-range weapons early makes fights noticeably easier.
 
+::map[Find Ammu-Nation]{group="ammo"}
+
 ## The driver's seat view through your phone
 
 Taking out your phone while driving — D-pad Up — switches the camera to a view from the driver's seat for as long as the phone is out. The Camera settings are also reported to include a Phone Display option that can be set to First Person. It only applies while you are using the phone; normal driving itself stays in third person.

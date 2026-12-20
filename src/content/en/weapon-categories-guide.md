@@ -22,6 +22,8 @@ The shop divides weapons into one-handed and two-handed, sorted by type, alongsi
 
 One-handed weapons are quick to handle; two-handed weapons win on power and range. Submachine guns are the only type that appears in both groups, and their character changes with size.
 
+::map[Find a gun store]{group="ammo"}
+
 ## One-handed weapons
 
 ### Pistols

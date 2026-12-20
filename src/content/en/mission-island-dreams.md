@@ -27,3 +27,5 @@ draft: false
 - **Check what you unlocked.** After the mission, dive spots are said to open up for free diving, and the pawn shop becomes available. Remembering where the pawn shop is early on gives you a place to sell what you collect.
 
 If you are still unsure about the basic diving controls — descending, surfacing and swimming faster — checking the swimming and diving controls guide first will make this mission noticeably easier.
+
+::map[Find a pawn shop or fence]{group="fence"}

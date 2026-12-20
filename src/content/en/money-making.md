@@ -21,6 +21,8 @@ The short version: money in GTA 6 runs on a loop — **steal, escape, sell to a 
 | Chapter 3 | Jewelry stores and small banks | Thousands to tens of thousands |
 | Chapter 4 onwards | Large bank vaults | Reported up to around $200,000 |
 
+::map[Find a bank]{group="bank"}
+
 ## Selling stolen cars, step by step
 
 1. Scan a parked car with WAiNK on your phone and check for a tracker.
@@ -35,6 +37,8 @@ Sales are reported to have a short cooldown, so scout the next car while you wai
 - Wiping the security footage is reported to soften the police response afterwards.
 - Changing your clothes after a job helps you break contact with pursuers.
 - Jewelry, drugs and other loot are not cash. They only become money when the right fence buys them.
+
+::map[Find a fence]{group="fence"}
 
 ## Keeping what you earn
 

@@ -33,8 +33,15 @@ for (const file of files) {
   let titles = 0;
   let noindex = false;
   let guide;
+  let bodyFound = false;
   pages.set(path, ids);
-  walk(parse(html), ({ tagName }, attrs) => {
+  walk(parse(html), ({ tagName,childNodes }, attrs) => {
+    if (attrs.class === 'prose') bodyFound = childNodes.some(n => ['p','ul','ol','table','h2'].includes(n.tagName));
+    if (attrs.class === 'guide-map') links.push([path, '/map-points/' + attrs['data-set'] + '.json']);
+    if (attrs.id === 'atlas-data') {
+      const data = JSON.parse(childNodes[0].value);
+      for (const row of Object.values(data.related)) for(const guide of row) links.push([path,guide.href]);
+    }
     if (attrs.id) {
       if (ids.has(attrs.id)) fail(path, 'IDが重複しています #' + attrs.id);
       ids.add(attrs.id);
@@ -53,6 +60,9 @@ for (const file of files) {
     if (attrs.property === 'og:image' || attrs.name === 'twitter:image') links.push([path, attrs.content]);
   });
   if (titles !== 1) fail(path, 'H1は1件必要です');
+  if (guide && (!bodyFound || /(?:<p[^>]*>[^<]*::map\[|data-guide-map=)/.test(html))) {
+    fail(path,'記事本文が空か、地図の記法が正しくありません');
+  }
   if (guide && /【要編集】|最初に結論と、操作できる条件を書きます。|\/assets\/thumb-example\.webp/.test(html)) {
     fail(path, 'テンプレートの仮文または仮画像が残っています');
   }

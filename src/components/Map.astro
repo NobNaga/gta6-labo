@@ -3,12 +3,15 @@ import Base from '../layouts/Base.astro';
 import Icon from './Icon.astro';
 import { pins, towns } from '../mapData';
 import sections from '../data/map/categories.json';
-import type { Lang } from '../guides';
+import { guides, type Lang } from '../guides';
+import { guideIndex } from '../guideMaps';
+import MapSurface from './MapSurface.astro';
 import 'leaflet/dist/leaflet.css';
 import '../styles/map.css';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ja = lang === 'ja';
+const related = guideIndex(await guides(lang));
 const title = ja ? '攻略マップ' : 'Interactive map';
 const description = ja ? 'GTA6の地図で現在地を指定し、近くの銀行・ATM・コンビニを検索。武器や車両の場所、収集物のチェックにも対応。' : 'Pick your position in GTA VI to find the closest banks, ATMs and shops. Search for weapons and vehicles or track collectibles.';
 const search = ja ? '店名・地名・車名・武器名で検索' : 'Shop, place, vehicle or weapon';
@@ -49,21 +52,7 @@ if (pins.some(p=>!groups.has(p.group))) throw new Error('Missing map filter');
       <button type="button" class="atlas-reset">{ja?'条件クリア':'Clear filters'}</button>
     </div>
     <div class="atlas-layout">
-      <div class="atlas-map">
-        <div id="leonida" role="region" aria-label={ja?'レオニダ州の地図':'Map of Leonida'}></div>
-        <span class="atlas-cross" aria-hidden="true"></span>
-        <button class="atlas-fit" type="button" title={ja?'該当する地点をすべて表示':'Fit all matches'}>{ja?'全域':'Fit'}</button>
-        <button class="atlas-center" type="button" hidden aria-label={ja?'現在地に戻る':'Back to my position'}><Icon name="locate" size={21}/></button>
-        <div class="atlas-prompt" role="status" hidden>
-          <span>{ja?'ゲーム内の現在地をタップ':'Tap your in-game position'}</span>
-          <button type="button">{ja?'中心に設定':'Use center'}</button>
-        </div>
-        <div class="atlas-panel" hidden>
-          <button type="button" class="atlas-close" aria-label={ja?'閉じる':'Close'}><Icon name="close"/></button>
-          <div class="atlas-detail"></div>
-        </div>
-        <span class="atlas-load" role="status">{ja?'地図を読み込み中…':'Loading map…'}</span>
-      </div>
+      <MapSurface {ja} />
       <div class="atlas-side">
         <div class="atlas-switch">
           <button type="button" data-list="near">{ja?'近い順':'Nearest'}</button>
@@ -85,7 +74,7 @@ if (pins.some(p=>!groups.has(p.group))) throw new Error('Missing map filter');
         · {ja?'地点を抜粋・分類し、地形と道路を簡略化して独自に描画。':'Selected, categorized and localized locations. Simplified and restyled roads and coastlines.'}
         <a href="/licenses/leaflet.txt">Leaflet</a></p>
     </div>
-    <script type="application/json" id="atlas-data" set:html={JSON.stringify({pins,towns}).replaceAll('<','\\u003c')}></script>
+    <script type="application/json" id="atlas-data" set:html={JSON.stringify({pins,towns,related}).replaceAll('<','\\u003c')}></script>
   </div>
 </Base>
 <script>

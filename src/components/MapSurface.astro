@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+interface Props { ja:boolean; mini?:boolean }
+const {ja,mini=false}=Astro.props;
+---
+<div class="atlas-map">
+  <div id={mini?undefined:'leonida'} class="atlas-surface" role="region" aria-label={ja?'レオニダ州の地図':'Map of Leonida'}></div>
+  <span class="atlas-cross" aria-hidden="true"></span>
+  <button class="atlas-fit" type="button" title={ja?'該当する地点をすべて表示':'Fit all matches'}>{ja?'全域':'Fit'}</button>
+  <button class="atlas-center" type="button" hidden aria-label={ja?'現在地に戻る':'Back to my position'}><Icon name="locate" size={21}/></button>
+  <div class="atlas-prompt" role="status" hidden>
+    <span>{ja?'ゲーム内の現在地をタップ':'Tap your in-game position'}</span>
+    <button type="button">{ja?'中心に設定':'Use center'}</button>
+  </div>
+  <div class="atlas-panel" hidden>
+    <button type="button" class="atlas-close" aria-label={ja?'閉じる':'Close'}><Icon name="close"/></button>
+    <div class="atlas-detail"></div>
+  </div>
+  <span class="atlas-load" role="status">{ja?'地図を読み込み中…':'Loading map…'}</span>
+</div>

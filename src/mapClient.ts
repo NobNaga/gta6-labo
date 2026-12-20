@@ -84,40 +84,50 @@ function element<K extends keyof HTMLElementTagNameMap>(tag:K,cls:string,text=''
   return el;
 }
 
-export function setupMap() {
-  const root=document.querySelector<HTMLElement>('.atlas')!;
+export type MapData = {
+  pins:Pin[];
+  towns:typeof import('./mapData').towns;
+  related?:ReturnType<typeof import('./guideMaps').guideIndex>;
+};
+export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,preview?:MapData) {
   const ja=document.documentElement.lang==='ja';
   const t=(j:string,e:string)=>ja?j:e;
   const get=<E extends HTMLElement=HTMLElement>(selector:string)=>root.querySelector<E>(selector)!;
-  const {pins,towns}=JSON.parse(get('#atlas-data').textContent!) as {pins:Pin[],towns:typeof import('./mapData').towns};
+  const {pins:source,towns,related={}}:MapData=preview??JSON.parse(get('#atlas-data').textContent!);
+  const fullLink=root.querySelector<HTMLAnchorElement>('.map-full');
+  const original=new URL(fullLink?.href??location.href);
+  const params=original.searchParams;
+  const initial=source.find(p=>p.id===params.get('pin'));
+  const pins=preview&&initial?[initial]:source;
   const select=get<HTMLSelectElement>('select'), search=get<HTMLInputElement>('input');
   const hide=get('.atlas-hide'), panel=get('.atlas-panel'), detail=get('.atlas-detail');
   const list=get('.atlas-list'), reset=get('.atlas-reset'), status=get('output');
-  const options=new Map(Array.from(select.options,o=>[o.value,o.text]));
-  const shops=new Set(Array.from(select.options).filter(o=>o.dataset.place).map(o=>o.value));
+  const options=new Map(Array.from(select?.options??[],o=>[o.value,o.text] as const));
+  const shops=new Set(Array.from(select?.options??[]).filter(o=>o.dataset.place).map(o=>o.value));
+  if(preview) options.set(pins[0].group,root.dataset.name!);
   const pick=get<HTMLButtonElement>('.atlas-pick'), forget=get('.atlas-forget');
   const centerButton=get('.atlas-center'), prompt=get('.atlas-prompt');
   const jump=get('.atlas-jump');
   let origin=savedPosition(), picking=false;
   let mode:'near'|'bounds'|'all'=origin?'near':'bounds';
-  const params=new URLSearchParams(location.search);
-  const initial=pins.find(p=>p.id===params.get('pin'));
   const group=params.get('group') ?? 'all';
-  select.value=options.has(group) ? group : 'all';
-  search.value=params.get('q') ?? '';
+  if(!preview) {
+    select.value=options.has(group) ? group : 'all';
+    search.value=params.get('q') ?? '';
+  }
   let item=params.get('item') ?? '';
-  const itemPin=pins.find(p=>item && p.item===item && p.group===select.value);
+  const itemPin=pins.find(p=>item && p.item===item && p.group===group);
   if(itemPin) search.value=itemPin.name;
   else item='';
   let remaining=params.get('remaining')==='1';
   const key='map:checked';
   let checked=new Set(read(key)), selected:Pin|undefined;
   let filtered:Pin[]=[], limit=30;
-  const map=L.map(get('#leonida'),{
+  const map=L.map(get('.atlas-surface'),{
     crs:L.CRS.Simple, zoomControl:false, attributionControl:false, minZoom:-1,maxZoom:8,
     zoomSnap:.25,zoomDelta:1,maxBounds:[[-845,120],[-115,680]],maxBoundsViscosity:.9,
     doubleClickZoom:true,tapHold:false,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false,
-    scrollWheelZoom:true,preferCanvas:true,
+    scrollWheelZoom:!preview,preferCanvas:true,
   }).setView([-482,496],3.5);
   L.control.zoom({position:'topright',zoomInTitle:t('拡大','Zoom in'),zoomOutTitle:t('縮小','Zoom out')}).addTo(map);
   const loading=get('.atlas-load');
@@ -146,6 +156,12 @@ export function setupMap() {
   }));
   const deepLink=(p:Pin)=>'/' + (ja?'ja':'en') + '/' + p.group + 's/?item=' + encodeURIComponent(p.item);
   function sync() {
+    if(fullLink) {
+      const url=new URL(original);
+      if(selected) url.searchParams.set('pin',selected.id);
+      fullLink.href=url.href;
+      return;
+    }
     const url=new URL(location.href);
     for(const [k,v] of Object.entries({group:select.value==='all'?'':select.value,q:item?'':search.value,item,
       remaining:remaining?'1':'',pin:selected?.id ?? ''})) {
@@ -169,18 +185,21 @@ export function setupMap() {
     map.fitBounds(bounds,{paddingTopLeft:[32,36],paddingBottomRight:[78,bottom],maxZoom:destination?8:6,animate:false});
   }
   function positionUI() {
+    pick.hidden=false;
     pick.setAttribute('aria-pressed',String(picking));
     pick.querySelector('span')!.textContent=picking?t('キャンセル','Cancel'):origin?t('現在地を変更','Move pin'):t('現在地を指定','Set position');
     centerButton.hidden=forget.hidden=!origin||picking;
     prompt.hidden=!picking;
-    jump.hidden=!isNear()||picking;
+    if(!preview) jump.hidden=!isNear()||picking;
     root.classList.toggle('is-picking',picking);
   }
   function setOrigin(point:L.LatLng) {
     origin=point; picking=false; mode='near';
     savePosition(point);positionUI();
-    if(select.value==='all'&&!search.value.trim()) select.value='shops';
+    if(preview) root.dispatchEvent(new CustomEvent('map-position',{bubbles:true}));
+    if(!preview&&select.value==='all'&&!search.value.trim()) select.value='shops';
     filter(true);
+    if(preview) focusPin(orderedNear()[0]);
   }
   function startPicking(){
     picking=!picking;
@@ -233,7 +252,23 @@ export function setupMap() {
     detail.replaceChildren(note,heading);
     if (name(p)!==p.name && !['atm','charge'].includes(p.group)) detail.append(element('small','',p.name));
     detail.append(actions);
+    const matches=['pin:'+p.id,'type:'+p.type,'group:'+p.group].flatMap(k=>related[k]??[]);
+    const links=[...new Map(matches.map(l=>[l.href,l])).values()];
+    if(links.length){
+      const box=element('details','atlas-related');
+      const summary=element('summary','',t('関連攻略','Related guides')+' ('+links.length+')');
+      box.append(summary);
+      for(const guide of links) {
+        const link=element('a','',guide.title);
+        link.href=guide.href;
+        if(guide.spoiler) link.prepend(element('span','',t('ネタバレ注意','Spoilers')));
+        box.append(link);
+      }
+      box.ontoggle=()=>{panel.scrollTop=box.open?box.offsetTop-8:0;};
+      detail.append(box);
+    }
     panel.hidden=false;
+    panel.scrollTop=0;
   }
   function focusPin(p:Pin,fromList=false) {
     selected=p;
@@ -261,6 +296,7 @@ export function setupMap() {
     return row;
   }
   function renderList() {
+    if(preview) return;
     const inView=mode==='bounds';
     const visible=inView?filtered.filter(p=>map.getBounds().contains(coords(p))):filtered;
     const center=map.getCenter();
@@ -355,6 +391,15 @@ export function setupMap() {
     renderList();
   }
   function filter(reframe:boolean) {
+    if(preview) {
+      filtered=pins;
+      if(reframe) {
+        hideDetail();
+        if(isNear()) frameNearby();
+        else fit(pins);
+      }
+      sync();draw();return;
+    }
     const group=select.value;
     const terms=search.value.trim().split(/\s+/).map(fold).filter(Boolean);
     const scope=pins.filter(p=>group==='all'||p.group===group||(group==='shops'&&shops.has(p.group)));
@@ -376,22 +421,24 @@ export function setupMap() {
     }
     sync(); draw();
   }
-  select.onchange=()=>{item='';search.value='';filter(true);};
-  for(const b of root.querySelectorAll<HTMLButtonElement>('[data-preset]')){
-    b.onclick=()=>{
-      select.value=b.dataset.preset!;
-      if(origin) mode='near';
-      item='';search.value='';filter(true);
-    };
+  if(!preview) {
+    select.onchange=()=>{item='';search.value='';filter(true);};
+    for(const b of root.querySelectorAll<HTMLButtonElement>('[data-preset]')){
+      b.onclick=()=>{
+        select.value=b.dataset.preset!;
+        if(origin) mode='near';
+        item='';search.value='';filter(true);
+      };
+    }
+    search.oninput=()=>{item='';filter(true);};
+    hide.onclick=()=>{remaining=!remaining;filter(true);};
+    reset.onclick=()=>{select.value='all';item='';search.value='';remaining=false;filter(true);};
   }
-  search.oninput=()=>{item='';filter(true);};
-  hide.onclick=()=>{remaining=!remaining;filter(true);};
-  reset.onclick=()=>{select.value='all';item='';search.value='';remaining=false;filter(true);};
   get('.atlas-fit').onclick=()=>{hideDetail();sync();fit(filtered);draw();};
   function close(){picking=false;positionUI();hideDetail();sync();draw();}
   get('.atlas-close').onclick=close;
   pick.onclick=startPicking;
-  jump.onclick=()=>{
+  if(!preview) jump.onclick=()=>{
     list.scrollTop=0;
     get('.atlas-side').scrollIntoView({block:'nearest'});
     get('[data-list=near]').focus({preventScroll:true});
@@ -399,8 +446,9 @@ export function setupMap() {
   get('.atlas-prompt button').onclick=()=>setOrigin(map.getCenter());
   forget.onclick=()=>{
     origin=undefined; mode='bounds';savePosition();positionUI();filter(true);
+    if(preview) root.dispatchEvent(new CustomEvent('map-position',{bubbles:true}));
   };
-  centerButton.onclick=()=>{mode='near';filter(true);};
+  centerButton.onclick=()=>{mode='near';filter(true);if(preview) focusPin(orderedNear()[0]);};
   bindPosition(map,()=>picking,setOrigin,close);
   root.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
   for(const b of root.querySelectorAll<HTMLButtonElement>('[data-list]')){
@@ -413,8 +461,8 @@ export function setupMap() {
       else close();
     };
   }
-  map.on('moveend',()=>{if(mode==='bounds'){limit=30;list.scrollTop=0;}draw();});
-  new ResizeObserver(()=>map.invalidateSize({pan:false})).observe(get('#leonida'));
+  map.on('moveend',()=>{if(!preview&&mode==='bounds'){limit=30;list.scrollTop=0;}draw();});
+  new ResizeObserver(()=>{if(root.offsetWidth)map.invalidateSize({pan:false});}).observe(get('.atlas-surface'));
   window.addEventListener('storage',e=>{
     if(e.key===null || e.key==='gta6labo:map:position') {
       origin=savedPosition();mode=origin?'near':'bounds';picking=false;positionUI();
@@ -422,6 +470,18 @@ export function setupMap() {
     checked=new Set(read(key));hideDetail();filter(e.key!=='gta6labo:map:checked');
   });
   positionUI();
-  filter(!!(origin || item || search.value || select.value!=='all' || remaining));
+  filter(!!(preview || origin || item || search.value || select.value!=='all' || remaining));
   if (initial && filtered.includes(initial)) focusPin(initial);
+  function refresh(){
+    map.invalidateSize({pan:false});
+    checked=new Set(read(key));
+    origin=savedPosition();
+    mode=origin?'near':'bounds';
+    picking=false;positionUI();filter(true);
+    if(initial) focusPin(initial);
+  }
+  if(preview) document.addEventListener('map-position',e=>{
+    if(e.target!==root && root.offsetWidth) refresh();
+  });
+  return refresh;
 }

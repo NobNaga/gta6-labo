@@ -38,6 +38,8 @@ Here is the short answer. This mission has three sticking points. **First, the P
 7. Park the Phoenix in Brian's nearby garage and collect the $150 in the back room.
 8. In the item wheel, select your headwear and glasses and confirm their recognition icons turn from red to white. Then buy any outfit at the gun store next door and change into it to finish the mission.
 
+::map[Hamlet Pay 'n' Spray]{pin="pay-n-spray-005"}
+
 ## Troubleshooting
 
 - **The Phoenix will not move:** you cannot drive it while it is hooked up. The unhook action is done from the tow truck, so check that you are sitting in the tow truck first.

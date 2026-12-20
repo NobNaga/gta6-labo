@@ -32,6 +32,8 @@ Here is the short answer. A stash bag is the duffel that fills up with loot (jew
 3. On the map, hover over each fence icon and compare what they pay per item type. Fences are reported to pay different rates for jewelry, narcotics and bills.
 4. Drive to the fence that pays most for what you carry and drop the bag at the marked spot. Payment arrives after the drop-off.
 
+::map[Find a fence]{group="fence"}
+
 ## Troubleshooting and cautions
 
 - **Watch out for dye packs.** Cash taken from banks and loan stores is reported to carry dye packs, and carrying it too far from the building can ruin the bills. Until you have a way to block them, process bill-type loot quickly.
