@@ -67,6 +67,12 @@ export function setupCatalog() {
     dialog.showModal();
     dialog.scrollTop = 0;
   }
+  dialog.addEventListener('close', () => {
+    if (url.searchParams.has('item')) {
+      url.searchParams.delete('item');
+      history.replaceState(null,'',url);
+    }
+  });
   dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => {
     const bounds = dialog.getBoundingClientRect();
@@ -242,6 +248,8 @@ export function setupCatalog() {
   updateTray();
   render();
   setupTables('.cat-table table');
+  const linked = rows.find(row=>row.id===url.searchParams.get('item'));
+  if (linked) show([linked.li]);
   if (moneySort()) showPrices(true);
   if (group) groups.find(b=>b.dataset.group===group)?.scrollIntoView({block:'nearest',inline:'nearest'});
 }

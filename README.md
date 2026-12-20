@@ -11,6 +11,8 @@ GTA6（Grand Theft Auto VI）の攻略まとめサイト。日英対応の静的
 
 ## 記事の追加
 
+図鑑・地図の更新方法は [図鑑の運用](docs/catalog.md) と [攻略マップの運用](docs/map.md) にまとめています。
+
 [新規記事ガイドとコーディング規約](docs/design-principles.md) と [記事テンプレート](docs/article-template.md) を参照してください。
 
 - `src/content/ja/<slug>.md` と `src/content/en/<slug>.md` に同じファイル名で追加します。

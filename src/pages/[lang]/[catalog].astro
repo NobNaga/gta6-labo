@@ -4,6 +4,7 @@ import Icon from '../../components/Icon.astro';
 import CatalogImage from '../../components/CatalogImage.astro';
 import { languages } from '../../guides';
 import { catalog as getCatalog, type Catalog } from '../../catalog';
+import { mapCounts } from '../../mapData';
 import '../../styles/catalog.css';
 export function getStaticPaths() {
   return languages.flatMap(lang => (['vehicles','weapons'] as Catalog[]).map(catalog =>
@@ -130,7 +131,12 @@ const location = cars ? (ja ? '出現場所の例' : 'Where to look') : (ja ? '�
           </div>)}
           <div class="cat-text"><dt>{location}</dt><dd>{row.location || '—'}</dd></div>
           {cars && <div class="cat-text"><dt>{ja ? '無料入手の条件' : 'Free car conditions'}</dt><dd>{row.free || '—'}</dd></div>}</dl>
-          <a href={row.guide}>{ja ? '操作ガイド' : 'Controls'} <Icon name="next" size={15}/></a>
+          <div class="cat-links">
+            {mapCounts.has(catalog+'/'+row.id) && <a href={`/${lang}/map/?group=${cars?'vehicle':'weapon'}&item=${row.id}`}>
+              <Icon name="map" size={17}/>{ja?'マップで見る':'View on map'} ({mapCounts.get(catalog+'/'+row.id)})
+            </a>}
+            <a href={row.guide}>{ja ? '操作ガイド' : 'Controls'} <Icon name="next" size={15}/></a>
+          </div>
         </div>
       </li>)}
     </ul>

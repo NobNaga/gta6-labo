@@ -35,6 +35,7 @@ const links = [
   { href: base + 'controls/', label: ja ? '操作早見表' : 'Quick controls' },
   { href: base + 'vehicles/', label: ja ? '車両図鑑' : 'Vehicles' },
   { href: base + 'weapons/', label: ja ? '武器図鑑' : 'Weapons' },
+  { href: base + 'map/', label: ja ? '攻略マップ' : 'Map' },
   ...slugs.map(s => ({ href: base + s + '/', label: categories[s][lang] })),
 ];
 const current = (href: string) => Astro.url.pathname === href ? 'page' : href !== base && Astro.url.pathname.startsWith(href) ? 'location' : undefined;

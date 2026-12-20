@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from './Icon.astro';
+import { pins, towns } from '../mapData';
+import type { Lang } from '../guides';
+import 'leaflet/dist/leaflet.css';
+import '../styles/map.css';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const ja = lang === 'ja';
+const title = ja ? '攻略マップ' : 'Interactive map';
+const description = ja ? 'GTA6の武器・車両・収集物を地図で検索。水中の発見物の収集率や未収集地点を確認できます。' : 'Explore GTA VI weapons, vehicles and collectibles, check off locations and track underwater discoveries.';
+const categories = [
+  ['all','すべてのカテゴリ','All categories'],['weapon','武器','Weapons'],['vehicle','車両','Vehicles'],['underwater','水中の発見物','Dive sites'],
+  ['flamingo','フラミンゴ','Flamingos'],['package','隠しパッケージ','Hidden packages'],['safe','金庫','Safes'],
+  ['stunt','スタントジャンプ','Stunt jumps'],['ammo','武器店','Gun stores'],['repair','修理・改造店','Vehicle shops'],['garage','ガレージ','Garages'],
+];
+const search = ja ? '地点名・車名・武器名で検索' : 'Place, vehicle or weapon';
+const groups = new Set(categories.map(c=>c[0]));
+if (pins.some(p=>!groups.has(p.group))) throw new Error('Missing map filter');
+---
+<Base {lang} {title} {description} wide image="/assets/guide-default.webp">
+  <div class="atlas">
+    <div class="atlas-title">
+      <h1 class="heading">{title}</h1>
+      <a href={`/${lang}/vehicles/`}>{ja?'車両図鑑':'Vehicles'}</a>
+      <a href={`/${lang}/weapons/`}>{ja?'武器図鑑':'Weapons'}</a>
+    </div>
+    <div class="atlas-query">
+      <label><Icon name="search" size={19}/><input type="search" placeholder={search} aria-label={search} /></label>
+      <select aria-label={ja?'カテゴリ':'Category'}>
+        {categories.map(([key,j,e])=><option value={key}>{ja?j:e}</option>)}
+      </select>
+      <button class="atlas-hide" type="button" aria-pressed="false">{ja?'未収集のみ':'Remaining'}</button>
+    </div>
+    <div class="atlas-status">
+      <output aria-live="polite"></output>
+      <button type="button" class="atlas-reset">{ja?'条件クリア':'Clear filters'}</button>
+    </div>
+    <div class="atlas-layout">
+      <div class="atlas-map">
+        <div id="leonida" role="region" aria-label={ja?'レオニダ州の地図':'Map of Leonida'}></div>
+        <button class="atlas-fit" type="button" title={ja?'該当する地点をすべて表示':'Fit all matches'}>{ja?'全域':'Fit'}</button>
+        <div class="atlas-panel" hidden>
+          <button type="button" class="atlas-close" aria-label={ja?'閉じる':'Close'}><Icon name="close"/></button>
+          <div class="atlas-detail"></div>
+        </div>
+        <span class="atlas-load" role="status">{ja?'地図を読み込み中…':'Loading map…'}</span>
+      </div>
+      <div class="atlas-side">
+        <div class="atlas-switch">
+          <button type="button" data-list="bounds">{ja?'地図の範囲内':'In view'}</button>
+          <button type="button" data-list="all">{ja?'全地点':'All matches'}</button>
+        </div>
+        <div class="atlas-list"></div>
+      </div>
+    </div>
+    <noscript>{ja?'マップにはJavaScriptが必要です。':'Enable JavaScript to use this map.'}</noscript>
+    <div class="atlas-guide">
+      <p>{ja?'数字をタップして拡大。ピンか一覧の名前を押すと詳細が開きます。チェックはこのブラウザに保存されます。':'Tap a number to zoom, or a pin or name for details. Checks are saved in this browser.'}</p>
+      <p>{ja?'地点はコミュニティ報告を含む参考情報です。出現は進行度や時間帯で変わります。地名は最寄りの町を目安にしています。水中の発見物のみ全33件を基準に集計し、ほかは当サイトの掲載地点数を表示します。':'Community reports, not guaranteed spawns. Place labels use the nearest listed town. Only underwater discoveries use a total of 33. Other counts refer to listed locations.'}
+        <a href={`/${lang}/collectibles/collectibles-intro/`}>{ja?'収集ガイド':'Collectibles guide'}</a></p>
+      <p class="atlas-credit">Map data © <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map (fbritoferreira)</a>
+        · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        · {ja?'地点を抜粋・分類し、地形と道路を簡略化して独自に描画。':'Selected, categorized and localized locations. Simplified and restyled roads and coastlines.'}
+        <a href="/licenses/leaflet.txt">Leaflet</a></p>
+    </div>
+    <script type="application/json" id="atlas-data" set:html={JSON.stringify({pins,towns}).replaceAll('<','\\u003c')}></script>
+  </div>
+</Base>
+<script>
+  import { setupMap } from '../mapClient';
+  setupMap();
+</script>

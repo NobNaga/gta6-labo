@@ -118,6 +118,13 @@ footer::before {
 .catalog-links svg:first-child { color: var(--pink); }
 .catalog-links a + a svg:first-child { color: var(--cyan); }
 .catalog-links svg:last-child { color: var(--muted); }
+.catalog-links.home-tools { grid-template-columns:repeat(3, minmax(0,1fr)); }
+.home-tools a:last-child svg:first-child { color:var(--gold); }
+@media (max-width:520px) {
+  .catalog-links.home-tools { gap:5px; }
+  .home-tools a svg:last-child { display:none; }
+  .catalog-links.home-tools a { gap:4px; font-size:clamp(.78rem,3.6vw,.9rem); padding-inline:0; white-space:nowrap; }
+}
 @media (max-width: 480px) {
   .catalog-links a { font-size: .91rem; padding-inline: 4px; gap: 6px; }
 }
