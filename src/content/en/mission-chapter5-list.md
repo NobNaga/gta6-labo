@@ -93,5 +93,5 @@ Listed in chapter order, as an index for following the whole story.
 - [Chapter 1 "Just Like Paradise" mission list](/en/missions/mission-chapter1-list/)
 - [Chapter 2 "Paradise Lost" mission list](/en/missions/mission-chapter2-list/)
 - [Chapter 3 "Tits, Ass, Drug Money" mission list](/en/missions/mission-chapter3-list/)
-- [Chapter 4 "Vice City, Baby" mission list](/en/missions/mission-chapter4-list/)
+- [Chapter 4 "Vice City, Baby!" mission list](/en/missions/mission-chapter4-list/)
 - Chapter 5 "Top of the World, Ma" mission list (this article)
