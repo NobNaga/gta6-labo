@@ -2,7 +2,7 @@
 title: "GTA 6 Chapter 5 'Top of the World, Ma' Mission List | All 7 Missions and Pre-Ending Cautions"
 description: "The full list of all 7 missions in GTA 6's final chapter, Chapter 5 'Top of the World, Ma' (story missions 85-91). Covers the point of no return, when to keep manual saves, and what opens up after the ending."
 pubDate: 2026-12-21T21:15:00+09:00
-updatedDate: 2026-12-21T21:50:00+09:00
+updatedDate: 2026-12-21T21:55:00+09:00
 image: /assets/thumb-mission-chapter5-list.webp
 category: missions
 related: [mission-all-chapters, mission-chapter4-list, mission-chapter3-list, post-game-guide, clear-time-guide, missable-elements]
@@ -22,15 +22,17 @@ It is the shortest of the five chapters, and the story drives straight toward th
 
 Numbers are the running totals for the whole story, continuing from Chapter 4.
 
-| # | Mission | What happens |
-| --- | --- | --- |
-| 85 | Bird in the Hand | The final chapter opens with work from Giorgio Gallo |
-| 86 | Taking Liberties | The Gallo thread continues |
-| 87 | VC Baby | A job for Mattia Tauro |
-| 88 | Doggie Bag | A job for Vinny; can swap places with mission 87 |
-| 89 | Operation Savage Glory | Pays $50,000 and unlocks the "Snow Storm" trophy |
-| 90 | Protective Custody | A major ending-related decision appears here |
-| 91 | The End of the Road | The final story mission; trophy "You Gotta Know When to Get Off" |
+::table[normal]
+
+| # | Mission | Play as | What happens / unlocks |
+| --- | --- | --- | --- |
+| 85 | Bird in the Hand | Both | The final chapter opens with work from Giorgio Gallo |
+| 86 | Taking Liberties | Both | The Gallo thread continues; starts automatically right after the previous mission |
+| 87 | VC Baby | Both | A job for Mattia Tauro; either order with mission 88, and finishing both opens the next step |
+| 88 | Doggie Bag | Lucia | A job for Vinny; can swap places with mission 87 |
+| 89 | Operation Savage Glory | Both | Pays $50,000 and unlocks the "Snow Storm" trophy; free roam returns here |
+| 90 | Protective Custody | Both | A major ending-related decision appears here |
+| 91 | The End of the Road [No Return] | Both | The final story mission; trophy "You Gotta Know When to Get Off" |
 
 Counts vary between sources. Guides that count short story steps (Honest Abe, Unfinished Business, Pay Abe's Fee) as full missions reach 8 to 10 for this chapter.
 
@@ -39,29 +41,30 @@ This list uses the seven main missions that multiple sources agree on. Across th
 ## Where players get stuck
 
 - The point of no return is the start of the final mission
+- Free roam is restricted from the chapter's start until "Operation Savage Glory" is done
 - Keep a manual save before "Protective Custody" and before the finale
-- Head into the endgame with cash in reserve for a late payment
+- Head into the endgame with cash in reserve for a $150,000 payment
 
 ### The point of no return is the final mission
 
 The biggest threshold is the start of "The End of the Road." Once it begins, the story runs to its conclusion.
 
-The mission just before it, "Protective Custody," is also said to hold a major decision tied to the ending. A manual save before each is your safety net.
+Starting "Protective Custody," the mission just before it, runs straight through into the finale. A prompt at the start reportedly lets you choose "Postpone" and return to free roam first.
 
 > [!TIP]
 > Two saves are the safe pattern: one before "Protective Custody" and one before "The End of the Road," each in its own slot.
 
 ### Keep cash ready for a late payment
 
-Reports say the endgame involves a sizable payment as part of a deal with Abe Gonzalez. Sources differ on the details, so treat the amount as unconfirmed.
+A payment of $150,000 to Abe Gonzalez is a precondition for the final stretch, and it goes through BuckMe.
 
-Keeping a healthy cash reserve as you work through the chapter avoids a stall near the finish.
+It is a large sum, so keeping funds in reserve from early in the chapter, including the $50,000 from mission 89, avoids a stall near the finish.
 
 ### "Operation Savage Glory" is the money mission
 
 Mission 89 pays $50,000, and it also unlocks the "Snow Storm" trophy.
 
-That payout matters with the endgame payment ahead. Finish any side content you care about before the chapter's final stretch begins.
+Finishing it brings free roam back and makes the Pegassi Residences penthouse your base. Your confiscated weapons, gear and outfits are returned as well. Finish any side content you care about before the chapter's final stretch begins.
 
 ### Ending branches are folded below
 
@@ -76,6 +79,24 @@ Missions cannot be replayed in GTA 6. If you want to see another ending, a manua
 After the credits, you also return to free roam just before the final mission, so you can run the finale again from there and check a different ending.
 
 :::
+
+## What you can miss in this chapter
+
+- Free roam is restricted from the chapter's start until "Operation Savage Glory" is done
+- Starting "Protective Custody" runs straight through into the final mission
+- A choice in the final mission changes the ending (see the folded section above)
+- The $150,000 payment to Abe is a precondition for the final stretch
+
+The full cross-chapter list is in our [missable elements list](/en/basics/missable-elements/).
+
+## What this chapter unlocks
+
+- Free roam returns: "Operation Savage Glory"
+- The Pegassi Residences penthouse as your base: "Operation Savage Glory"
+- Your confiscated weapons, gear and outfits returned: "Operation Savage Glory"
+- Cheats and the 100% completion checklist: after the story is complete
+
+See the [chapter unlock list](/en/basics/chapter-unlocks/) for the full picture across chapters.
 
 ## What you can do after the ending
 
