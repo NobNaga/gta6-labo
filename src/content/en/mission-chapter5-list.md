@@ -5,7 +5,7 @@ pubDate: 2026-12-21T21:15:00+09:00
 updatedDate: 2026-12-21T22:45:00+09:00
 image: /assets/thumb-mission-chapter5-list.webp
 category: missions
-related: [mission-savage-glory, mission-all-chapters, mission-chapter4-list, post-game-guide, clear-time-guide, missable-elements]
+related: [mission-end-of-the-road, mission-savage-glory, mission-all-chapters, mission-chapter4-list, post-game-guide, clear-time-guide, missable-elements]
 sources: []
 draft: false
 ---
@@ -53,6 +53,8 @@ Starting "Protective Custody," the mission just before it, runs straight through
 
 > [!TIP]
 > Two saves are the safe pattern: one before "Protective Custody" and one before "The End of the Road," each in its own slot.
+
+For a focused guide to this final stretch, see [from "Protective Custody" to the final mission](/en/missions/mission-end-of-the-road/).
 
 ### Keep cash ready for a late payment
 
