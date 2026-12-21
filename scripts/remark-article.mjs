@@ -1,9 +1,12 @@
+import { markTrophies } from './remark-trophies.mjs';
+
 // Author annotations are removed before indexing. Keep the actual Markdown tables
 // intact for no-JS reading, full-text search and the shared controls reference.
 const columnCounts = {quick:[3],facts:[2],codes:[2,3],ranking:[],compare:[],controls:[],normal:[]};
 
 // Preserve label text for no-JS readers and indexing. Leave links and code alone.
 const badges = {
+  '取り逃し注意':'missable', 'possibly missable':'missable',
   '後戻り不可':'warning', 'no return':'warning',
   '時限':'timed', timed:'timed', '任意':'optional', optional:'optional',
 };
@@ -16,7 +19,7 @@ function annotateInline(node) {
     }
     const parts=[];
     let from=0;
-    for (const match of child.value.matchAll(/:(ps5|xbox)\[([^\]\n]+)\]|【(後戻り不可|時限|任意)】|\[(No Return|Timed|Optional)\]/gi)) {
+    for (const match of child.value.matchAll(/:(ps5|xbox)\[([^\]\n]+)\]|【(後戻り不可|時限|任意|取り逃し注意)】|\[(No Return|Timed|Optional|Possibly Missable)\]/gi)) {
       if (match.index>from) parts.push({type:'text',value:child.value.slice(from,match.index)});
       const label=match[2] ?? match[3] ?? match[4];
       const hProperties=match[1] ? {'data-pad-input':match[1].toLowerCase()} : {'data-badge':badges[label.toLowerCase()]};
@@ -105,5 +108,6 @@ export default function remarkArticle() {
     }
     foldSpoilers(tree,file);
     annotateInline(tree);
+    if (file.basename === 'trophy-list.md') markTrophies(tree,file);
   };
 }

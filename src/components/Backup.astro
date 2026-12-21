@@ -4,7 +4,7 @@ const {ja}=Astro.props;
 ---
 <details class="backup">
   <summary>{ja?'保存データの引き継ぎ':'Back up or transfer saves'}</summary>
-  <p>{ja?'お気に入り・地図とミッションのチェック・収集数・選択中の章を保存します。履歴と現在地は含みません。読み込み時は収集数の多い方を残し、章は未設定の場合だけ引き継ぎます。':'Save favorites, map and mission checks, collectible counts and chapter. History and position are excluded. Import keeps higher counts and fills in your chapter only if unset.'}</p>
+  <p>{ja?'お気に入り・地図／ミッション／トロフィーのチェック・収集数・選択中の章を保存します。履歴と現在地は含みません。読み込み時は収集数の多い方を残し、章は未設定の場合だけ引き継ぎます。':'Save favorites, map, mission and trophy checks, collectible counts and chapter. History and position are excluded. Import keeps higher counts and fills in your chapter only if unset.'}</p>
   <div>
     <button type="button" data-backup>{ja?'書き出す':'Export'}</button>
     <button type="button" data-load>{ja?'ファイルを選ぶ':'Select file'}</button>

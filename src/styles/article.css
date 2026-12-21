@@ -107,9 +107,9 @@ html[data-article=dark] {
   border:1px solid color-mix(in srgb,currentColor 26%,transparent); border-radius:5px; padding:0 .42em;
 }
 .prose [data-badge=optional] { color:var(--link); background:var(--key); }
-.prose [data-badge=timed] { color:#874400; background:#fff1cf; }
+.prose :is([data-badge=timed],[data-badge=missable]) { color:#874400; background:#fff1cf; }
 .prose [data-badge=warning] { color:#ac1f30; background:#ffeaed; }
-[data-article=dark] .prose [data-badge=timed] { color:#ffcf78; background:#422e16; }
+[data-article=dark] .prose :is([data-badge=timed],[data-badge=missable]) { color:#ffcf78; background:#422e16; }
 [data-article=dark] .prose [data-badge=warning] { color:#ffabb2; background:#48212d; }
 .prose [data-callout]::before { display:block; font-weight:750; font-size:.9em; margin-bottom:.25rem; }
 .prose [data-callout=tip]::before { content:"要点"; color:var(--link); }

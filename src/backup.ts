@@ -1,6 +1,6 @@
 import {chapterIds} from './chapters';
 const prefix='gta6labo:';
-const keys=['saved','actions:ja','actions:en','catalog:vehicles','catalog:weapons','map:checked','map:stars','goals','chapter','missions:checked'];
+const keys=['saved','actions:ja','actions:en','catalog:vehicles','catalog:weapons','map:checked','map:stars','goals','chapter','missions:checked','trophies:checked'];
 const format='gta6labo.saves';
 const maxBytes=2*1024*1024;
 type Progress=Record<string,string[]>;

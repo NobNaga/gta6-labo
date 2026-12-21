@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
 import { variants } from './image-tools.mjs';
@@ -52,6 +53,37 @@ test('mission badges work in tables, adjacent text and emphasis without consumin
   const table = {headers:['#','Mission'], rows:[['7'],['7']]};
   assert.throws(()=>missionIds([table],'test'),/通し番号/);
   assert.throws(()=>missionIds([{...table,rows:[['#7']]}],'test'),/通し番号/);
+});
+
+test('trophy IDs survive translation, table reordering and explicit precaution badges', async t=>{
+  t.mock.method(console,'error',()=>{});
+  const parser=await createMarkdownProcessor({remarkPlugins:[remarkArticle]});
+  const catalogs=[];
+  for(const lang of ['ja','en']) {
+    const path='src/content/'+lang+'/trophy-list.md';
+    const {body}=parsePost(readFileSync(path,'utf8'));
+    const render=source=>parser.render(source,{fileURL:pathToFileURL(path)});
+    const rows=html=>[...html.matchAll(/<tr data-trophy="([^"]+)" data-grade="([^"]+)">/g)].map(m=>m.slice(1));
+    const {code}=await render(body);
+    const items=rows(code);
+    assert.equal(new Set(items.map(([id])=>id)).size,55);
+    assert.deepEqual(['platinum','gold','silver','bronze'].map(grade=>items.filter(r=>r[1]===grade).length),[1,2,6,46]);
+    assert.equal(code.split('data-badge="missable"').length,2);
+    const lines=body.split('\n');
+    const a=lines.findIndex(line=>line.includes('| Positive Mental Attitude |'));
+    const b=lines.findIndex(line=>line.includes('| Stick Fiddler |'));
+    const badge=lang==='ja'?'【取り逃し注意】':'[Possibly Missable]';
+    lines[a]=lines[a].replace('Positive Mental Attitude','**Positive Mental Attitude '+badge+'**');
+    [lines[a],lines[b]]=[lines[b],lines[a]];
+    const changed=(await render(lines.join('\n'))).code;
+    assert.equal(changed.split('data-badge="missable"').length,2);
+    assert.deepEqual(rows(changed)[items.findIndex(r=>r[0]==='stick-fiddler')],['positive-mental-attitude','bronze']);
+    assert.deepEqual(rows(changed).sort(),items.sort());
+    catalogs.push(items);
+    await assert.rejects(render(body.replace('| Stick Fiddler |','| Positive Mental Attitude |')),/トロフィー/);
+    await assert.rejects(render(body.replace('| Stick Fiddler |','| Unknown |')),/トロフィー/);
+  }
+  assert.deepEqual(catalogs[0],catalogs[1]);
 });
 
 test('chapter saves use the same 91 story mission numbers in both languages',async()=>{

@@ -59,6 +59,7 @@ for (const file of files) {
   let titles = 0;
   let noindex = false;
   let guide;
+  const trophies = new Set();
   const chapterList = /^\/(ja|en)\/missions\/mission-chapter\d+-list\/$/.test(path);
   const likes = [];
   let bodyFound = false;
@@ -86,6 +87,7 @@ for (const file of files) {
     }
     if (tagName === 'h1') titles++;
     if (tagName === 'article') guide = attrs['data-guide-id'];
+    if (tagName === 'tr' && attrs['data-trophy']) trophies.add(attrs['data-trophy']);
     if (attrs['data-like'] !== undefined) likes.push(attrs['data-like']);
     if (attrs.name === 'robots') noindex = attrs.content.includes('noindex');
     if (tagName === 'img' && !attrs.src) fail(path, '画像のパスが空です');
@@ -94,6 +96,9 @@ for (const file of files) {
     if (attrs.property === 'og:image' || attrs.name === 'twitter:image') links.push([path, attrs.content]);
   });
   if (titles !== 1) fail(path, 'H1は1件必要です');
+  if (guide === 'trophy-list' && (trophies.size !== 55 || !html.includes('class="trophy-progress"'))) {
+    fail(path, 'トロフィーの進捗欄・55件の保存IDを確認してください');
+  }
   if (guide && (likes.length !== 1 || likes[0] !== guide)) fail(path, '記事のいいねの重複・欠落またはIDの不一致');
   if (guide && (!bodyFound || /(?:<p[^>]*>[^<]*::map\[|data-guide-map=)/.test(html))) {
     fail(path,'記事本文が空か、地図の記法が正しくありません');

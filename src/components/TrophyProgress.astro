@@ -1,0 +1,48 @@
+---
+import catalog from '../data/trophies.json';
+interface Props { ja: boolean }
+const {ja} = Astro.props;
+const names = {platinum:'プラチナ', gold:'金', silver:'銀', bronze:'銅'};
+const grades = Object.keys(names) as (keyof typeof names)[];
+const total = grades.reduce((sum, grade) => sum + Object.keys(catalog[grade]).length, 0);
+const label = ja ? '取得済み' : 'Earned';
+---
+<div hidden class="trophy-progress" data-nosnippet>
+  <div class="trophy-total">
+    <strong>{label}</strong>
+    <span role="status" aria-label={label} aria-atomic="true"><b>0</b> / {total}</span>
+    <strong class="trophy-percent">0%</strong>
+  </div>
+  <div class="trophy-meter" aria-hidden="true"><i></i></div>
+  <div class="trophy-grades">
+    {grades.map(grade => (
+      <div data-grade={grade}>
+        <svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M6 5H2v2c0 3 2 5 6 5m10-7h4v2c0 3-2 5-6 5M12 15v4m-5 2h10m-8 0v-2h6v2"/>
+          <path fill="currentColor" fill-opacity=".2" d="M6 3h12v4c0 5-3 8-6 8s-6-3-6-8z"/>
+          <path d="M10 6h4"/>
+        </svg>
+        <span>{ja ? names[grade] : grade[0].toUpperCase() + grade.slice(1)}</span>
+        <span><b>0</b> / {Object.keys(catalog[grade]).length}</span>
+      </div>
+    ))}
+  </div>
+  <small>{ja ? '表のチェックはこのブラウザに保存されます。' : 'Your checks are saved in this browser.'}</small>
+</div>
+<style>
+  .trophy-progress {
+    color:var(--title); font-size:.9rem; line-height:1.5; font-variant-numeric:tabular-nums;
+    margin-block:14px 18px; padding:12px; border:1px solid var(--rule); border-radius:12px;
+  }
+  .trophy-total { display:flex; align-items:baseline; gap:10px; }
+  .trophy-total b, .trophy-percent { color:var(--highlight); font-size:1.12rem; font-weight:750; }
+  .trophy-percent { margin-left:auto; }
+  .trophy-meter { height:8px; background:var(--rule); border-radius:8px; margin-top:7px; }
+  .trophy-meter i { display:block; width:0; height:100%; border-radius:inherit; background:var(--highlight); }
+  .trophy-grades { display:grid; grid-template-columns:repeat(4,1fr); margin-block:14px 10px; }
+  .trophy-grades div { display:grid; justify-items:center; gap:2px; }
+  .trophy-grades div + div { border-left:1px solid var(--rule); }
+  .trophy-grades svg { color:var(--grade-color); }
+  .trophy-grades span:first-of-type { font-size:.79rem; font-weight:650; }
+  small { color:var(--secondary); font-size:.78rem; display:block; }
+</style>

@@ -83,7 +83,7 @@ export function setupReader() {
       const node = walker.currentNode as Text;
       const parent = node.parentElement;
       if (!node.data.trim() || !parent || (!parent.getClientRects().length && !parent.closest('.row-detail')) ||
-          parent.closest('button,script,style,.table-tools,.mission-progress,.platform,.sources,.mini-atlas,.story-detail:not([open]) > div')) continue;
+          parent.closest('button,script,style,.table-tools,.mission-progress,.trophy-progress,.platform,.sources,.mini-atlas,.story-detail:not([open]) > div')) continue;
       nodes.push(node);
     }
     const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

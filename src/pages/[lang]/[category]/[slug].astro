@@ -7,6 +7,8 @@ import Platform from '../../../components/Platform.astro';
 import '../../../styles/padKeys.css';
 import ArticleBody from '../../../components/ArticleBody.astro';
 import MissionProgress from '../../../components/MissionProgress.astro';
+import TrophyProgress from '../../../components/TrophyProgress.astro';
+import '../../../styles/checklist.css';
 import { chapterNumber } from '../../../categoryOrder';
 import MediaPicks from '../../../components/MediaPicks.astro';
 import ArticleLike from '../../../components/ArticleLike.astro';
@@ -125,7 +127,10 @@ const tocTitle = ja ? '目次' : 'On this page';
         <div class="prose">
           {controls && <Platform {lang} />}
           <ArticleBody {lang} {toc} {tocTitle} {basic}>
-            <Fragment slot="progress">{missions && <MissionProgress {post} {posts} />}</Fragment>
+            <Fragment slot="progress">
+              {missions && <MissionProgress {post} {posts} />}
+              {post.id === 'trophy-list' && !data.draft && <TrophyProgress {ja} />}
+            </Fragment>
             <Content />
           </ArticleBody>
           {data.sources.length > 0 && <div class="sources">
@@ -169,9 +174,11 @@ const tocTitle = ja ? '目次' : 'On this page';
   import { setupTables } from '../../../tables';
   import { prepareArticleTables } from '../../../articleTables';
   import { setupMissionProgress } from '../../../missionProgress';
+  import { setupTrophyProgress } from '../../../trophyProgress';
   import { setupPadKeys } from '../../../padKeys';
   setupPadKeys();
   prepareArticleTables();
   setupMissionProgress();
+  setupTrophyProgress();
   setupTables('.prose table');
 </script>
