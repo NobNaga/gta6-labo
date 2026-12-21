@@ -3,9 +3,9 @@ title: "GTA 6 Chapter 2 'Paradise Lost' Mission List | All 11 Missions and the T
 description: "The full list of all 11 missions in GTA 6 Chapter 2, 'Paradise Lost,' plus detailed help with the spots players get stuck on: the $15,000 goal that unlocks the finale, and the point-of-no-return checkout."
 image: /assets/thumb-mission-chapter2-list.webp
 pubDate: 2026-12-20T00:01:00+09:00
-updatedDate: 2026-12-21T21:25:00+09:00
+updatedDate: 2026-12-21T21:50:00+09:00
 category: missions
-related: [mission-chapter1-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list, money-making, mission-gone-fishing]
+related: [mission-all-chapters, mission-chapter1-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list, money-making, mission-gone-fishing]
 sources: []
 draft: false
 ---
@@ -78,3 +78,4 @@ Vicki's plan to rob her boss is reported to pay **$10,000, deposited into BuckMe
 - [Chapter 3 'Tits, Ass, Drug Money' mission list](/en/missions/mission-chapter3-list/)
 - [Chapter 4 'Vice City, Baby!' mission list](/en/missions/mission-chapter4-list/)
 - [Chapter 5 'Top of the World, Ma' mission list](/en/missions/mission-chapter5-list/)
+- [Mission list hub: all 5 chapters at a glance](/en/missions/mission-all-chapters/)
