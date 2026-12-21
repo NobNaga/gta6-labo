@@ -2,9 +2,10 @@
 title: "GTA 6 Chapter 4 'Vice City, Baby!' Mission List | All 25 Missions and the Tricky Spots"
 description: "The full list of all 25 missions in GTA 6 Chapter 4, 'Vice City, Baby!'. Covers the move to the Y Hotel, the split-character infiltration stretch, what unlocks the VCIA Takedown airport heist, the two optional jobs that can disappear, and the point of no return at 'Sunset'."
 pubDate: 2026-12-21T21:25:00+09:00
+updatedDate: 2026-12-21T21:50:00+09:00
 image: /assets/thumb-mission-chapter4-list.webp
 category: missions
-related: [mission-chapter3-list, mission-chapter5-list, chapter-unlocks, bank-vault-robbery, rare-vehicles-guide]
+related: [mission-all-chapters, mission-chapter3-list, mission-chapter5-list, chapter-unlocks, bank-vault-robbery, rare-vehicles-guide]
 sources: []
 draft: false
 ---
@@ -109,3 +110,4 @@ This chapter also opens vehicle registration perks. See the [chapter unlock list
 - [Chapter 3 'Tits, Ass, Drug Money' mission list](/en/missions/mission-chapter3-list/)
 - **Chapter 4 'Vice City, Baby!' mission list (this guide)**
 - [Chapter 5 'Top of the World, Ma' mission list](/en/missions/mission-chapter5-list/)
+- [Mission list hub: all 5 chapters at a glance](/en/missions/mission-all-chapters/)
