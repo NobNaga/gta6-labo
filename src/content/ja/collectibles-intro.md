@@ -2,8 +2,10 @@
 title: "GTA6の収集要素まとめ｜種類と総数、100%達成に必要な数"
 description: "GTA6の収集要素はカード、WAiNKスキャン、水中の発見物、瞑想スポットなど多岐にわたります。全種コンプリートが必須ではない点も含め、種類と総数、達成度100%に必要な数を整理します。"
 pubDate: 2026-12-19
+updatedDate: 2026-12-22
 image: /assets/thumb-collectibles-intro.webp
 category: collectibles
+related: [underwater-discoveries-guide, cocaine-flamingos-guide, stunts-guide]
 sources: []
 draft: false
 ---
@@ -29,6 +31,12 @@ GTA6の収集要素は種類が非常に多い一方、**達成度100%に必要�
 | ブレットの狩猟依頼 | 15件 | 全15件 |
 
 数には攻略情報源によって若干の差があり、今後のアップデートで変わる可能性もあります。あくまで目安として捉えてください。
+
+## 種類別の詳しいガイド
+
+- [水中の発見物](/ja/collectibles/underwater-discoveries-guide/)：全33件が必須の収集です
+- [コカイン・フラミンゴ](/ja/collectibles/cocaine-flamingos-guide/)：全125個の見分け方と壊し方です
+- [スタント](/ja/collectibles/stunts-guide/)：全397件の内訳と300件の集め方です
 
 ## 効率よく進めるコツ
 

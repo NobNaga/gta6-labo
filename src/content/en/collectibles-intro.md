@@ -2,8 +2,10 @@
 title: "GTA 6 Collectibles Overview | Every Type, Totals and What 100% Actually Needs"
 description: "GTA 6 hides cards, WAiNK scans, underwater discoveries, meditation spots and much more across Leonida. The good news: 100% completion only asks for a share of most sets. Here is every type, its total and its requirement."
 pubDate: 2026-12-19
+updatedDate: 2026-12-22
 image: /assets/thumb-collectibles-intro.webp
 category: collectibles
+related: [underwater-discoveries-guide, cocaine-flamingos-guide, stunts-guide]
 sources: []
 draft: false
 ---
@@ -29,6 +31,12 @@ The short version: GTA 6 has a huge number of collectible types, but **100% comp
 | Bret's Target Decks | 15 hunts | All 15 |
 
 Counts vary slightly between guides and may shift with updates, so treat these numbers as a guide rather than gospel.
+
+## Detailed guides by type
+
+- [Underwater discoveries](/en/collectibles/underwater-discoveries-guide/): all 33 are required in full
+- [Cocaine flamingos](/en/collectibles/cocaine-flamingos-guide/): how to spot and break all 125
+- [Stunts](/en/collectibles/stunts-guide/): the 397 breakdown and the road to 300
 
 ## How to make steady progress
 
