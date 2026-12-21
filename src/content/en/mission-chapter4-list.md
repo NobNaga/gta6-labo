@@ -2,10 +2,10 @@
 title: "GTA 6 Chapter 4 'Vice City, Baby!' Mission List | All 25 Missions and the Tricky Spots"
 description: "The full list of all 25 missions in GTA 6 Chapter 4, 'Vice City, Baby!'. Covers the move to the Y Hotel, the split-character infiltration stretch, what unlocks the VCIA Takedown airport heist, the two optional jobs that can disappear, and the point of no return at 'Sunset'."
 pubDate: 2026-12-21T21:25:00+09:00
-updatedDate: 2026-12-21T21:55:00+09:00
+updatedDate: 2026-12-21T22:55:00+09:00
 image: /assets/thumb-mission-chapter4-list.webp
 category: missions
-related: [mission-all-chapters, mission-chapter3-list, mission-chapter5-list, chapter-unlocks, bank-vault-robbery, rare-vehicles-guide]
+related: [mission-all-chapters, mission-chapter3-list, mission-chapter5-list, chapter-unlocks, bank-vault-robbery, rare-vehicles-guide, mission-sunset]
 sources: []
 draft: false
 ---
@@ -64,6 +64,8 @@ Counts vary between sources. Including "Pool Day" and "Blood Sweat and Gear" as 
 ### "Sunset" is the point of no return
 
 "Sunset" starts with a message waiting at the Y Hotel front desk and runs straight into the chapter finale and Chapter 5. Free roam stays restricted until "Operation Savage Glory" is done in Chapter 5, so make a manual save in a new slot before you start it.
+
+See our ['Sunset' walkthrough](/en/missions/mission-sunset/) for the start conditions and the full preparation checklist.
 
 Finish timed errands and optional jobs before this mission, not after.
 
@@ -137,3 +139,4 @@ See the [chapter unlock list](/en/basics/chapter-unlocks/) for the full picture 
 - **Chapter 4 'Vice City, Baby!' mission list (this guide)**
 - [Chapter 5 'Top of the World, Ma' mission list](/en/missions/mission-chapter5-list/)
 - [Mission list hub: all 5 chapters at a glance](/en/missions/mission-all-chapters/)
+
