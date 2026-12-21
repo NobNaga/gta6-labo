@@ -2,9 +2,10 @@
 title: "GTA 6 Chapter 1 'Just Like Paradise' Mission List | All 22 Missions"
 description: "GTA 6's story is reported to span 5 chapters and 91 missions. Here is the full list of all 22 missions in Chapter 1, 'Just Like Paradise,' with a one-line summary of each."
 pubDate: 2026-12-19
+updatedDate: 2026-12-21T21:25:00+09:00
 image: /assets/thumb-mission-chapter1-list.webp
 category: missions
-related: [mission-chapter2-list, mission-chapter3-list]
+related: [mission-chapter2-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list]
 sources: []
 draft: false
 ---
@@ -44,3 +45,11 @@ The GTA 6 story is reported to consist of 5 chapters and 91 missions in total. C
 - Missions cannot be replayed in GTA 6. If you want a second chance at a choice or an outcome, a manual save made beforehand is your only safety net.
 - "Tourist Trap" in particular is said to branch in significant ways, so making a manual save before you start it is a good idea.
 - Chapter 1 gradually unlocks systems you will use for the rest of the game, including the banking app, the police scanner, dive spots and Focus. Side activities are easier to approach once their related unlock has arrived.
+
+## Read the chapters in order
+
+- **Chapter 1 'Just Like Paradise' mission list (this guide)**
+- [Chapter 2 'Paradise Lost' mission list](/en/missions/mission-chapter2-list/)
+- [Chapter 3 'Tits, Ass, Drug Money' mission list](/en/missions/mission-chapter3-list/)
+- [Chapter 4 'Vice City, Baby!' mission list](/en/missions/mission-chapter4-list/)
+- [Chapter 5 'Top of the World, Ma' mission list](/en/missions/mission-chapter5-list/)
