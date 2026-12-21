@@ -3,8 +3,9 @@ title: "GTA 6 Chapter 2 'Paradise Lost' Mission List | All 11 Missions and the T
 description: "The full list of all 11 missions in GTA 6 Chapter 2, 'Paradise Lost,' plus detailed help with the spots players get stuck on: the $15,000 goal that unlocks the finale, and the point-of-no-return checkout."
 image: /assets/thumb-mission-chapter2-list.webp
 pubDate: 2026-12-20T00:01:00+09:00
+updatedDate: 2026-12-21T21:25:00+09:00
 category: missions
-related: [mission-chapter1-list, mission-chapter3-list, money-making, mission-gone-fishing]
+related: [mission-chapter1-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list, money-making, mission-gone-fishing]
 sources: []
 draft: false
 ---
@@ -69,3 +70,11 @@ Vicki's plan to rob her boss is reported to pay **$10,000, deposited into BuckMe
 - Most of Chapter 2 is played as Lucia. Jason becomes playable again from Breakfast Run, and free character switching unlocks at Coffee Break.
 - Selling cars opens up in this chapter, which widens your money-making options considerably. For ways to build toward the $15,000 goal, see our money-making guide as well.
 - To repeat the most important point: Checking Out cannot be undone. Make a manual save before starting it so you do not leave the motel's content behind unfinished.
+
+## Read the chapters in order
+
+- [Chapter 1 'Just Like Paradise' mission list](/en/missions/mission-chapter1-list/)
+- **Chapter 2 'Paradise Lost' mission list (this guide)**
+- [Chapter 3 'Tits, Ass, Drug Money' mission list](/en/missions/mission-chapter3-list/)
+- [Chapter 4 'Vice City, Baby!' mission list](/en/missions/mission-chapter4-list/)
+- [Chapter 5 'Top of the World, Ma' mission list](/en/missions/mission-chapter5-list/)
