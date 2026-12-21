@@ -2,6 +2,7 @@
 title: "GTA 6 Best Settings | Controls, Display and Audio Changes to Make First"
 description: "GTA 6 has no graphics mode toggle and reportedly targets 30 fps on every console. What actually helps is motion blur, aim assist and deadzone tuning. Here are the settings to change first, split into controls, display and audio."
 pubDate: 2026-12-19
+updatedDate: 2026-12-21
 image: /assets/thumb-settings-recommended.webp
 category: howto
 sources: []
@@ -20,6 +21,8 @@ The short version: GTA 6 has no Performance or Quality mode, and it reportedly r
 | HDR calibration | Calibrate in-game for your TV | The console-level HDR settings reportedly do not carry over |
 
 On an HDR TV around 1,000 nits, values often suggested are Max Brightness 2,000, Paper White 35 and Black Levels 20. Treat those as a starting point and fine-tune in a dark room using the on-screen samples.
+
+If motion sickness is your main concern, see our dedicated [motion sickness settings](/en/howto/motion-sickness-settings/) guide, which orders the comfort changes by impact.
 
 ## Controls and aiming recommendations
 
