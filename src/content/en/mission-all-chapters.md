@@ -111,7 +111,7 @@ See the full [Chapter 5 mission list](/en/missions/mission-chapter5-list/).
 
 ### Chapter 4
 
-- "VCIA Takedown" needs every airport prep mission plus "Headliners" completed.
+- "VCIA Takedown" needs every airport prep mission plus "Headliners" completed. See the [VCIA Takedown walkthrough](/en/missions/mission-vcia-takedown/).
 - Two optional jobs disappear as you progress: Lucia's phone job is time-sensitive, and "Bad Driver!" vanishes once "Power Play" starts.
 - "Sunset" is the point of no return. See the ['Sunset' walkthrough](/en/missions/mission-sunset/) for how it starts and what to finish first.
 

@@ -2,10 +2,10 @@
 title: "GTA 6 Chapter 4 'Vice City, Baby!' Mission List | All 25 Missions and the Tricky Spots"
 description: "The full list of all 25 missions in GTA 6 Chapter 4, 'Vice City, Baby!'. Covers the move to the Y Hotel, the split-character infiltration stretch, what unlocks the VCIA Takedown airport heist, the two optional jobs that can disappear, and the point of no return at 'Sunset'."
 pubDate: 2026-12-21T21:25:00+09:00
-updatedDate: 2026-12-21T22:55:00+09:00
+updatedDate: 2026-12-21T22:45:00+09:00
 image: /assets/thumb-mission-chapter4-list.webp
 category: missions
-related: [mission-all-chapters, mission-chapter3-list, mission-chapter5-list, chapter-unlocks, bank-vault-robbery, rare-vehicles-guide, mission-sunset]
+related: [mission-all-chapters, mission-vcia-takedown, mission-chapter3-list, mission-chapter5-list, chapter-unlocks, bank-vault-robbery, rare-vehicles-guide]
 sources: []
 draft: false
 ---
@@ -65,8 +65,6 @@ Counts vary between sources. Including "Pool Day" and "Blood Sweat and Gear" as 
 
 "Sunset" starts with a message waiting at the Y Hotel front desk and runs straight into the chapter finale and Chapter 5. Free roam stays restricted until "Operation Savage Glory" is done in Chapter 5, so make a manual save in a new slot before you start it.
 
-See our ['Sunset' walkthrough](/en/missions/mission-sunset/) for the start conditions and the full preparation checklist.
-
 Finish timed errands and optional jobs before this mission, not after.
 
 ### Two optional jobs can disappear
@@ -85,6 +83,8 @@ The second is "Bad Driver!" [Optional], which opens around "Party Hard" and disa
 The prep jobs are split between Jason and Lucia, and the game does not label whose is whose. If a marker is missing, check that you are playing the right character. The list above now shows who plays each job in its "Play as" column.
 
 During the heist's final fight, pick up Francisco's LMG-6 from the ground. It is a unique weapon and reportedly cannot be obtained later. After the heist, Yasmani's optional job "That's Where the Money Is..." unlocks free-roam bank vault robberies (see our [bank vault robbery guide](/en/missions/bank-vault-robbery/)).
+
+For the full step-by-step, see the [VCIA Takedown walkthrough](/en/missions/mission-vcia-takedown/).
 
 ### After "Making Gainz," the pair must stay apart in public
 
@@ -139,4 +139,3 @@ See the [chapter unlock list](/en/basics/chapter-unlocks/) for the full picture 
 - **Chapter 4 'Vice City, Baby!' mission list (this guide)**
 - [Chapter 5 'Top of the World, Ma' mission list](/en/missions/mission-chapter5-list/)
 - [Mission list hub: all 5 chapters at a glance](/en/missions/mission-all-chapters/)
-

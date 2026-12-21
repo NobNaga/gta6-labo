@@ -2,10 +2,10 @@
 title: "GTA6 チャプター4「Vice City, Baby!」ミッション一覧｜全25ミッションと詰まりやすいポイント"
 description: "GTA6チャプター4「Vice City, Baby!」の全25ミッションを一覧にまとめます。Yホテルへの移住、別行動になる潜入期間、空港強盗「VCIA Takedown」の解放条件、消える任意ミッションと後戻りできない「Sunset」まで、詰まりやすいポイントも解説します。"
 pubDate: 2026-12-21T21:25:00+09:00
-updatedDate: 2026-12-21T22:55:00+09:00
+updatedDate: 2026-12-21T22:45:00+09:00
 image: /assets/thumb-mission-chapter4-list.webp
 category: missions
-related: [mission-all-chapters, mission-chapter3-list, mission-chapter5-list, chapter-unlocks, bank-vault-robbery, rare-vehicles-guide, mission-sunset]
+related: [mission-all-chapters, mission-vcia-takedown, mission-chapter3-list, mission-chapter5-list, chapter-unlocks, bank-vault-robbery, rare-vehicles-guide]
 sources: []
 draft: false
 ---
@@ -65,8 +65,6 @@ draft: false
 
 「Sunset」はYホテルのフロントに届いた伝言から始まり、そのまま最終ミッションとチャプター5へ進みます。自由行動はチャプター5の「サベージグローリー作戦」が終わるまで制限されるため、始める前に別スロットへ手動セーブを残してください。
 
-開始条件と事前準備の詳細は[「Sunset」攻略](/ja/missions/mission-sunset/)にまとめています。
-
 期限付きの用事や任意の仕事は、このミッションより前に片付けておくのが安全です。
 
 ### 消えてしまう任意ミッションが2つある
@@ -85,6 +83,8 @@ draft: false
 準備ミッションはジェイソン担当とルシア担当に分かれていて、どちら担当かはゲーム内で明示されません。マーカーが出ないときは、操作キャラクターが合っているか確認してください。担当の内訳は上の一覧表の操作キャラ欄でも確認できます。
 
 強盗の最終局面では、ユニーク武器「Francisco's LMG-6」が落ちています。後からは入手できないとされているため、戦闘中に必ず拾ってください。強盗のあとは、ヤスマニの任意ミッション「そこに金があるから（That's Where the Money Is…）」でフリーロームの銀行金庫強盗が解放されます（[銀行の金庫室強盗](/ja/missions/bank-vault-robbery/)も参照してください）。
+
+解放条件から当日の手順までの詳細は、[「VCIA Takedown」攻略](/ja/missions/mission-vcia-takedown/)にまとめています。
 
 ### 「Making Gainz」以降、2人は人前で一緒にいられない
 
@@ -139,4 +139,3 @@ draft: false
 - **チャプター4「Vice City, Baby!」ミッション一覧（この記事）**
 - [チャプター5「Top of the World, Ma」ミッション一覧](/ja/missions/mission-chapter5-list/)
 - [全5チャプターの概要とミッション一覧（ハブ）](/ja/missions/mission-all-chapters/)
-

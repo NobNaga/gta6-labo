@@ -111,7 +111,7 @@ GTA6の本編は、全5チャプター・91ミッションです。各章の概�
 
 ### チャプター4
 
-- 「VCIA Takedown」は、空港まわりの準備ミッション全部と「Headliners」の完了が条件です。
+- 「VCIA Takedown」は、空港まわりの準備ミッション全部と「Headliners」の完了が条件です。手順は[「VCIA Takedown」攻略](/ja/missions/mission-vcia-takedown/)にまとめています。
 - 任意ミッションは2件が進行で消えます。電話の仕事は期限付きで、「Bad Driver!」は「Power Play」開始で消滅します。
 - 「Sunset」は後戻りできない地点です。開始条件と事前準備は[「Sunset」攻略](/ja/missions/mission-sunset/)にまとめています。
 
