@@ -37,6 +37,9 @@ Counts vary slightly between guides and may shift with updates, so treat these n
 - [Underwater discoveries](/en/collectibles/underwater-discoveries-guide/): all 33 are required in full
 - [Cocaine flamingos](/en/collectibles/cocaine-flamingos-guide/): how to spot and break all 125
 - [Stunts](/en/collectibles/stunts-guide/): the 397 breakdown and the road to 300
+- [Collectible cards](/en/collectibles/collectible-cards-guide/): finishing 15 of the 18 sets out of 480 cards
+- [Magazines, books and comics](/en/collectibles/magazines-books-comics-guide/): 30 of 34 reads, plus the nine timed copies
+- [Bret's Target Decks](/en/collectibles/bret-target-decks-guide/): all 15 hunting jobs are required in full
 
 ## How to make steady progress
 

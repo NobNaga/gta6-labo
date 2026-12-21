@@ -37,6 +37,9 @@ GTA6の収集要素は種類が非常に多い一方、**達成度100%に必要�
 - [水中の発見物](/ja/collectibles/underwater-discoveries-guide/)：全33件が必須の収集です
 - [コカイン・フラミンゴ](/ja/collectibles/cocaine-flamingos-guide/)：全125個の見分け方と壊し方です
 - [スタント](/ja/collectibles/stunts-guide/)：全397件の内訳と300件の集め方です
+- [コレクションカード](/ja/collectibles/collectible-cards-guide/)：全480枚から15セットをそろえる集め方です
+- [雑誌・本・コミック](/ja/collectibles/magazines-books-comics-guide/)：全34件のうち30件と、取り逃し注意の9件です
+- [ブレットの狩猟依頼](/ja/collectibles/bret-target-decks-guide/)：全15件が必須の狩猟依頼です
 
 ## 効率よく進めるコツ
 
