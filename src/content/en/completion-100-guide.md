@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 100% Completion Guide: All 35 Requirements and the Efficient Order"
+title: "100% Completion Guide: All 35 Requirements and the Efficient Order"
 description: "GTA 6 reaches 100% when you clear the 35-item checklist that appears after the story. This guide lists every requirement, the 11 rows with no buffer, and what to do during the story versus after it."
 pubDate: 2026-12-22T01:52:00+09:00
 image: /assets/thumb-completion-100-guide.webp
