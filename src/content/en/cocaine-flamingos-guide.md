@@ -31,6 +31,8 @@ Breaking a statue is what adds to your count. A cocaine packet drops out of it, 
 
 ::table[facts]
 
+| Item | Details |
+| --- | --- |
 | Total | 125 |
 | Needed for 100% | 100 |
 | Track progress | Progress → Collections → Exploration |
