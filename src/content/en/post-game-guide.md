@@ -2,9 +2,10 @@
 title: "GTA 6 Post-Game Guide: What to Do After Beating the Story"
 description: "After the credits, GTA 6 returns you to free roam just before the finale, with both Jason and Lucia playable. This guide organizes what unlocks (cheats and the 100% Completion checklist), how to see another ending, and the endgame that remains: trophies, collectibles, side missions and repeatable free-roam robberies, with links to the detailed guides."
 pubDate: 2026-12-20T23:58:00+09:00
+updatedDate: 2026-12-22
 image: /assets/thumb-post-game-guide.webp
 category: basics
-related: [chapter-unlocks, cheat-codes, trophy-list, missable-elements]
+related: [completion-100-guide, cheat-codes, trophy-list, missable-elements]
 sources: []
 draft: false
 ---
@@ -37,6 +38,8 @@ One caution: **while cheats are active, trophies and achievements are disabled f
 ## Unlock 2: the 100% Completion checklist
 
 The post-game adds a **100% Completion checklist** under Progress and Stats. Everything you did during the story already counts, so the rest is a matter of working through the list.
+
+Every one of the 35 requirements is listed in the [100% completion guide](/en/basics/completion-100-guide/).
 
 The key point is that **nothing on the checklist itself is missable**, because most categories only ask for part of their totals:
 

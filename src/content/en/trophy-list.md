@@ -3,8 +3,9 @@ title: "GTA6 Trophy List: All 55 Trophies, Grades and the One to Watch"
 description: "GTA6 has 55 trophies on PS5: 1 Platinum, 2 Gold, 6 Silver and 46 Bronze. This guide lists every trophy name, grade and requirement, plus the one trophy reported as missable. On Xbox the same list appears as achievements worth 1,000G."
 image: /assets/thumb-trophy-list.webp
 pubDate: 2026-12-19T23:55:00+09:00
+updatedDate: 2026-12-22
 category: basics
-related: [beginner-tips, collectibles-intro, mission-chapter1-list]
+related: [completion-100-guide, collectibles-intro, mission-chapter1-list]
 sources: []
 draft: false
 ---
@@ -27,6 +28,8 @@ The tables below include the 28 hidden trophies, whose names reference story mis
 | --- | --- | --- |
 | Vice Got a Price! | Platinum | Earn every other trophy |
 | A Long Road | Gold | Attain 100% completion |
+
+Every requirement for 100% is listed in the [100% completion guide](/en/basics/completion-100-guide/).
 
 ## Story trophies (12)
 

@@ -5,7 +5,7 @@ pubDate: 2026-12-19
 updatedDate: 2026-12-22
 image: /assets/thumb-collectibles-intro.webp
 category: collectibles
-related: [underwater-discoveries-guide, cocaine-flamingos-guide, stunts-guide]
+related: [completion-100-guide, underwater-discoveries-guide, cocaine-flamingos-guide]
 sources: []
 draft: false
 ---
@@ -31,6 +31,8 @@ GTA6の収集要素は種類が非常に多い一方、**達成度100%に必要�
 | ブレットの狩猟依頼 | 15件 | 全15件 |
 
 数には攻略情報源によって若干の差があり、今後のアップデートで変わる可能性もあります。あくまで目安として捉えてください。
+
+100%全体の要件と進め方は、[100%達成ガイド](/ja/basics/completion-100-guide/)にまとめています。
 
 ## 種類別の詳しいガイド
 

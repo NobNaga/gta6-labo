@@ -2,9 +2,10 @@
 title: "GTA6 クリア後にできること｜解放要素と残るやりこみまとめ"
 description: "GTA6のストーリーをクリアすると、最終ミッション直前のフリーロームに戻って両主人公で遊び続けられます。クリア後に解放されるチートと達成度100%チェックリスト、別エンディングの見方、残るやりこみ（トロフィー、収集、サイドミッション、フリーローム強盗）を既存ガイドへのリンク付きで整理します。"
 pubDate: 2026-12-20T23:58:00+09:00
+updatedDate: 2026-12-22
 image: /assets/thumb-post-game-guide.webp
 category: basics
-related: [chapter-unlocks, cheat-codes, trophy-list, missable-elements]
+related: [completion-100-guide, cheat-codes, trophy-list, missable-elements]
 sources: []
 draft: false
 ---
@@ -39,6 +40,8 @@ GTA6はストーリーをクリアしても終わりではありません。エ�
 ## 解放2：達成度100%チェックリスト
 
 クリア後は、進行状況メニューのステータス内に**100%チェックリスト**が現れます。ストーリー中に進めた分もすべて集計済みなので、残りはここを見ながら埋めていく形です。
+
+全35項目の内訳と進め方は、[100%達成ガイド](/ja/basics/completion-100-guide/)にまとめています。
 
 ポイントは、**チェックリストの項目自体には取り逃しがない**ことです。多くのカテゴリは総数の一部で達成扱いになります。
 

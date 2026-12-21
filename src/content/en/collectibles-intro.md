@@ -5,7 +5,7 @@ pubDate: 2026-12-19
 updatedDate: 2026-12-22
 image: /assets/thumb-collectibles-intro.webp
 category: collectibles
-related: [underwater-discoveries-guide, cocaine-flamingos-guide, stunts-guide]
+related: [completion-100-guide, underwater-discoveries-guide, cocaine-flamingos-guide]
 sources: []
 draft: false
 ---
@@ -31,6 +31,8 @@ The short version: GTA 6 has a huge number of collectible types, but **100% comp
 | Bret's Target Decks | 15 hunts | All 15 |
 
 Counts vary slightly between guides and may shift with updates, so treat these numbers as a guide rather than gospel.
+
+For the full 100% picture, see the [100% completion guide](/en/basics/completion-100-guide/).
 
 ## Detailed guides by type
 
