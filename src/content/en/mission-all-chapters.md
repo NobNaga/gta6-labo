@@ -3,8 +3,9 @@ title: "GTA 6 Mission List | All 5 Chapters, 91 Missions, and Every Point of No 
 description: "Every GTA 6 story mission, organized by chapter: all 91 missions across 5 chapters, with each chapter's mission count, main setting, point of no return, and links to the full chapter lists."
 pubDate: 2026-12-21T21:45:00+09:00
 image: /assets/thumb-mission-all-chapters.webp
+updatedDate: 2026-12-21T22:39:00+09:00
 category: missions
-related: [mission-chapter1-list, chapter-unlocks, missable-elements]
+related: [mission-chapter1-list, mission-checking-out, chapter-unlocks, missable-elements]
 sources: []
 draft: false
 ---
@@ -98,7 +99,7 @@ See the full [Chapter 5 mission list](/en/missions/mission-chapter5-list/).
 
 ### Chapter 2
 
-- The $15,000 for "Checking Out" is counted on the story-goal side. Cash in hand or a BuckMe balance alone will not open it.
+- The $15,000 for "Checking Out" is counted on the story-goal side. Cash in hand or a BuckMe balance alone will not open it. See the [Checking Out walkthrough](/en/missions/mission-checking-out/) for details.
 - The car to steal in "Daily Driver" is a white, open-top '82 Canis Crawler.
 
 ### Chapter 3

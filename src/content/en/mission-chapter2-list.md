@@ -3,9 +3,9 @@ title: "GTA 6 Chapter 2 'Paradise Lost' Mission List | All 11 Missions and the T
 description: "The full list of all 11 missions in GTA 6 Chapter 2, 'Paradise Lost,' with playable characters, rewards and unlocks — plus detailed help with the spots players get stuck on: the $15,000 goal that unlocks the finale, and the point-of-no-return checkout."
 image: /assets/thumb-mission-chapter2-list.webp
 pubDate: 2026-12-20T00:01:00+09:00
-updatedDate: 2026-12-21T21:59:00+09:00
+updatedDate: 2026-12-21T22:39:00+09:00
 category: missions
-related: [mission-all-chapters, mission-chapter1-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list, money-making, mission-gone-fishing]
+related: [mission-all-chapters, mission-checking-out, mission-chapter1-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list, money-making, mission-gone-fishing]
 sources: []
 draft: false
 ---
@@ -41,6 +41,8 @@ Alongside these, smaller story objectives run in parallel, such as looking after
 This is the chapter's biggest gate. Unlocking it is reported to require raising $15,000 under the story goal "Prepare for Vice City." The key point: **the cash in your pocket and the balance shown in the BuckMe banking app are not the same thing as the story goal's progress.** Even with money in your wallet, the mission stays locked until the goal itself reaches $15,000. If you are short, build the total up with legitimate earnings such as the car selling unlocked in this chapter.
 
 Just as important: **once you start Checking Out, there is no going back.** The Starlet Motel stops being usable as a base afterward, and anything left inside, such as collectibles, can reportedly no longer be picked up there. Missions cannot be replayed in GTA 6, so make a manual save first and finish any motel business before you start it.
+
+For the full step-by-step, see our [Checking Out walkthrough](/en/missions/mission-checking-out/).
 
 ### Daily Driver: it is easy to steal the wrong car
 
