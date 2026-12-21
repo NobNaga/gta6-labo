@@ -2,10 +2,9 @@
 title: "GTA 6 Mission List | All 5 Chapters, 91 Missions, and Every Point of No Return"
 description: "Every GTA 6 story mission, organized by chapter: all 91 missions across 5 chapters, with each chapter's mission count, main setting, point of no return, and links to the full chapter lists."
 pubDate: 2026-12-21T21:45:00+09:00
-updatedDate: 2026-12-21T22:45:00+09:00
 image: /assets/thumb-mission-all-chapters.webp
 category: missions
-related: [mission-chapter1-list, mission-cartel-heist, chapter-unlocks, missable-elements]
+related: [mission-chapter1-list, chapter-unlocks, missable-elements]
 sources: []
 draft: false
 ---
@@ -76,8 +75,6 @@ The longest chapter, set in Vice City. From a Bayside apartment, you build towar
 
 See the full [Chapter 3 mission list](/en/missions/mission-chapter3-list/).
 
-For a full walkthrough of the finale, see [The Cartel Heist guide](/en/missions/mission-cartel-heist/).
-
 ### Chapter 4 "Vice City, Baby!" (25 missions)
 
 Based at the Y Hotel in Vice City, the pair run separate infiltrations. The airport heist "VCIA Takedown" is the centerpiece, and some optional jobs are on a timer.
@@ -116,6 +113,7 @@ See the full [Chapter 5 mission list](/en/missions/mission-chapter5-list/).
 
 ### Chapter 5
 
+- "Operation Savage Glory" runs about 50 minutes. See the [Operation Savage Glory walkthrough](/en/missions/mission-savage-glory/) for the steps.
 - Keep manual saves before "Protective Custody" and before the final mission.
 - A large payment comes late in the chapter, so keep a comfortable cash buffer.
 

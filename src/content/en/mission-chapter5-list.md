@@ -2,10 +2,10 @@
 title: "GTA 6 Chapter 5 'Top of the World, Ma' Mission List | All 7 Missions and Pre-Ending Cautions"
 description: "The full list of all 7 missions in GTA 6's final chapter, Chapter 5 'Top of the World, Ma' (story missions 85-91). Covers the point of no return, when to keep manual saves, and what opens up after the ending."
 pubDate: 2026-12-21T21:15:00+09:00
-updatedDate: 2026-12-21T21:55:00+09:00
+updatedDate: 2026-12-21T22:45:00+09:00
 image: /assets/thumb-mission-chapter5-list.webp
 category: missions
-related: [mission-all-chapters, mission-chapter4-list, mission-chapter3-list, post-game-guide, clear-time-guide, missable-elements]
+related: [mission-savage-glory, mission-all-chapters, mission-chapter4-list, post-game-guide, clear-time-guide, missable-elements]
 sources: []
 draft: false
 ---
@@ -65,6 +65,8 @@ It is a large sum, so keeping funds in reserve from early in the chapter, includ
 Mission 89 pays $50,000, and it also unlocks the "Snow Storm" trophy.
 
 Finishing it brings free roam back and makes the Pegassi Residences penthouse your base. Your confiscated weapons, gear and outfits are returned as well. Finish any side content you care about before the chapter's final stretch begins.
+
+See the [Operation Savage Glory walkthrough](/en/missions/mission-savage-glory/) for the full step-by-step.
 
 ### Ending branches are folded below
 

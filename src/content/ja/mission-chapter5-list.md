@@ -2,10 +2,10 @@
 title: "GTA6 チャプター5「Top of the World, Ma」ミッション一覧｜全7ミッションとエンディング前の注意点"
 description: "GTA6の最終チャプター5「Top of the World, Ma」の全7ミッション（通し番号85〜91）を一覧にまとめます。後戻りできない地点、手動セーブを残すタイミング、クリア後の進め方も解説します。"
 pubDate: 2026-12-21T21:15:00+09:00
-updatedDate: 2026-12-21T21:55:00+09:00
+updatedDate: 2026-12-21T22:45:00+09:00
 image: /assets/thumb-mission-chapter5-list.webp
 category: missions
-related: [mission-all-chapters, mission-chapter4-list, mission-chapter3-list, post-game-guide, clear-time-guide, missable-elements]
+related: [mission-savage-glory, mission-all-chapters, mission-chapter4-list, post-game-guide, clear-time-guide, missable-elements]
 sources: []
 draft: false
 ---
@@ -65,6 +65,8 @@ draft: false
 89番は、報酬$50,000が得られるミッションです。トロフィー「Snow Storm」も同時に得られます。
 
 クリアすると自由行動が戻り、ペガッシ・レジデンスのペントハウスが拠点になります。没収されていた武器や装備も手元に戻ります。寄り道で済ませたい要素は、この先の節目が来る前に片付けておいてください。
+
+手順の詳細は[「Operation Savage Glory」攻略](/ja/missions/mission-savage-glory/)にまとめています。
 
 ### エンディングの分岐は折りたたみにまとめました
 
