@@ -24,15 +24,21 @@ export const defaultGuideImage = '/assets/guide-default.webp';
 export const thumbnail = (src:string) => import.meta.env.DEV ? src :
   src.replace(/^\/assets\/((?:thumb-[\w-]+|guide-default)\.webp)$/, '/assets/preview/$1');
 const images = new Map<string, Promise<string>>();
-function guideImage(src?: string) {
-  if (!src) return defaultGuideImage;
+const dimensions = new Map<string,{width:number;height:number}>();
+export const coverDimensions = (src:string) => dimensions.get(src);
+function guideImage(path?:string):string|Promise<string> {
+  const src=path || defaultGuideImage;
   if (!src.startsWith('/assets/')) return src;
   // Decode each file once per build. A text file containing Base64 can have a .webp extension.
   const cached = images.get(src);
   if (cached && !import.meta.env.DEV) return cached;
-  const checked = sharp('public' + src).raw().toBuffer().then(() => src).catch(() => {
+  const checked = sharp('public' + src).rotate().raw().toBuffer({resolveWithObject:true}).then(({info}) => {
+    dimensions.set(src,{width:info.width,height:info.height});
+    return src;
+  }).catch((err) => {
+    if (src===defaultGuideImage) throw err;
     console.warn('[thumbnail] ' + src + ' が未登録か画像として読み込めません。共通画像を使用します。');
-    return defaultGuideImage;
+    return guideImage(defaultGuideImage);
   });
   images.set(src, checked);
   return checked;

@@ -13,7 +13,7 @@ import '../../../styles/article.css';
 import { articleData } from '../../../articleData';
 import { relatedGuides } from '../../../related';
 import { onFoot } from '../../../reference';
-import { languages, categories, guides, guideUrl, hasSpoilers, thumbnail } from '../../../guides';
+import { languages, categories, guides, guideUrl, hasSpoilers, coverDimensions } from '../../../guides';
 
 export async function getStaticPaths() {
   const posts = (await Promise.all(languages.map(guides))).flat();
@@ -26,6 +26,7 @@ const { post } = Astro.props;
 const { data, collection: lang } = post;
 const ja = lang === 'ja';
 const protectedGuide = hasSpoilers(post);
+const cover = data.image ? coverDimensions(data.image) : undefined;
 const Body = protectedGuide ? 'details' : 'div';
 const review = data.review;
 const checked = review?.date.toISOString().slice(0, 10);
@@ -76,7 +77,6 @@ const tocTitle = ja ? '目次' : 'On this page';
   <article data-guide-id={data.draft ? undefined : post.id}>
     <div class="article-title">
       <h1>{data.draft && (ja ? '【下書き】' : '[Draft] ')}{data.title}</h1>
-      {data.image && <img class="article-hero article-hero-top" width="64" height="48" src={thumbnail(data.image)} loading="lazy" alt="" />}
     </div>
     <div class="byline">
       <span>{data.updatedDate ? (ja ? '更新日' : 'Updated') : (ja ? '公開日' : 'Published')} <time datetime={date}>{date.replaceAll('-', '.')}</time></span>
@@ -104,10 +104,13 @@ const tocTitle = ja ? '目次' : 'On this page';
           <Icon name="next" size={18} />
         </span>
       </summary>}
-      <ReaderTools {lang} />
       <div class="reading">
+        <ReaderTools {lang} />
         <aside>
-          {data.image && <img class="article-hero" src={data.image} loading="lazy" alt="" />}
+          {data.image && <img class="article-hero" src={data.image} alt=""
+            width={cover?.width} height={cover?.height}
+            style={cover ? {'--cover-ratio':cover.width/cover.height} : undefined}
+            loading={protectedGuide?'lazy':'eager'} fetchpriority={protectedGuide?'auto':'high'} />}
           {toc.length > 1 && <nav class="toc" aria-label={tocTitle}>
             <strong><Icon name="list"/>{tocTitle}</strong>
             <ol>{toc.map(h => <li><a href={'#' + h.slug}>{h.text}</a></li>)}</ol>
