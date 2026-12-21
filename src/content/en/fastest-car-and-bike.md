@@ -1,7 +1,8 @@
 ---
 title: "The Fastest Car and Bike in GTA 6 | Top-Speed Top 5s"
-description: "We compare the fastest car and the fastest bike in GTA 6 by the in-game speed rating and reported measured top speeds. The Truffade Thrax leads the cars and the Principe Burnished Alvino leads the bikes, with top 5s, how to get them, and how tuning changes the order."
+description: "We compare the fastest car and bike in GTA 6 by the in-game speed rating and reported top speeds. Stock, the Truffade Thrax and the Principe Burnished Alvino lead; fully tuned, the Fathom FR36 and the Burnished Alvino take over. Includes top 5s and how to get them."
 pubDate: 2026-12-21T16:15:00+09:00
+updatedDate: 2026-12-21T17:28:00+09:00
 image: /assets/thumb-fastest-car-and-bike.webp
 category: system
 related: [best-vehicles-ranking, vehicle-customization, key-cloner-guide]
@@ -11,7 +12,7 @@ draft: false
 
 The fastest car in GTA 6 is the **Truffade Thrax** (speed 8.7), and the fastest bike is the **Principe Burnished Alvino** (speed 7.6). The bike's number one is a one-off special version, so the order among standard models looks different.
 
-This article ranks top speed only. For all-round picks, see our [fastest vehicles ranking](/en/system/best-vehicles-ranking/); every vehicle's stats are in the [vehicle database](/en/vehicles/).
+This article ranks top speed only. Alongside the stock order, we also check the fastest vehicles after tuning. For all-round picks, see our [fastest vehicles ranking](/en/system/best-vehicles-ranking/); every vehicle's stats are in the [vehicle database](/en/vehicles/).
 
 ## How this ranking works
 
@@ -95,14 +96,37 @@ Top speed and acceleration are different things, though. The Grotti Itali RSX, f
 
 Bikes are small, and slipping through traffic or down narrow alleys is something no car can match. Without a long straight, the corner arrives before the top-speed gap ever shows.
 
-## Tuning changes the top speed
+## Tuning reshuffles the order
 
-- Performance parts raise the speed rating
-- The fastest tuned vehicle is a different ranking from the fastest stock one
+- The fastest tuned car is the unassuming Fathom FR36
+- The Burnished Alvino stretches to a speed rating of 8.0
+- Gains differ by vehicle, and slower vehicles gain the most
 
-Every ranking in this article uses stock, unmodified vehicles. Fitting performance parts at a specialist shop raises the speed rating, and a fully tuned Emerus is reported to pass 9.0.
+The car winner is the **Fathom FR36**. It rates only about 5.4 stock, but the Hot Rod Build-Elite kit at Stockyard Speedshop takes it to 9.9, past every special version.
 
-Bikes are the same: a race build kit is reported to lift the SFB 1000 to 7.6, level with the stock Burnished Alvino. Keep "fastest stock" and "fastest tuned" as separate questions.
+The FR36 spawns around the raceway in Port Gellhorn and carries no tracker. Registration costs $3,650, and reports put the kit between $20,275 and $21,050.
+
+> [!WARNING]
+> 9.9 is the rating, not a timed result. Whether it out-runs a fully tuned Thrax, reported at around 9.2, is still disputed.
+
+The bike winner is the **Burnished Alvino**. A road-focused full build at Two Wheel Fury Motorsports (about $14,800) takes it to speed 8.0 and acceleration 8.7.
+
+Once registered, it becomes your personal bike, and the name shown when you climb on carries the owner's name. The figures above are for that fully built state.
+
+A full build is also reported to take the SFB 1000 to 8.2. That figure rests on a single source, so we treat it as a reported example.
+
+::table[normal]
+
+| Part | Price guide | Main effect |
+| --- | --- | --- |
+| Engine (Stages 1-4) | $900-$7,200 | Speed and acceleration |
+| Transmission (Levels 1-3) | $600-$3,700 | Acceleration |
+| Induction (turbo and more) | About $700-$5,400 | Speed and acceleration |
+| Nitrous | $5,000 | Boost while active |
+
+Performance parts cost the same on every vehicle. The gains differ: the faster a vehicle already is, the less it gains.
+
+One tuning study measured the top engine step at +1.5 speed on a slow car, but only +0.2 on the Thrax. Check the shop preview before you pay.
 
 See our [vehicle customization guide](/en/system/vehicle-customization/) for how tuning works.
 
@@ -132,4 +156,5 @@ The Thrax, Emerus and SFB 1000 are not yet registered in our database, so their 
 - The fastest bike is the special Principe Burnished Alvino (7.6); among standard models, the Nagasaki SFB 1000 (7.1)
 - Among database-registered vehicles, the Pegassi Vitello (8.2) and Principe Alvino V1 (6.9) are the fastest car and bike
 - Cars beat bikes on top-speed rating, but bikes answer back with acceleration and agility
-- Tuning raises the speed rating, so judge stock and tuned vehicles separately
+- Fully tuned, the fastest car is the Fathom FR36 (9.9 with the kit) and the fastest bike is the Burnished Alvino (8.0 with a full build)
+- Tuning gains differ by vehicle, and slower vehicles gain the most
