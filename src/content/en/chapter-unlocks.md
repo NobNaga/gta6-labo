@@ -2,6 +2,7 @@
 title: "GTA 6 Unlocks by Chapter | When Everything Opens Up"
 description: "A chapter-by-chapter list of what unlocks in GTA 6 and when. From the police scanner and Focus in Chapter 1, car selling and pawn shop robberies in Chapter 2, the Key Cloner and small bank robberies in Chapter 3, and the bank vault robbery late in Chapter 4, to cheat codes after the story."
 pubDate: 2026-12-20T23:07:00+09:00
+updatedDate: 2026-12-21T21:55:00+09:00
 image: /assets/thumb-chapter-unlocks.webp
 category: basics
 related: [mission-chapter1-list, mission-chapter2-list, key-cloner-guide, bank-vault-robbery, cheat-codes, evergreen-cabin-guide]
@@ -19,7 +20,8 @@ Here is the short answer: GTA 6 unlocks its systems step by step as the chapters
 | Chapter 1 | Police scanner | Mission "Unwanted Attention" |
 | Chapter 1 | Diving spots / using the pawn shop | Reported to open after the mission "Island Dreams" |
 | Chapter 1 | BuckMe bank app account | Mission "Buck Me" |
-| Chapter 1 | Focus ability | Mission "Down to Earth" |
+| Chapter 1 | Focus ability | Mission "Gone Fishing" |
+| Chapter 1 | Combat Focus | Mission "Down to Earth" |
 | Chapter 2 | Car scanning (WAiNK) / slim jim / car registration and selling | Mission "Moses" |
 | Chapter 2 | Playing as Jason again | From the mission "Breakfast Run" onward |
 | Chapter 2 | Character switching | Mission "Coffee Break" |

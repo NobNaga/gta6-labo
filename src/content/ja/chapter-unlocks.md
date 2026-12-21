@@ -2,6 +2,7 @@
 title: "GTA6 チャプター別 解放要素一覧｜いつ何が使えるようになるか"
 description: "GTA6でチャプターごとに解放される要素を一覧にまとめます。第1章の警官スキャナーやフォーカスから、第2章の車売却と質屋強盗、第3章のキークローナーや小型銀行強盗、第4章終盤の金庫室強盗、クリア後のチートまで、解放時期と条件を表で整理します。"
 pubDate: 2026-12-20T23:07:00+09:00
+updatedDate: 2026-12-21T21:55:00+09:00
 image: /assets/thumb-chapter-unlocks.webp
 category: basics
 related: [mission-chapter1-list, mission-chapter2-list, key-cloner-guide, bank-vault-robbery, cheat-codes, evergreen-cabin-guide]
@@ -21,7 +22,8 @@ GTA6の解放要素はチャプターの進行に沿って段階的に開いて�
 | 第1章 | 警官スキャナー | ミッション「Unwanted Attention」 |
 | 第1章 | ダイビングスポット／質屋の利用 | ミッション「Island Dreams」クリア後とされています |
 | 第1章 | 銀行アプリ「BuckMe」の口座 | ミッション「Buck Me」 |
-| 第1章 | フォーカス | ミッション「Down to Earth」 |
+| 第1章 | フォーカス | ミッション「Gone Fishing」 |
+| 第1章 | 戦闘フォーカス | ミッション「Down to Earth」 |
 | 第2章 | 車のスキャン（WAiNK）／スリムジム／車の登録と売却 | ミッション「Moses」 |
 | 第2章 | ジェイソンの操作再開 | ミッション「Breakfast Run」以降 |
 | 第2章 | キャラクター切り替え | ミッション「Coffee Break」 |
