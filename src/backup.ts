@@ -1,6 +1,6 @@
 import {chapterIds} from './chapters';
 const prefix='gta6labo:';
-const keys=['saved','actions:ja','actions:en','catalog:vehicles','catalog:weapons','map:checked','map:stars','goals','chapter'];
+const keys=['saved','actions:ja','actions:en','catalog:vehicles','catalog:weapons','map:checked','map:stars','goals','chapter','missions:checked'];
 const format='gta6labo.saves';
 const maxBytes=2*1024*1024;
 type Progress=Record<string,string[]>;
@@ -12,6 +12,7 @@ function validate(data:unknown):Progress {
     if(key==='chapter' && (items.length>1 || items.some(id=>!chapterIds.includes(id)))) throw Error();
     for(const id of items) {
       if(typeof id!=='string'||!id||id.length>512||/[\x00-\x1f]/.test(id)) throw Error();
+      if(key==='missions:checked' && !/^[1-9]\d*$/.test(id)) throw Error();
       if(!key.startsWith('actions:')&&!/^[a-z0-9-]+$/.test(id)) throw Error();
     }
     out[key]=[...new Set<string>(items)];

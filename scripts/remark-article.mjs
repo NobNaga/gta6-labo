@@ -2,20 +2,25 @@
 // intact for no-JS reading, full-text search and the shared controls reference.
 const columnCounts = {quick:[3],facts:[2],codes:[2,3],ranking:[],compare:[],controls:[],normal:[]};
 
-// Keep button names in the rendered Markdown for no-JS readers and indexing.
-function annotateInputs(node) {
+// Preserve label text for no-JS readers and indexing. Leave links and code alone.
+const badges = {
+  '後戻り不可':'warning', 'no return':'warning',
+  '時限':'timed', timed:'timed', '任意':'optional', optional:'optional',
+};
+function annotateInline(node) {
   if (!node.children || ['heading','link','linkReference','image','definition'].includes(node.type)) return;
   node.children=node.children.flatMap(child=>{
     if (child.type!=='text') {
-      annotateInputs(child);
+      annotateInline(child);
       return child;
     }
     const parts=[];
     let from=0;
-    for (const match of child.value.matchAll(/:(ps5|xbox)\[([^\]\n]+)\]/gi)) {
+    for (const match of child.value.matchAll(/:(ps5|xbox)\[([^\]\n]+)\]|【(後戻り不可|時限|任意)】|\[(No Return|Timed|Optional)\]/gi)) {
       if (match.index>from) parts.push({type:'text',value:child.value.slice(from,match.index)});
-      parts.push({type:'emphasis',data:{hName:'span',hProperties:{'data-pad-input':match[1].toLowerCase()}},
-        children:[{type:'text',value:match[2]}]});
+      const label=match[2] ?? match[3] ?? match[4];
+      const hProperties=match[1] ? {'data-pad-input':match[1].toLowerCase()} : {'data-badge':badges[label.toLowerCase()]};
+      parts.push({type:'emphasis',data:{hName:'span',hProperties},children:[{type:'text',value:label}]});
       from=match.index+match[0].length;
     }
     if (!from) return child;
@@ -99,6 +104,6 @@ export default function remarkArticle() {
       blocks.splice(i,1);
     }
     foldSpoilers(tree,file);
-    annotateInputs(tree);
+    annotateInline(tree);
   };
 }

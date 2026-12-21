@@ -5,6 +5,16 @@ type Node = DefaultTreeAdapterMap['node'];
 type Section = { id: string; heading: string; lines: string[] };
 export type ArticleTable = { id: string; heading: string; headers: string[]; rows: string[][] };
 
+// These numbers are persistent save IDs, independent of localized names or row positions.
+export function missionIds(tables: ArticleTable[], slug: string) {
+  const lists = tables.filter(t => t.headers[0] === '#' && ['ミッション','Mission'].includes(t.headers[1]));
+  const ids = lists[0]?.rows.map(row => row[0]) ?? [];
+  if (lists.length !== 1 || !ids.length || ids.some(id => !/^[1-9]\d*$/.test(id)) || new Set(ids).size !== ids.length) {
+    throw Error(slug + ' のミッション表と通し番号を確認してください。docs/article-design.md を参照。');
+  }
+  return ids;
+}
+
 function plain(node: Node): string {
   if ('value' in node) return node.value;
   if (node.nodeName === 'br') return ' ';

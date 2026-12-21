@@ -6,6 +6,8 @@ import Icon from '../../../components/Icon.astro';
 import Platform from '../../../components/Platform.astro';
 import '../../../styles/padKeys.css';
 import ArticleBody from '../../../components/ArticleBody.astro';
+import MissionProgress from '../../../components/MissionProgress.astro';
+import { chapterNumber } from '../../../categoryOrder';
 import MediaPicks from '../../../components/MediaPicks.astro';
 import ArticleLike from '../../../components/ArticleLike.astro';
 import ImageViewer from '../../../components/ImageViewer.astro';
@@ -36,7 +38,10 @@ const translation = (await guides(other)).find(p => p.id === post.id);
 const alternate = translation ? guideUrl(translation) : `/${other}/`;
 const { Content, headings } = await render(post);
 const toc = headings.filter(h => h.depth === 2);
-const related = relatedGuides(post, await guides(lang));
+const posts = await guides(lang);
+const related = relatedGuides(post, posts);
+const missions = data.category === 'missions' && !data.draft &&
+  (post.id === 'mission-all-chapters' || chapterNumber(post.id) !== undefined);
 const basic = onFoot(post);
 const controls = basic || articleData(post).tables.some(t => t.headers.includes('PS5') && t.headers.includes('Xbox'));
 const shareLabel = ja ? 'この記事をXでシェア' : 'Share this article on X';
@@ -119,7 +124,10 @@ const tocTitle = ja ? '目次' : 'On this page';
         </aside>
         <div class="prose">
           {controls && <Platform {lang} />}
-          <ArticleBody {lang} {toc} {tocTitle} {basic}><Content /></ArticleBody>
+          <ArticleBody {lang} {toc} {tocTitle} {basic}>
+            <Fragment slot="progress">{missions && <MissionProgress {post} {posts} />}</Fragment>
+            <Content />
+          </ArticleBody>
           {data.sources.length > 0 && <div class="sources">
             <strong>{ja ? '出典' : 'Sources'}</strong>
             <ul>{data.sources.map(s => <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>)}</ul>
@@ -160,8 +168,10 @@ const tocTitle = ja ? '目次' : 'On this page';
 <script>
   import { setupTables } from '../../../tables';
   import { prepareArticleTables } from '../../../articleTables';
+  import { setupMissionProgress } from '../../../missionProgress';
   import { setupPadKeys } from '../../../padKeys';
   setupPadKeys();
   prepareArticleTables();
+  setupMissionProgress();
   setupTables('.prose table');
 </script>

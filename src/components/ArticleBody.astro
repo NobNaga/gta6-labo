@@ -28,6 +28,7 @@ const showToc = toc.length > 1 && split > 0;
   <thead><tr>{basic.headers.map(header => <th scope="col">{header}</th>)}</tr></thead>
   <tbody>{basic.rows.map(row => <tr>{row.map(cell => <td>{cell}</td>)}</tr>)}</tbody>
 </table>}
+<slot name="progress" />
 {showToc && <details class="mobile-toc">
   <summary>{tocTitle === 'On this page' ? 'Contents' : tocTitle}<span>{toc.length}</span></summary>
   <nav aria-label={tocTitle}>

@@ -101,6 +101,16 @@ html[data-article=dark] {
 [data-article] .prose blockquote > :last-child { margin-bottom:0; }
 [data-article] .prose [data-callout=tip] { background:var(--key); border-color:var(--link); }
 [data-article] .prose [data-callout=warning] { background:var(--tint); border-color:var(--notice); }
+.prose [data-badge] {
+  display:inline-block; vertical-align:.06em; white-space:nowrap; margin:1px .18em;
+  font-size:max(.8em,.75rem); line-height:1.5; font-weight:700; letter-spacing:0;
+  border:1px solid color-mix(in srgb,currentColor 26%,transparent); border-radius:5px; padding:0 .42em;
+}
+.prose [data-badge=optional] { color:var(--link); background:var(--key); }
+.prose [data-badge=timed] { color:#874400; background:#fff1cf; }
+.prose [data-badge=warning] { color:#ac1f30; background:#ffeaed; }
+[data-article=dark] .prose [data-badge=timed] { color:#ffcf78; background:#422e16; }
+[data-article=dark] .prose [data-badge=warning] { color:#ffabb2; background:#48212d; }
 .prose [data-callout]::before { display:block; font-weight:750; font-size:.9em; margin-bottom:.25rem; }
 .prose [data-callout=tip]::before { content:"要点"; color:var(--link); }
 .prose [data-callout=warning]::before { content:"注意"; color:var(--notice); }

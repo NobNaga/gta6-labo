@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
 import { variants } from './image-tools.mjs';
@@ -6,7 +7,7 @@ import { ageDays, parsePost, inspectPair, catalogGaps, safeGaps, readability } f
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import remarkArticle from './remark-article.mjs';
 import { padInputs } from '../src/padKeys.ts';
-import { articleData } from '../src/articleData.ts';
+import { articleData, missionIds } from '../src/articleData.ts';
 import { mediaSource,publishedPicks } from '../src/mediaPicks.ts';
 import { categoryPosts } from '../src/categoryOrder.ts';
 
@@ -35,6 +36,36 @@ test('media picks normalize public links, reject invalid or duplicate input and 
   assert.throws(()=>publishedPicks([row,{...row,url:'https://youtu.be/VQRLujxTm3c'}]));
   assert.throws(()=>publishedPicks([{...row,spoiler:'false'}]));
   assert.deepEqual(publishedPicks([{draft:true},row]).map(p=>p.href),[url]);
+});
+
+test('mission badges work in tables, adjacent text and emphasis without consuming links or controls', async()=>{
+  const parser=await createMarkdownProcessor({remarkPlugins:[remarkArticle]});
+  const {code}=await parser.render([
+    '**【後戻り不可】**【任意】【時限】 :ps5[△] [Optional](/en/) `[Timed]` 【未定】',
+    '| # | Mission |\n|---|---|\n| 7 | Test [No Return] [Optional][Timed] |',
+  ].join('\n\n'));
+  for(const type of ['warning','timed','optional']) assert.equal(code.split('data-badge="'+type+'"').length,3);
+  assert.match(code,/<a href="\/en\/">Optional<\/a>/);
+  assert.match(code,/<code>\[Timed\]<\/code> 【未定】/);
+  assert.match(code,/data-pad-input="ps5"/);
+  assert.deepEqual(missionIds(articleData({rendered:{html:code}}).tables,'test'),['7']);
+  const table = {headers:['#','Mission'], rows:[['7'],['7']]};
+  assert.throws(()=>missionIds([table],'test'),/通し番号/);
+  assert.throws(()=>missionIds([{...table,rows:[['#7']]}],'test'),/通し番号/);
+});
+
+test('chapter saves use the same 91 story mission numbers in both languages',async()=>{
+  const parser=await createMarkdownProcessor({remarkPlugins:[remarkArticle]});
+  for(const lang of ['ja','en']) {
+    let next=1;
+    for(const [index,count] of [22,11,26,25,7].entries()) {
+      const slug='mission-chapter'+(index+1)+'-list';
+      const {body}=parsePost(readFileSync('src/content/'+lang+'/'+slug+'.md','utf8'));
+      const {code}=await parser.render(body);
+      const ids=missionIds(articleData({rendered:{html:code}}).tables,slug);
+      assert.deepEqual(ids.sort((a,b)=>Number(a)-Number(b)),Array.from({length:count},()=>String(next++)),lang+'/'+slug);
+    }
+  }
 });
 
 test('local spoilers hide only the marked range, including headings and reference tables',async()=>{

@@ -1,0 +1,70 @@
+.mission-progress {
+  color:var(--title); font-size:.89rem; line-height:1.45; font-variant-numeric:tabular-nums;
+  padding:0 2px; margin-block:12px 0;
+}
+.mission-heading, .mission-heading a, .mission-chapter { display:flex; align-items:center; }
+.mission-heading { min-height:42px; gap:10px; flex-wrap:wrap; }
+.mission-heading a, .mission-percent { margin-left:auto; }
+.mission-progress a { color:var(--link); font-weight:650; text-decoration:none; }
+.mission-progress a:hover { text-decoration:underline; }
+.mission-heading a { min-height:44px; gap:2px; }
+.mission-progress b, .mission-percent { color:var(--highlight); font-weight:750; }
+.mission-heading b { font-size:1.1rem; }
+.mission-meter {
+  display:block; height:6px; border-radius:6px; overflow:hidden; background:var(--rule);
+}
+.mission-meter i { display:block; height:100%; background:var(--highlight); border-radius:inherit; }
+.mission-hub { border:1px solid var(--rule); border-radius:12px; padding:4px 14px 12px; margin-bottom:18px; }
+.mission-hub > .mission-meter { margin:0 0 6px; height:8px; }
+.mission-chapter { min-height:44px; gap:10px; }
+.mission-chapter + .mission-chapter { border-top:1px solid var(--rule); }
+.mission-chapter .mission-meter { flex:1; }
+.mission-chapter .mission-meter i { background:var(--link); }
+.mission-chapter span:nth-child(3) { min-width:4.25em; text-align:right; color:var(--secondary); }
+.mission-chapter b { color:var(--title); }
+.mission-hub small { color:var(--secondary); font-size:.79rem; display:block; margin-top:4px; }
+[data-article] .prose .mission-list :is(td,th):first-child { width:48px; padding:0; text-align:center; }
+[data-article] .prose .mission-list :is(td,th):nth-child(2) { width:27%; color:var(--title); font-weight:700; }
+[data-article] .prose .mission-list :is(td,th):nth-child(3) { width:6.6em; }
+[data-article] .prose .mission-list :is(td,th):nth-child(5) { width:22%; }
+.mission-list label {
+  display:flex; align-items:center; justify-content:center; flex-direction:column; gap:3px;
+  padding:6px 0; min-height:48px; min-width:44px; cursor:pointer; font-size:.9em;
+}
+.mission-list input { cursor:pointer; margin:0; width:21px; height:21px; accent-color:var(--highlight); }
+[data-article] .prose .mission-list tr:has(input:checked) td {
+  background:color-mix(in srgb,var(--highlight) 7%,var(--paper));
+}
+[data-article] .prose .mission-list tr:has(input:checked) td:first-child {
+  color:var(--highlight); box-shadow:inset 3px 0 var(--highlight);
+}
+@media (max-width:660px) {
+  .mission-list, .mission-list :is(thead,tbody) { display:block; }
+  .mission-list tr { display:grid; grid-template-columns:48px minmax(0,1fr) auto; }
+  [data-article] .prose .mission-list tr :is(th,td):nth-child(n) {
+    width:auto; border:0; padding:0; background:transparent; align-self:center;
+  }
+  [data-article] .prose .mission-list tr { background:var(--band); }
+  [data-article] .prose .mission-list thead tr { padding:7px 0; }
+  [data-article] .prose .mission-list thead th { box-shadow:none; }
+  [data-article] .prose .mission-list th:nth-child(n+4) {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+  }
+  [data-article] .prose .mission-list tbody tr { background:var(--paper); border-top:1px solid var(--rule); }
+  [data-article] .prose .mission-list tbody tr:nth-child(even) { background:var(--wash); }
+  [data-article] .prose .mission-list tbody tr:has(input:checked) {
+    background:color-mix(in srgb,var(--highlight) 7%,var(--paper));
+  }
+  [data-article] .prose .mission-list tr td:first-child { grid-row:1 / span 3; align-self:stretch; }
+  .mission-list label { padding-top:10px; }
+  [data-article] .prose .mission-list tr td:nth-child(2) { padding-top:9px; }
+  [data-article] .prose .mission-list tr :is(th,td):nth-child(3) {
+    font-size:.9em; color:var(--secondary); padding-inline:7px 10px; max-width:8em;
+  }
+  [data-article] .prose .mission-list tr td:nth-child(3) { padding-top:10px; align-self:start; }
+  [data-article] .prose .mission-list tr td:nth-child(n+4) { grid-column:2/-1; padding:3px 10px 0 0; }
+  [data-article] .prose .mission-list tr td:last-child { padding-bottom:10px; }
+  [data-article] .prose .mission-list tr td:nth-child(5) { color:var(--secondary); }
+  .mission-list td:nth-child(5)::before { content:'報酬・解放　'; font-weight:650; }
+  .mission-list:lang(en) td:nth-child(5)::before { content:'Rewards & unlocks · '; }
+}
