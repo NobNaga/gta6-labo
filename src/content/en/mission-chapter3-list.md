@@ -2,10 +2,10 @@
 title: "GTA 6 Chapter 3 'Tits, Ass, Drug Money' Mission List | All 26 Missions and the Tricky Spots"
 description: "The full list of all 26 missions in GTA 6 Chapter 3, 'Tits, Ass, Drug Money,' the longest chapter, set in Vice City. Covers getting the Key Cloner, the six heist prep missions, and the point of no return in the finale, 'The Cartel Heist.'"
 pubDate: 2026-12-20T23:39:00+09:00
-updatedDate: 2026-12-21T21:45:00+09:00
+updatedDate: 2026-12-21T22:45:00+09:00
 image: /assets/thumb-mission-chapter3-list.webp
 category: missions
-related: [mission-all-chapters, mission-chapter1-list, mission-chapter2-list, mission-chapter4-list, mission-chapter5-list, key-cloner-guide, pc-passwords, chapter-unlocks]
+related: [mission-cartel-heist, mission-all-chapters, mission-chapter1-list, mission-chapter2-list, mission-chapter4-list, mission-chapter5-list, key-cloner-guide, pc-passwords, chapter-unlocks]
 sources: []
 draft: false
 ---
@@ -110,6 +110,8 @@ Mission 48, "Credit Check," gives you the Dye Pack Jammer and opens small bank r
 "The Cartel Heist" is prepared across six missions: Sinfrontera National Bank, Security Expert, Company Property, Safe Word, The Missing Link and Hidden Charges. Some prep choices affect how the heist itself plays out, so finish the prep before answering the call to start the finale.
 
 How much cargo you keep safe in "Company Property" decides the explosives available in "Hidden Charges" and your time limit in the heist itself, so do not drop the crates. The finale opens once every other mission in the chapter is done and Raul calls you.
+
+For the full walkthrough of the prep work and the heist itself, see [The Cartel Heist guide](/en/missions/mission-cartel-heist/).
 
 ## Read the chapters in order
 

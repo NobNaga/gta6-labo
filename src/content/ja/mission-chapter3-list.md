@@ -2,10 +2,10 @@
 title: "GTA6 チャプター3「Tits, Ass, Drug Money」ミッション一覧｜全26ミッションと詰まりやすいポイント"
 description: "GTA6チャプター3「Tits, Ass, Drug Money」の全26ミッションを一覧にまとめます。バイスシティを舞台にした最長の章で、キークローナーの入手、銀行強盗の準備6ミッション、後戻りできない最終ミッション「The Cartel Heist」など、詰まりやすいポイントも解説します。"
 pubDate: 2026-12-20T23:39:00+09:00
-updatedDate: 2026-12-21T21:45:00+09:00
+updatedDate: 2026-12-21T22:45:00+09:00
 image: /assets/thumb-mission-chapter3-list.webp
 category: missions
-related: [mission-all-chapters, mission-chapter1-list, mission-chapter2-list, mission-chapter4-list, mission-chapter5-list, key-cloner-guide, pc-passwords, chapter-unlocks]
+related: [mission-cartel-heist, mission-all-chapters, mission-chapter1-list, mission-chapter2-list, mission-chapter4-list, mission-chapter5-list, key-cloner-guide, pc-passwords, chapter-unlocks]
 sources: []
 draft: false
 ---
@@ -112,6 +112,8 @@ draft: false
 「The Cartel Heist」の準備は、Sinfrontera National Bank、Security Expert、Company Property、Safe Word、The Missing Link、Hidden Chargesの6ミッションとされています。準備の進め方が本番の強盗の内容に影響するものもあるので、最終ミッションの呼び出しが来ても、準備を終えてから応じるのが安全です。
 
 「Company Property」で守れた貨物の量は、「Hidden Charges」で使える爆発物と本番の制限時間に影響します。貨物は落とさずに運んでください。最終ミッションは、この章のほかのミッションをすべて終えると、ラウルから連絡が来て始まります。
+
+準備と本番の詳しい進め方は、[「The Cartel Heist」攻略](/ja/missions/mission-cartel-heist/)にまとめています。
 
 ## チャプター順に読む
 
