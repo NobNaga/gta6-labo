@@ -2,7 +2,7 @@
 title: "GTA 6 Mission List | All 5 Chapters, 91 Missions, and Every Point of No Return"
 description: "Every GTA 6 story mission, organized by chapter: all 91 missions across 5 chapters, with each chapter's mission count, main setting, point of no return, and links to the full chapter lists."
 pubDate: 2026-12-21T21:45:00+09:00
-updatedDate: 2026-12-21T22:55:00+09:00
+updatedDate: 2026-12-21T22:45:00+09:00
 image: /assets/thumb-mission-all-chapters.webp
 category: missions
 related: [mission-chapter1-list, mission-cartel-heist, chapter-unlocks, missable-elements]
@@ -88,7 +88,7 @@ See the full [Chapter 4 mission list](/en/missions/mission-chapter4-list/).
 
 The final chapter: seven missions driving straight to the ending. A major choice and the final mission wait, so manual saves at each turning point are essential.
 
-See the full [Chapter 5 mission list](/en/missions/mission-chapter5-list/).
+See the full [Chapter 5 mission list](/en/missions/mission-chapter5-list/). For the finale alone, see [from "Protective Custody" to the final mission](/en/missions/mission-end-of-the-road/).
 
 ## Common stuck points
 
