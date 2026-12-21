@@ -8,6 +8,20 @@ import remarkArticle from './remark-article.mjs';
 import { padInputs } from '../src/padKeys.ts';
 import { articleData } from '../src/articleData.ts';
 import { mediaSource,publishedPicks } from '../src/mediaPicks.ts';
+import { categoryPosts } from '../src/categoryOrder.ts';
+
+test('only the missions index groups chapter lists numerically, preserving other guides and latest order', () => {
+  const chapter = n => 'mission-chapter' + n + '-list';
+  const ids = [chapter(10), 'bank-vault-robbery', chapter(5), chapter(4), 'mission-chapter1-list-tips',
+    chapter(3), 'mission-gone-fishing', chapter(2), chapter(1)];
+  const posts = Object.freeze(ids.map(id => ({ id, data: { category: 'missions' } })));
+  const basics = ids.map(id => ({ id, data: { category: 'basics' } }));
+  assert.deepEqual(categoryPosts(posts, 'missions').map(p => p.id), [
+    ...[1, 2, 3, 4, 5, 10].map(chapter), 'bank-vault-robbery', 'mission-chapter1-list-tips', 'mission-gone-fishing',
+  ]);
+  assert.deepEqual(categoryPosts([...posts, ...basics], 'basics'), basics);
+  assert.deepEqual(posts.map(p => p.id), ids);
+});
 
 test('media picks normalize public links, reject invalid or duplicate input and omit drafts',()=>{
   const url='https://www.youtube.com/watch?v=VQRLujxTm3c';
