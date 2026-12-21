@@ -93,5 +93,5 @@ draft: false
 - [チャプター1「Just Like Paradise」ミッション一覧](/ja/missions/mission-chapter1-list/)
 - [チャプター2「Paradise Lost」ミッション一覧](/ja/missions/mission-chapter2-list/)
 - [チャプター3「Tits, Ass, Drug Money」ミッション一覧](/ja/missions/mission-chapter3-list/)
-- [チャプター4「Vice City, Baby」ミッション一覧](/ja/missions/mission-chapter4-list/)
+- [チャプター4「Vice City, Baby!」ミッション一覧](/ja/missions/mission-chapter4-list/)
 - チャプター5「Top of the World, Ma」ミッション一覧（この記事）
