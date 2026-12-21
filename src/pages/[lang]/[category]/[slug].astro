@@ -8,6 +8,7 @@ import '../../../styles/padKeys.css';
 import ArticleBody from '../../../components/ArticleBody.astro';
 import MediaPicks from '../../../components/MediaPicks.astro';
 import ArticleLike from '../../../components/ArticleLike.astro';
+import ImageViewer from '../../../components/ImageViewer.astro';
 import ReaderTools from '../../../components/ReaderTools.astro';
 import '../../../styles/article.css';
 import { articleData } from '../../../articleData';
@@ -150,6 +151,7 @@ const tocTitle = ja ? '目次' : 'On this page';
       <div class="share-status" role="status"></div>
     </details>
   </article>
+  <ImageViewer {lang} />
   {related.length > 0 && <section class="related">
     <h2>{ja ? '関連記事' : 'Related guides'}</h2>
     <GuideList posts={related} {lang} mode="related" />

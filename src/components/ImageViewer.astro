@@ -1,0 +1,68 @@
+---
+import type { Lang } from '../guides';
+import Icon from './Icon.astro';
+interface Props { lang:Lang }
+const ja=Astro.props.lang==='ja';
+---
+<template id="zoom-trigger">
+  <button type="button" class="zoom-trigger" aria-haspopup="dialog" aria-controls="article-viewer">
+    <span aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/>
+      </svg>
+    </span>
+  </button>
+</template>
+<dialog id="article-viewer" aria-label={ja?'画像の拡大表示':'Image viewer'}>
+  <div class="viewer-tools">
+    <button type="button" class="viewer-size" hidden>{ja?'原寸表示':'Actual size'}</button>
+    <button type="button" class="viewer-close" autofocus aria-label={ja?'閉じる':'Close'}><Icon name="close" size={24}/></button>
+  </div>
+  <div class="viewer-stage"></div>
+</dialog>
+<script>
+  import { setupImageViewer } from '../imageViewer';
+  setupImageViewer();
+</script>
+<style is:global>
+  .reading .zoom-trigger {
+    display:block; position:relative; width:fit-content; max-width:100%; padding:0;
+    margin:0 auto 20px; cursor:zoom-in; border-radius:10px;
+  }
+  .reading aside .zoom-trigger { margin-bottom:16px; }
+  [data-article] .reading button.zoom-trigger img { margin:0; }
+  .reading .zoom-trigger > span {
+    position:absolute; bottom:8px; right:8px; display:grid; place-items:center; width:31px; height:31px;
+    background:#0b0e1dd9; color:white; border:1px solid #ffffff75; border-radius:50%; pointer-events:none;
+  }
+  .reading .zoom-trigger:is(:hover,:focus-visible) > span { background:#fff; color:#101729; }
+  @media(max-width:760px) {
+    .reading aside .zoom-trigger { margin-bottom:14px; }
+    .reading .zoom-trigger > span { display:none; }
+    .reading .zoom-trigger:focus-visible > span { display:grid; }
+  }
+  html:has(#article-viewer[open]) { overflow:hidden; }
+  #article-viewer {
+    position:fixed; inset:0; margin:0; border:0; padding:0 14px 14px; max-width:none; max-height:none;
+    width:100%; height:100%; height:100dvh; color:#fff; background:transparent; overscroll-behavior:contain;
+  }
+  #article-viewer[open] { display:flex; flex-direction:column; }
+  #article-viewer::backdrop { background:rgb(5 7 16 / .92); }
+  .viewer-tools { display:flex; flex:none; align-items:center; gap:12px; padding:8px 0; margin-left:auto; }
+  .viewer-tools button {
+    display:flex; align-items:center; justify-content:center; min-height:44px; min-width:44px;
+    border:1px solid #ffffff63; border-radius:24px; background:#1c2032; color:white;
+  }
+  .viewer-tools .viewer-size { padding:0 16px; font-size:.92rem; font-weight:650; }
+  .viewer-tools button:is(:hover,:focus-visible) { border-color:white; background:#343951; }
+  .viewer-tools button:focus-visible { outline-color:white; }
+  .viewer-stage {
+    min-height:0; flex:1; display:flex; overflow:auto; overscroll-behavior:contain;
+    cursor:zoom-out; scrollbar-color:#9da7be #181d2c;
+  }
+  .viewer-stage img {
+    flex:none; width:auto; height:auto; max-width:100%; max-height:100%; margin:auto; border-radius:6px;
+  }
+  .viewer-stage.actual img { max-width:none; max-height:none; }
+  @media print { #article-viewer[open],.reading .zoom-trigger > span { display:none; } }
+</style>
