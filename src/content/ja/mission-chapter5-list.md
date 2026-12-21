@@ -5,7 +5,7 @@ pubDate: 2026-12-21T21:15:00+09:00
 updatedDate: 2026-12-21T22:45:00+09:00
 image: /assets/thumb-mission-chapter5-list.webp
 category: missions
-related: [mission-savage-glory, mission-all-chapters, mission-chapter4-list, post-game-guide, clear-time-guide, missable-elements]
+related: [mission-end-of-the-road, mission-savage-glory, mission-all-chapters, mission-chapter4-list, post-game-guide, clear-time-guide, missable-elements]
 sources: []
 draft: false
 ---
@@ -53,6 +53,8 @@ draft: false
 
 > [!TIP]
 > 手動セーブは2か所が目安です。「Protective Custody」の前と「The End of the Road」の前に、別々のスロットへ残しておくと安心です。
+
+最終局面だけを詳しく知りたい場合は、[「Protective Custody」から最終ミッションまでの進め方](/ja/missions/mission-end-of-the-road/)も確認してください。
 
 ### 終盤は大きな支払いに備えます
 
