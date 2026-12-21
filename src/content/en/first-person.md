@@ -2,6 +2,7 @@
 title: "Does GTA 6 Have a First-Person Mode? | Inspect View and Aiming Down Sights"
 description: "GTA 6 has no full first-person mode like GTA 5. What it does have are scene-specific first-person views: a standing inspect view, aiming down an optic, and the phone view while driving. Here is how each one works."
 pubDate: 2026-12-19
+updatedDate: 2026-12-21T15:55:00+09:00
 image: /assets/thumb-first-person.webp
 category: howto
 sources: []
@@ -33,6 +34,29 @@ Guns without an optic cannot use this view, so fitting sights to your long-range
 ## The driver's seat view through your phone
 
 Taking out your phone while driving — D-pad Up — switches the camera to a view from the driver's seat for as long as the phone is out. The Camera settings are also reported to include a Phone Display option that can be set to First Person. It only applies while you are using the phone; normal driving itself stays in third person.
+
+## No first-person mode, but ways to fake the feeling
+
+- Riding with the phone out keeps the driver's-seat view while you move
+- The closest camera distance adds speed and presence
+- There is no dedicated hood or cockpit camera
+
+There is no official first-person mode, but with a little improvisation you can still get the feeling of seeing the road through your own eyes. Treat these as first-person "style" tricks, not the real thing.
+
+### Ride with the phone out
+
+While driving, take out the phone with :ps5[D-pad Up] and the driver's-seat view stays on until you put it away. Set Phone Display to First Person in the Camera settings and the phone opens in this view right away.
+
+On a motorcycle, your hand holding the phone, the handlebar, the speedometer and the road ahead all fit into one frame. The "first-person style" riding clips shared on social media were filmed this way.
+
+> [!WARNING]
+> Driving while looking at the phone narrows your view and limits your control. At speed you will notice obstacles late. Try it on straight roads and at low speed.
+
+### Use the closest camera distance
+
+Vehicle camera distance has three steps, and the closest one fills the frame with your vehicle for a stronger sense of speed. Cycle it with :ps5[D-pad Down] held plus :ps5[Square], or on Xbox :xbox[D-pad Down] held plus :xbox[X].
+
+There is no dedicated camera fixed to the hood or inside the cockpit. Even the closest distance keeps the camera outside the vehicle. As a substitute, the cinematic camera occasionally cuts to shots from inside the car.
 
 ## Other camera tricks
 
