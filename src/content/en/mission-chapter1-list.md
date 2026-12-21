@@ -2,10 +2,10 @@
 title: "GTA 6 Chapter 1 'Just Like Paradise' Mission List | All 22 Missions"
 description: "GTA 6's story is reported to span 5 chapters and 91 missions. Here is the full list of all 22 missions in Chapter 1, 'Just Like Paradise,' with a one-line summary of each."
 pubDate: 2026-12-19
-updatedDate: 2026-12-21T21:25:00+09:00
+updatedDate: 2026-12-21T21:50:00+09:00
 image: /assets/thumb-mission-chapter1-list.webp
 category: missions
-related: [mission-chapter2-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list]
+related: [mission-all-chapters, mission-chapter2-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list]
 sources: []
 draft: false
 ---
@@ -53,3 +53,4 @@ The GTA 6 story is reported to consist of 5 chapters and 91 missions in total. C
 - [Chapter 3 'Tits, Ass, Drug Money' mission list](/en/missions/mission-chapter3-list/)
 - [Chapter 4 'Vice City, Baby!' mission list](/en/missions/mission-chapter4-list/)
 - [Chapter 5 'Top of the World, Ma' mission list](/en/missions/mission-chapter5-list/)
+- [Mission list hub: all 5 chapters at a glance](/en/missions/mission-all-chapters/)
