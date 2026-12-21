@@ -2,6 +2,7 @@
 title: "GTA 6 Fastest Vehicles Ranking | Top Speed and Best Picks by Use"
 description: "We rank GTA 6 vehicles using the speed, acceleration, on-road and off-road handling and registration fees registered in our vehicle database: a top-speed top 10, an acceleration ranking, the best picks by category and use, and the cars you can get for free."
 pubDate: 2026-12-20T23:35:00+09:00
+updatedDate: 2026-12-21T16:15:00+09:00
 image: /assets/thumb-best-vehicles-ranking.webp
 category: system
 related: [vehicle-customization, driving-controls, key-cloner-guide]
@@ -10,6 +11,8 @@ draft: false
 ---
 
 Here is the short version. On the values registered in our database, the fastest car in GTA 6 is the **Pegassi Vitello**: its speed 8.2 is the highest of any registered vehicle, and its acceleration 8.4 and on-road 8.2 also top the whole list. If you only pick one car for everyday use, though, look at the fourth-fastest, the **Pfister Comet S2** (speed 7.7 / acceleration 8.0): it is right up with the leaders and can be obtained registered for free in a Chapter 4 mission. This article keeps the top-speed ranking and the picks by use separate. You can compare every vehicle's stats in the [vehicle database](/en/vehicles/).
+
+This article ranks the vehicles registered in our database. For a game-wide comparison focused only on top speed, see [the fastest car and bike in GTA 6](/en/system/fastest-car-and-bike/).
 
 ## How this ranking works
 
