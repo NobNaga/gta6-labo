@@ -2,7 +2,7 @@
 title: "Money Methods Ranked by Dollars Per Minute (Early Game, Chapters 1-2)"
 description: "Early-game money methods in GTA6 ranked by dollars per minute: the Apollo warehouse, the parrot job, selling cars to Moses, store robberies and more. Figures are reported estimates."
 pubDate: 2026-12-19T09:05:00+09:00
-updatedDate: 2026-12-19T23:40:00+09:00
+updatedDate: 2026-12-22T02:15:00+09:00
 image: /assets/thumb-money-ranking.webp
 category: basics
 related: [money-making, stash-bag-guide]
@@ -10,7 +10,9 @@ sources: []
 draft: false
 ---
 
-The short answer: the best early-game earner per minute is the **Apollo Aggregates warehouse**, measured at about $11,600 collected in roughly 74 seconds, which works out to about $9,400 per minute. This page ranks the methods available in Chapters 1 and 2 by that per-minute rate. For the full list of methods, see our general money-making guide; this page is only about efficiency.
+The short answer: the best early-game earner per minute is the **Apollo Aggregates warehouse**, measured at about $11,600 collected in roughly 74 seconds, which works out to about $9,400 per minute.
+
+This page ranks the methods available in Chapters 1 and 2 by that per-minute rate. For the full list of methods, see our general money-making guide; this page is only about efficiency.
 
 [Estimate how many runs you need with the money calculator](/en/money/)
 
@@ -21,6 +23,8 @@ The short answer: the best early-game earner per minute is the **Apollo Aggregat
 - Robbery loot is not cash by itself. It only becomes money after you sell it to a fence.
 
 ## Early-game ranking by dollars per minute
+
+::table[ranking]
 
 | Rank | Method | Unlocks | Per run (est.) | Time (est.) | Per minute (est.) |
 | --- | --- | --- | --- | --- | --- |

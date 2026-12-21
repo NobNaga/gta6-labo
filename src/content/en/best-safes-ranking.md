@@ -2,6 +2,7 @@
 title: "Best Safes Ranking | Where the Most Money Is Stored"
 description: "A ranking of the safes holding the most money in GTA 6: all 8 large-bank vaults (up to the $205,000 class), the 14 small-bank safes, and hidden safes that open with fixed codes, with expected payouts and the key cautions for each."
 pubDate: 2026-12-20T12:20:00+09:00
+updatedDate: 2026-12-22T02:15:00+09:00
 image: /assets/thumb-best-safes-ranking.webp
 category: basics
 related: [bank-vault-robbery, money-ranking, money-making]
@@ -9,7 +10,9 @@ sources: []
 draft: false
 ---
 
-Here is the short answer: the safes holding the most money in GTA 6 are the **large-bank vaults**. The top class is the two Lombank branches, with reported expected payouts of **$135,000–$205,000** per run. However, vaults only unlock near the end of Chapter 4. Until then, your targets are the small-bank safes (up to the $45,000 class) and hidden safes that open with fixed codes. This article touches on story progress through Chapter 4, so stop here if you want to avoid spoilers.
+Here is the short answer: the safes holding the most money in GTA 6 are the **large-bank vaults**. The top class is the two Lombank branches, with reported expected payouts of **$135,000–$205,000** per run.
+
+However, vaults only unlock near the end of Chapter 4. Until then, your targets are the small-bank safes (up to the $45,000 class) and hidden safes that open with fixed codes. This article touches on story progress through Chapter 4, so stop here if you want to avoid spoilers.
 
 All figures below are **expected amounts based on multiple guide reports that agree with each other**; none of them are officially published numbers. Also note that the amount shown on the in-game map and the cash you actually keep after selling the loot to a fence may not match, because marked bills cannot be spent as they are and must be exchanged first.
 
@@ -62,7 +65,9 @@ Hideouts, motels and similar spots are reported to hide safes and lockboxes that
 | Pelican Valley boathouse | 0212 | [Door keypad at the shed](/en/map/?group=safe&pin=hidden-package-331) |
 | Sunrise RV Park (Lake Cottonmouth) | 6769 | Dock warehouse |
 
-Two cautions. First, at Evergreen Cabin, reports say **the code will not work unless you have photographed two clue emails beforehand**, so gather the clues before you go. Second, at La Cascara Motel, the safe itself is reported to hold only a few thousand dollars, while some reports cite a much larger total for hidden money across the whole location; do not confuse the single safe with the location total.
+Two cautions. First, at Evergreen Cabin, reports say **the code will not work unless you have photographed two clue emails beforehand**, so gather the clues before you go.
+
+Second, at La Cascara Motel, the safe itself is reported to hold only a few thousand dollars, while some reports cite a much larger total for hidden money across the whole location; do not confuse the single safe with the location total.
 
 ::map[Safe locations and combinations]{group="safe"}
 

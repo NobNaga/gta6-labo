@@ -2,7 +2,7 @@
 title: "Fastest Vehicles Ranking | Top Speed and Best Picks by Use"
 description: "We rank GTA 6 vehicles using the speed, acceleration, on-road and off-road handling and registration fees registered in our vehicle database: a top-speed top 10, an acceleration ranking, the best picks by category and use, and the cars you can get for free."
 pubDate: 2026-12-20T23:35:00+09:00
-updatedDate: 2026-12-21T16:15:00+09:00
+updatedDate: 2026-12-22T02:15:00+09:00
 image: /assets/thumb-best-vehicles-ranking.webp
 category: system
 related: [vehicle-customization, driving-controls, key-cloner-guide]
@@ -10,7 +10,11 @@ sources: []
 draft: false
 ---
 
-Here is the short version. On the values registered in our database, the fastest car in GTA 6 is the **Pegassi Vitello**: its speed 8.2 is the highest of any registered vehicle, and its acceleration 8.4 and on-road 8.2 also top the whole list. If you only pick one car for everyday use, though, look at the fourth-fastest, the **Pfister Comet S2** (speed 7.7 / acceleration 8.0): it is right up with the leaders and can be obtained registered for free in a Chapter 4 mission. This article keeps the top-speed ranking and the picks by use separate. You can compare every vehicle's stats in the [vehicle database](/en/vehicles/).
+Here is the short version. On the values registered in our database, the fastest car in GTA 6 is the **Pegassi Vitello**: its speed 8.2 is the highest of any registered vehicle, and its acceleration 8.4 and on-road 8.2 also top the whole list.
+
+If you only pick one car for everyday use, though, look at the fourth-fastest, the **Pfister Comet S2** (speed 7.7 / acceleration 8.0): it is right up with the leaders and can be obtained registered for free in a Chapter 4 mission.
+
+This article keeps the top-speed ranking and the picks by use separate. You can compare every vehicle's stats in the [vehicle database](/en/vehicles/).
 
 This article ranks the vehicles registered in our database. For a game-wide comparison focused only on top speed, see [the fastest car and bike in GTA 6](/en/system/fastest-car-and-bike/).
 
@@ -27,6 +31,8 @@ The basis comes first, so you can judge the order yourself.
 - All values are the stock, unmodified figures registered in the database. Performance parts from a specialist shop change them (see our [vehicle customization guide](/en/system/vehicle-customization/))
 
 ## Top-speed ranking: top 10
+
+::table[ranking]
 
 | Rank | Vehicle | Category | Speed | Accel. | On-road | Reg. fee |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -49,6 +55,8 @@ The standout is the Comet S2 in fourth. It is a sports car with a balanced 7.7 /
 
 If launch speed matters more, check the acceleration order too.
 
+::table[ranking]
+
 | Rank | Vehicle | Category | Accel. | Speed |
 | --- | --- | --- | --- | --- |
 | 1 | Pegassi Vitello | Supercar | 8.4 | 8.2 |
@@ -63,6 +71,8 @@ Only four vehicles reach acceleration 8.0 or higher, and the faces are much the 
 
 ### Supercars
 
+::table[ranking]
+
 | Rank | Vehicle | Speed | Accel. | On-road | Reg. fee |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Pegassi Vitello | 8.2 | 8.4 | 8.2 | $43,750 |
@@ -72,6 +82,8 @@ Only four vehicles reach acceleration 8.0 or higher, and the faces are much the 
 Four supercars are registered, and the Vitello tops every metric. The Zorrusso (speed 7.5 / acceleration 7.8 / on-road 7.1) is almost level with the Tempesta on numbers, but its $87,400 fee is the highest of any registered vehicle, so the Tempesta takes third here as an **editorial pick** on value. The Zorrusso is also the car featured in the Chapter 3 mission covered in our [key cloner guide](/en/howto/key-cloner-guide/).
 
 ### Sports cars
+
+::table[ranking]
 
 | Rank | Vehicle | Speed | Accel. | On-road | Reg. fee |
 | --- | --- | --- | --- | --- | --- |
@@ -83,6 +95,8 @@ Sports is the biggest category with nine registered cars. The Comet S2 leads the
 
 ### Muscle cars
 
+::table[ranking]
+
 | Rank | Vehicle | Speed | Accel. | On-road | Reg. fee |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Bravado Gauntlet Hellfire | 7.8 | 7.8 | 5.7 | $28,400 |
@@ -93,6 +107,8 @@ The Hellfire is a clear step ahead, fast enough for third in the overall top-spe
 
 ### Bikes
 
+::table[ranking]
+
 | Rank | Vehicle | Speed | Accel. | On-road | Off-road | Reg. fee |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | Principe Alvino V1 | 6.9 | 7.9 | 7.9 | 2.3 | $9,150 |
@@ -102,6 +118,8 @@ The Hellfire is a clear step ahead, fast enough for third in the overall top-spe
 On pavement, the Alvino V1 and the Carbon RS are the pair to beat, and both cost under $10,000 in registration fees, far less than a fast car. The Sanchez is slow on speed but its off-road 7.7 is the highest of any vehicle in the database. These two groups have opposite strengths, so pick by where you ride.
 
 ### SUVs
+
+::table[ranking]
 
 | Rank | Vehicle | Speed | Accel. | On-road | Off-road | Reg. fee |
 | --- | --- | --- | --- | --- | --- | --- |

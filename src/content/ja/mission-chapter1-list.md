@@ -2,10 +2,10 @@
 title: "チャプター1「Just Like Paradise」ミッション一覧｜全22ミッションまとめ"
 description: "GTA6チャプター1「Just Like Paradise」の全22ミッションを、番号・名前・操作キャラ・内容ひとことで一覧にまとめます。報酬や解放要素、日本語名、後戻りできないポイントもあわせて確認できます。"
 pubDate: 2026-12-19
-updatedDate: 2026-12-21T21:59:00+09:00
+updatedDate: 2026-12-22T02:15:00+09:00
 image: /assets/thumb-mission-chapter1-list.webp
 category: missions
-related: [mission-all-chapters, mission-chapter2-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list]
+related: [mission-all-chapters, mission-tourist-trap, mission-don-gone, mission-chapter2-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list]
 sources: []
 draft: false
 ---
@@ -62,6 +62,8 @@ GTA6の本編は、全5チャプター・91ミッションで構成されてい�
 - **ミッション内だけの小物**：#2のトレーラー内現金、#7の葉巻、#16のサングラス、#18のユニーク武器は、その場で回収しないと取り逃します
 
 全体の一覧と防ぎ方は、[取り返しのつかない要素一覧](/ja/basics/missable-elements/)にまとめています。
+
+開始前の準備と当日の手順は[「Tourist Trap」攻略](/ja/missions/mission-tourist-trap/)に、リボルバーの回収手順は[「Don Gone」攻略](/ja/missions/mission-don-gone/)にまとめています。
 
 ## この章で解放される要素
 

@@ -3,14 +3,16 @@ title: "Chapter 2 'Paradise Lost' Mission List | All 11 Missions and the Tricky 
 description: "The full list of all 11 missions in GTA 6 Chapter 2, 'Paradise Lost,' with playable characters, rewards and unlocks — plus detailed help with the spots players get stuck on: the $15,000 goal that unlocks the finale, and the point-of-no-return checkout."
 image: /assets/thumb-mission-chapter2-list.webp
 pubDate: 2026-12-20T00:01:00+09:00
-updatedDate: 2026-12-21T22:39:00+09:00
+updatedDate: 2026-12-22T02:15:00+09:00
 category: missions
-related: [mission-all-chapters, mission-checking-out, mission-chapter1-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list, money-making, mission-gone-fishing]
+related: [mission-all-chapters, mission-checking-out, mission-ambulance-chaser, mission-moses, mission-chapter1-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list, money-making, mission-gone-fishing]
 sources: []
 draft: false
 ---
 
-Here is the short version: Chapter 2, "Paradise Lost," is an 11-mission chapter based at the Starlet Motel in Port Gellhorn. You play mostly as Lucia while Jason recovers, and the chapter ends with raising $15,000 and leaving for Vice City. The single easiest place to get stuck is the unlock condition for the final mission, "Checking Out" — if you count your money the wrong way, it will never open.
+Here is the short version: Chapter 2, "Paradise Lost," is an 11-mission chapter based at the Starlet Motel in Port Gellhorn. You play mostly as Lucia while Jason recovers, and the chapter ends with raising $15,000 and leaving for Vice City.
+
+The single easiest place to get stuck is the unlock condition for the final mission, "Checking Out" — if you count your money the wrong way, it will never open.
 
 ## Chapter 2 mission list
 
@@ -36,7 +38,7 @@ Alongside these, smaller story objectives run in parallel, such as looking after
 
 ## Help with the missions that trip players up
 
-### Checking Out: the $15,000 goal and the point of no return
+### Checking Out: the $15,000 goal and no way back
 
 This is the chapter's biggest gate. Unlocking it is reported to require raising $15,000 under the story goal "Prepare for Vice City." The key point: **the cash in your pocket and the balance shown in the BuckMe banking app are not the same thing as the story goal's progress.** Even with money in your wallet, the mission stays locked until the goal itself reaches $15,000. If you are short, build the total up with legitimate earnings such as the car selling unlocked in this chapter.
 
@@ -56,15 +58,15 @@ Simply looking at the small statue from the bag will not finish this. **Turn it 
 
 For the ambulance disposal, head to the barn east of the motel. The entrance is reported to be **the stairs at the back**, not the front. When the ambulance drives off, chase it on the quad bike, and once it stops, use the red fuel canister to destroy it. Make sure the disposal is fully finished — leaving evidence behind only causes trouble later.
 
-Note that this mission is on a clock: finish the disposal before you start "Slam Dunk." Leave it too long and the police find the ambulance, and the mission is gone.
+Note that this mission is on a clock: finish the disposal before you start "Slam Dunk." Leave it too long and the police find the ambulance, and the mission is gone. See the [Ambulance Chaser walkthrough](/en/missions/mission-ambulance-chaser/) for the full steps.
 
-### Just Moved In and the motel bill: visit reception first
+### Just Moved In: visit reception first
 
 The shopping is a set list: **gather the 8 specified items** at the Alpha convenience store attached to the gas station across from the motel, picking up each marked item one by one. Dealing with Linda at reception first — including the arrangement for the room charge — is reported to help you avoid extra costs such as late fees. If you are unsure of the order, stop by reception first.
 
 ### Moses: registration fees are paid from BuckMe only
 
-This mission unlocks car scanning (WAiNK), the Slim Jim lock-picking tool, and registering and selling cars. One catch: **car registration fees are reported to be payable only from your BuckMe account.** Cash in hand cannot be used for the payment, so deposit your cash at an ATM beforehand. This rule matters for money-making in general, and remembering it will save you trouble in later chapters too.
+This mission unlocks car scanning (WAiNK), the Slim Jim lock-picking tool, and registering and selling cars. One catch: **car registration fees are reported to be payable only from your BuckMe account.** Cash in hand cannot be used for the payment, so deposit your cash at an ATM beforehand. This rule matters for money-making in general, and remembering it will save you trouble in later chapters too. See the [Moses walkthrough](/en/missions/mission-moses/) for the scan-to-registration flow.
 
 ### Afternoon Delight: the chapter's biggest payout
 
@@ -105,7 +107,8 @@ The full list and how to protect yourself are in our [missable elements guide](/
 ## Things to keep in mind
 
 - Some missions and smaller story objectives can occur in a different order depending on how you play, so treat the numbering as a guide.
-- If the next mission does not appear, you are probably waiting on a call or a message. Daily Driver starts with Moses's photo message, Slam Dunk with two unmarked phone calls from Dunk, Breakfast Run with Jason's call, and Afternoon Delight with Vicki's call. Push other missions forward, or pass the time, and wait.
+- If the next mission does not appear, you are probably waiting on a call or a message. The triggers are Moses's photo message for Daily Driver, two unmarked phone calls from Dunk for Slam Dunk, Jason's call for Breakfast Run, and Vicki's call for Afternoon Delight.
+- If nothing shows up, push other missions forward, or pass the time, and wait.
 - Most of Chapter 2 is played as Lucia. Jason becomes playable again from Breakfast Run, and free character switching unlocks at Coffee Break.
 - Selling cars opens up in this chapter, which widens your money-making options considerably. For ways to build toward the $15,000 goal, see our money-making guide as well.
 - To repeat the most important point: Checking Out cannot be undone. Make a manual save before starting it so you do not leave the motel's content behind unfinished.

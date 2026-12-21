@@ -2,15 +2,17 @@
 title: "Chapter 3 'Tits, Ass, Drug Money' Mission List | All 26 Missions and the Tricky Spots"
 description: "The full list of all 26 missions in GTA 6 Chapter 3, 'Tits, Ass, Drug Money,' the longest chapter, set in Vice City. Covers getting the Key Cloner, the six heist prep missions, and the point of no return in the finale, 'The Cartel Heist.'"
 pubDate: 2026-12-20T23:39:00+09:00
-updatedDate: 2026-12-21T22:45:00+09:00
+updatedDate: 2026-12-22T02:15:00+09:00
 image: /assets/thumb-mission-chapter3-list.webp
 category: missions
-related: [mission-cartel-heist, mission-all-chapters, mission-chapter1-list, mission-chapter2-list, mission-chapter4-list, mission-chapter5-list, key-cloner-guide, pc-passwords, chapter-unlocks]
+related: [mission-cartel-heist, mission-credit-check, mission-clonin-keys-makin-gs, mission-all-chapters, mission-chapter1-list, mission-chapter2-list, mission-chapter4-list, mission-chapter5-list, key-cloner-guide, pc-passwords, chapter-unlocks]
 sources: []
 draft: false
 ---
 
-Here is the short version: Chapter 3, "Tits, Ass, Drug Money," is a 26-mission chapter set in Vice City, and the longest chapter in the game. Based in a Bayside apartment, you work for Boobie, Raul and others, building toward the bank job "The Cartel Heist." The single biggest caution: starting the finale means leaving the apartment behind for good, so collect anything that only exists there first. This guide discusses Chapter 3's story, so avoid it if you are playing unspoiled.
+Here is the short version: Chapter 3, "Tits, Ass, Drug Money," is a 26-mission chapter set in Vice City, and the longest chapter in the game.
+
+Based in a Bayside apartment, you work for Boobie, Raul and others, building toward the bank job "The Cartel Heist." The single biggest caution: starting the finale means leaving the apartment behind for good, so collect anything that only exists there first. This guide discusses Chapter 3's story, so avoid it if you are playing unspoiled.
 
 ## Chapter 3 mission list
 
@@ -87,7 +89,7 @@ Separate from the main list, these are the easy-to-miss optional jobs that open 
 
 ## Where players get stuck
 
-### If the next mission will not appear, check your phone and your character
+### No mission marker? Check your phone and character
 
 Many missions in this chapter start with a phone call or a message. After "Crosstown Traffic," "Clonin' Keys, Makin' Gs" opens once Randy calls you. You also need "Dealer's Choice," "Meet the Heders" and "Car Service" done first.
 
@@ -101,9 +103,9 @@ Early in the chapter, a main objective called "Encrypted Hard Drive" can sit on 
 
 Checking the laptop in unit 201's bedroom reveals the code for a garage in La Perle, containing a pink Pfister Growler — and the garage becomes yours too. But starting "The Cartel Heist" means leaving the apartment behind, and what you missed there cannot be collected later. Do this before the chapter's endgame.
 
-### The big unlocks are "Credit Check" and "Clonin' Keys, Makin' Gs"
+### The big unlocks: Credit Check and the Key Cloner
 
-Mission 48, "Credit Check," gives you the Dye Pack Jammer and opens small bank robberies. Mission 49 gives you the Key Cloner, opening high-end car theft and Randy's Wish List. Large bank vault robberies come much later, near the end of Chapter 4. See the [chapter unlock list](/en/basics/chapter-unlocks/) for the full picture, and the [Key Cloner guide](/en/howto/key-cloner-guide/) for how the device works.
+Mission 48, "Credit Check," gives you the Dye Pack Jammer and opens small bank robberies. Mission 49 gives you the Key Cloner, opening high-end car theft and Randy's Wish List. Large bank vault robberies come much later, near the end of Chapter 4. See the [chapter unlock list](/en/basics/chapter-unlocks/) for the full picture, and the [Key Cloner guide](/en/howto/key-cloner-guide/) for how the device works. Full steps for each job are in the [Credit Check walkthrough](/en/missions/mission-credit-check/) and the [Clonin' Keys, Makin' Gs walkthrough](/en/missions/mission-clonin-keys-makin-gs/).
 
 ### The heist takes six prep missions
 

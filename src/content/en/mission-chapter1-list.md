@@ -2,10 +2,10 @@
 title: "Chapter 1 'Just Like Paradise' Mission List | All 22 Missions"
 description: "GTA 6's story is reported to span 5 chapters and 91 missions. Here is the full list of all 22 missions in Chapter 1, 'Just Like Paradise,' with the playable character, rewards and unlocks for each."
 pubDate: 2026-12-19
-updatedDate: 2026-12-21T21:59:00+09:00
+updatedDate: 2026-12-22T02:15:00+09:00
 image: /assets/thumb-mission-chapter1-list.webp
 category: missions
-related: [mission-all-chapters, mission-chapter2-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list]
+related: [mission-all-chapters, mission-tourist-trap, mission-don-gone, mission-chapter2-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list]
 sources: []
 draft: false
 ---
@@ -62,6 +62,8 @@ The GTA 6 story is reported to consist of 5 chapters and 91 missions in total. C
 - **Items inside missions**: the trailer cash in #2, the cigars in #7, the sunglasses in #16 and the unique revolver in #18 can only be collected on the spot
 
 The full list and how to protect yourself are in our [missable elements guide](/en/basics/missable-elements/).
+
+For step-by-step help, the [Tourist Trap walkthrough](/en/missions/mission-tourist-trap/) covers what to finish first, and the [Don Gone walkthrough](/en/missions/mission-don-gone/) covers recovering the revolver.
 
 ## What this chapter unlocks
 

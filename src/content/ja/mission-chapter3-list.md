@@ -2,17 +2,19 @@
 title: "チャプター3「Tits, Ass, Drug Money」ミッション一覧｜全26ミッションと詰まりやすいポイント"
 description: "GTA6チャプター3「Tits, Ass, Drug Money」の全26ミッションを一覧にまとめます。バイスシティを舞台にした最長の章で、キークローナーの入手、銀行強盗の準備6ミッション、後戻りできない最終ミッション「The Cartel Heist」など、詰まりやすいポイントも解説します。"
 pubDate: 2026-12-20T23:39:00+09:00
-updatedDate: 2026-12-21T22:45:00+09:00
+updatedDate: 2026-12-22T02:15:00+09:00
 image: /assets/thumb-mission-chapter3-list.webp
 category: missions
-related: [mission-cartel-heist, mission-all-chapters, mission-chapter1-list, mission-chapter2-list, mission-chapter4-list, mission-chapter5-list, key-cloner-guide, pc-passwords, chapter-unlocks]
+related: [mission-cartel-heist, mission-credit-check, mission-clonin-keys-makin-gs, mission-all-chapters, mission-chapter1-list, mission-chapter2-list, mission-chapter4-list, mission-chapter5-list, key-cloner-guide, pc-passwords, chapter-unlocks]
 sources: []
 draft: false
 ---
 
 チャプター3「Tits, Ass, Drug Money」は、バイスシティを舞台にした全26ミッションの章で、本編で最も長い章です。
 
-ベイサイドのアパートを拠点に、ブービーやラウルたちとの仕事をこなしながら、最後は銀行強盗「The Cartel Heist」に臨みます。この章で一番の注意点は、最終ミッションを始めるとアパートに戻れなくなることです。部屋でしか回収できないものは、先に片付けておいてください。この記事はチャプター3の展開に触れますので、未プレイの方はご注意ください。
+ベイサイドのアパートを拠点に、ブービーやラウルたちとの仕事をこなしながら、最後は銀行強盗「The Cartel Heist」に臨みます。
+
+この章で一番の注意点は、最終ミッションを始めるとアパートに戻れなくなることです。部屋でしか回収できないものは、先に片付けておいてください。この記事はチャプター3の展開に触れますので、未プレイの方はご注意ください。
 
 ## チャプター3 ミッション一覧
 
@@ -89,7 +91,7 @@ draft: false
 
 ## 詰まりやすいポイント
 
-### 次のミッションが出ないときは、電話と操作キャラを確認する
+### ミッションが出ないときは電話と操作キャラを確認する
 
 この章のミッションは、電話やメッセージの連絡をきっかけに発生するものが多くあります。「Crosstown Traffic」のあとは、ランディから電話が来ると「Clonin' Keys, Makin' Gs」が開きます。前提として「Dealer's Choice」「Meet the Heders」「Car Service」も済ませておく必要があります。
 
@@ -101,11 +103,13 @@ draft: false
 
 ### 部屋のノートPCとピンクのGrowlerは先に回収する
 
-201号室の寝室のノートPCを調べると、ラ・ペルレのガレージの番号が分かり、中のピンクのPfister Growlerとガレージが手に入ります。ただし、最終ミッション「The Cartel Heist」を始めるとアパートには戻れなくなります。取り逃すと二度と回収できないので、章の終盤に入る前に済ませておいてください。
+201号室の寝室のノートPCを調べると、ラ・ペルレのガレージの番号が分かり、中のピンクのPfister Growlerとガレージが手に入ります。
 
-### 解放要素の節目は「Credit Check」と「Clonin' Keys, Makin' Gs」
+ただし、最終ミッション「The Cartel Heist」を始めるとアパートには戻れなくなります。取り逃すと二度と回収できないので、章の終盤に入る前に済ませておいてください。
 
-48番「Credit Check」でDye Pack Jammerが手に入り、小型銀行強盗が解放されます。49番ではキークローナーが手に入り、高級車の盗難とランディのWish Listが開きます。大型銀行の金庫室強盗はまだ先で、第4章終盤の解放です。解放時期の全体像は[チャプター別 解放要素一覧](/ja/basics/chapter-unlocks/)、キークローナーの使い方は[キークローナーの入手方法と使い方](/ja/howto/key-cloner-guide/)で確認してください。
+### 解放の節目はCredit Checkとキークローナー入手
+
+48番「Credit Check」でDye Pack Jammerが手に入り、小型銀行強盗が解放されます。49番ではキークローナーが手に入り、高級車の盗難とランディのWish Listが開きます。大型銀行の金庫室強盗はまだ先で、第4章終盤の解放です。解放時期の全体像は[チャプター別 解放要素一覧](/ja/basics/chapter-unlocks/)、キークローナーの使い方は[キークローナーの入手方法と使い方](/ja/howto/key-cloner-guide/)で確認してください。各ミッションの手順は、[「Credit Check」攻略](/ja/missions/mission-credit-check/)と[「Clonin' Keys, Makin' Gs」攻略](/ja/missions/mission-clonin-keys-makin-gs/)にまとめています。
 
 ### 強盗の準備は6ミッション
 

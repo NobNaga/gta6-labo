@@ -2,10 +2,10 @@
 title: "Mission List | All 5 Chapters, 91 Missions, and Every Point of No Return"
 description: "Every GTA 6 story mission, organized by chapter: all 91 missions across 5 chapters, with each chapter's mission count, main setting, point of no return, and links to the full chapter lists."
 pubDate: 2026-12-21T21:45:00+09:00
-updatedDate: 2026-12-21T22:45:00+09:00
+updatedDate: 2026-12-22T02:15:00+09:00
 image: /assets/thumb-mission-all-chapters.webp
 category: missions
-related: [mission-chapter1-list, mission-cartel-heist, chapter-unlocks, missable-elements]
+related: [mission-chapter1-list, mission-tourist-trap, mission-cartel-heist, chapter-unlocks, missable-elements]
 sources: []
 draft: false
 ---
@@ -62,19 +62,19 @@ For the whole story, reported clear times run about 42–50 hours when rushing, 
 
 The opening chapter: Lucia's release from prison and Jason's everyday life. Working from Jason's home in Key Lento, you run jobs while core systems such as the banking app and Focus unlock one by one.
 
-See the full [Chapter 1 mission list](/en/missions/mission-chapter1-list/).
+See the full [Chapter 1 mission list](/en/missions/mission-chapter1-list/). The [Don Gone walkthrough](/en/missions/mission-don-gone/) covers the missable unique revolver.
 
 ### Chapter 2 "Paradise Lost" (11 missions)
 
 Based at the Starlet Motel in Port Gellhorn, this chapter is played mostly as Lucia while Jason recovers. Unlocking the finale requires meeting a $15,000 story goal.
 
-See the full [Chapter 2 mission list](/en/missions/mission-chapter2-list/).
+See the full [Chapter 2 mission list](/en/missions/mission-chapter2-list/). Two missions have their own pages: [Moses](/en/missions/mission-moses/), which unlocks registering and selling cars, and the timed [Ambulance Chaser](/en/missions/mission-ambulance-chaser/).
 
 ### Chapter 3 "Tits, Ass, Drug Money" (26 missions)
 
 The longest chapter, set in Vice City. From a Bayside apartment, you build toward the bank job "The Cartel Heist" through six prep missions.
 
-See the full [Chapter 3 mission list](/en/missions/mission-chapter3-list/).
+See the full [Chapter 3 mission list](/en/missions/mission-chapter3-list/). The [Credit Check walkthrough](/en/missions/mission-credit-check/) and the [Clonin' Keys, Makin' Gs walkthrough](/en/missions/mission-clonin-keys-makin-gs/) cover the chapter's two big unlocks.
 
 For a full walkthrough of the finale, see [The Cartel Heist guide](/en/missions/mission-cartel-heist/).
 
@@ -97,7 +97,7 @@ See the full [Chapter 5 mission list](/en/missions/mission-chapter5-list/). For 
 
 ### Chapter 1
 
-- "Tourist Trap" branches in significant ways. Keep a manual save before starting it.
+- "Tourist Trap" branches in significant ways. Keep a manual save before starting it. See the [Tourist Trap walkthrough](/en/missions/mission-tourist-trap/) for the preparation checklist.
 
 ### Chapter 2
 

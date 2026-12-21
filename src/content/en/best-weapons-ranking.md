@@ -2,6 +2,7 @@
 title: "Best Weapons Ranking | Top Picks by Category and Overall"
 description: "We rank GTA 6 weapons using the damage, range, capacity and price values registered in our weapon database: an overall top 10, plus the best picks for handguns, SMGs, shotguns, rifles, sniper rifles and LMGs, and a loadout for when you cannot decide."
 pubDate: 2026-12-20T23:20:00+09:00
+updatedDate: 2026-12-22T02:15:00+09:00
 image: /assets/thumb-best-weapons-ranking.webp
 category: system
 related: [weapon-categories-guide, shooting-controls, melee-combat]
@@ -9,7 +10,11 @@ sources: []
 draft: false
 ---
 
-Here is the short version. Ranked purely on registered values (damage + range), the overall number one is the **Fairview FF-50** (damage 8.5 / range 8.5). That ranking leans toward long-range weapons, though, so if you can only buy one gun for everyday fights, look at rifles instead: the **Hillinger M306** (damage 6.2 / range 7.5) or the **Wortham W-14** (damage 5.8 / range 7.2, $1,400). This article keeps the overall ranking and the per-category picks separate. You can compare every weapon's stats in the [weapon database](/en/weapons/).
+Here is the short version. Ranked purely on registered values (damage + range), the overall number one is the **Fairview FF-50** (damage 8.5 / range 8.5).
+
+That ranking leans toward long-range weapons, though, so if you can only buy one gun for everyday fights, look at rifles instead: the **Hillinger M306** (damage 6.2 / range 7.5) or the **Wortham W-14** (damage 5.8 / range 7.2, $1,400).
+
+This article keeps the overall ranking and the per-category picks separate. You can compare every weapon's stats in the [weapon database](/en/weapons/).
 
 ## How this ranking works
 
@@ -25,6 +30,8 @@ The basis comes first, so you can judge the order yourself.
 For what each category is actually for, see our [weapon categories guide](/en/system/weapon-categories-guide/). This article focuses on which single weapon to buy.
 
 ## Overall ranking: top 10
+
+::table[ranking]
 
 | Rank | Weapon | Category | Damage | Range | Capacity | Price |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -49,15 +56,21 @@ Sniper rifles take the top five because range counts in full toward the total. R
 
 ### Handguns
 
+::table[ranking]
+
 | Rank | Weapon | Damage | Range | Capacity | Price |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Scorpio Akulus | 7.0 | 6.0 | 6 | $3,000 |
 | 2 | Fairview Kalinga .50 | 7.0 | 5.0 | 7 | $3,100 |
 | 3 | Hawk & Little Morgan | 5.7 | 6.0 | 6 | — |
 
-Damage 7.0 is the handgun ceiling, and only the Akulus and the Kalinga .50 reach it. The Akulus also ties for the longest handgun range at 6.0, which earned it a place in the overall top 10. The Morgan's range 6.0 is appealing, but its price is not registered in the database, so check it in the shop before buying. If capacity matters more, the Girardi ES18 (damage 4.2 / range 4.8 / 30 rounds / $1,550) holds the most rounds of any handgun.
+Damage 7.0 is the handgun ceiling, and only the Akulus and the Kalinga .50 reach it. The Akulus also ties for the longest handgun range at 6.0, which earned it a place in the overall top 10.
+
+The Morgan's range 6.0 is appealing, but its price is not registered in the database, so check it in the shop before buying. If capacity matters more, the Girardi ES18 (damage 4.2 / range 4.8 / 30 rounds / $1,550) holds the most rounds of any handgun.
 
 ### SMGs
+
+::table[ranking]
 
 | Rank | Weapon | Damage | Range | Capacity | Price |
 | --- | --- | --- | --- | --- | --- |
@@ -69,15 +82,21 @@ All eight SMGs sit at damage 4.2, so this order is an **editorial pick** based o
 
 ### Shotguns
 
+::table[ranking]
+
 | Rank | Weapon | Damage | Range | Capacity | Price |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Shrewsbury Drifter | 8.0 | 2.5 | 2 | $1,150 |
 | 2 | Mason & Keen Longshot | 8.0 | 2.5 | 2 | $1,425 |
 | 3 | Goodwin Comshot 12 | 7.7 | 2.5 | 7 | $3,825 |
 
-Four shotguns share damage 8.0 (the Drifter, Longshot, Hobo and Shortstraw); the two with range 2.5 rank above the two with range 2.0. Both leaders hold only 2 rounds, though, so for sustained fights the 7-round Comshot 12 should be easier to use. That makes third place an **editorial pick** where handling beats the raw numbers. For the cheapest option, the Fortune & Son Moreland 850 (damage 7.5 / range 2.5 / 5 rounds / $700) is the lowest-priced shotgun in the database.
+Four shotguns share damage 8.0 (the Drifter, Longshot, Hobo and Shortstraw); the two with range 2.5 rank above the two with range 2.0. Both leaders hold only 2 rounds, though, so for sustained fights the 7-round Comshot 12 should be easier to use. That makes third place an **editorial pick** where handling beats the raw numbers.
+
+For the cheapest option, the Fortune & Son Moreland 850 (damage 7.5 / range 2.5 / 5 rounds / $700) is the lowest-priced shotgun in the database.
 
 ### Rifles
+
+::table[ranking]
 
 | Rank | Weapon | Damage | Range | Capacity | Price |
 | --- | --- | --- | --- | --- | --- |
@@ -89,6 +108,8 @@ The M306 has both the highest rifle damage and the longest rifle range, a clear 
 
 ### Sniper rifles
 
+::table[ranking]
+
 | Rank | Weapon | Damage | Range | Capacity | Price |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Fairview FF-50 | 8.5 | 8.5 | 5 | $3,975 |
@@ -98,6 +119,8 @@ The M306 has both the highest rifle damage and the longest rifle range, a clear 
 The FF-50 holds the highest damage and range of any weapon in the database, the definitive long-range pick. The FF-SR is nearly its equal, doubles the capacity and costs less, so there is a real case for choosing it in practice. The SM-69 has exactly the same stats as the SMS-01 (6.8 / 8.4 / 5 rounds) for $300 less, so it ranks above it.
 
 ### LMGs
+
+::table[ranking]
 
 | Rank | Weapon | Damage | Range | Capacity | Price |
 | --- | --- | --- | --- | --- | --- |
