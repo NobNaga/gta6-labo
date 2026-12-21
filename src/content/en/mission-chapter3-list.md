@@ -2,10 +2,10 @@
 title: "GTA 6 Chapter 3 'Tits, Ass, Drug Money' Mission List | All 26 Missions and the Tricky Spots"
 description: "The full list of all 26 missions in GTA 6 Chapter 3, 'Tits, Ass, Drug Money,' the longest chapter, set in Vice City. Covers getting the Key Cloner, the six heist prep missions, and the point of no return in the finale, 'The Cartel Heist.'"
 pubDate: 2026-12-20T23:39:00+09:00
-updatedDate: 2026-12-21T21:25:00+09:00
+updatedDate: 2026-12-21T21:50:00+09:00
 image: /assets/thumb-mission-chapter3-list.webp
 category: missions
-related: [mission-chapter1-list, mission-chapter2-list, mission-chapter4-list, mission-chapter5-list, key-cloner-guide, pc-passwords, chapter-unlocks]
+related: [mission-all-chapters, mission-chapter1-list, mission-chapter2-list, mission-chapter4-list, mission-chapter5-list, key-cloner-guide, pc-passwords, chapter-unlocks]
 sources: []
 draft: false
 ---
@@ -72,3 +72,4 @@ Mission 48, "Credit Check," gives you the Dye Pack Jammer and opens small bank r
 - **Chapter 3 'Tits, Ass, Drug Money' mission list (this guide)**
 - [Chapter 4 'Vice City, Baby!' mission list](/en/missions/mission-chapter4-list/)
 - [Chapter 5 'Top of the World, Ma' mission list](/en/missions/mission-chapter5-list/)
+- [Mission list hub: all 5 chapters at a glance](/en/missions/mission-all-chapters/)
