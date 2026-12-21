@@ -7,7 +7,6 @@ category: basics
 related: [chapter-unlocks, cheat-codes, trophy-list, missable-elements]
 sources: []
 draft: false
-spoiler: true
 ---
 
 Here is the short answer: beating GTA 6's story is not the end of the game. After the credits you are returned to **free roam just before the final mission**, and both Jason and Lucia remain playable. Two things unlock at that point, the **cheats** and the **100% Completion checklist**, and everything else is cleanup at your own pace: side missions, collectibles and trophies. This article works as a hub, organizing what changes and what remains, with links to the detailed guides. It avoids describing the ending itself, but it does describe post-game systems, so stop here if you have not finished the story.
@@ -76,7 +75,11 @@ The portal puzzle, the UFO event and the rest of Leonida's off-map content make 
 
 ## Seeing another ending
 
+:::spoiler[Branch conditions and how to replay]
+
 Because the finale's marker stays on the map, you can **replay the final two missions and choose differently to see another ending**, without splitting your save; you return to the same point afterwards. Reports disagree on exactly which conditions (such as the relationship level and the Criminal Profiles) steer the branch, so nothing is stated as fact here. The reported approach is to adjust what you care about in free roam first, then replay.
+
+:::
 
 ## Summary
 

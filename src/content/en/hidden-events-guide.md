@@ -7,7 +7,6 @@ category: basics
 related: [evergreen-cabin-guide, meditation-guide, collectibles-intro]
 sources: []
 draft: false
-spoiler: true
 ---
 
 Here is the short answer: in GTA 6, **the secrets with no map icon are the biggest ones**. The largest is a portal back to the Vice City of 2002, unlocked by a puzzle spanning twelve power substations across the state. A UFO abduction event and the swamp-dwelling Skunk Ape are also reported consistently across multiple guides. This article sticks to hidden events and secrets that several sources agree on, with their triggers and rewards, and leaves single-source rumors out. Secrets already covered in depth elsewhere on this site (the Evergreen Cabin, meditation spots, fixed-code safes and collectibles) are linked instead of repeated. Locations and triggers touch on story progression, so stop here if you want to stay spoiler-free.
@@ -23,7 +22,13 @@ The portal back to the world of the 2002 game GTA: Vice City is widely described
 3. A text arrives reading "U-235 REACTOR2 19-06"
 4. Go to Reactor 2 at the T.H. (Turtle Head) Power Station east of Hamlet between 7 p.m. and 6 a.m. and pull the lever beside the door
 
-Beyond the portal is the Club Malibu recreated in PS2-era graphics, and the reported rewards are **Tommy Vercetti's blue Hawaiian shirt** (for both Jason and Lucia) and a motorcycle modeled on Tommy's bike. One caution is repeated across guides: **dying or using fast travel mid-chain resets the sequence**, so park a manual save in a spare slot before you start.
+:::spoiler[Beyond the portal and its rewards]
+
+Beyond the portal is the Club Malibu recreated in PS2-era graphics, and the reported rewards are **Tommy Vercetti's blue Hawaiian shirt** (for both Jason and Lucia) and a motorcycle modeled on Tommy's bike.
+
+:::
+
+One caution is repeated across guides: **dying or using fast travel mid-chain resets the sequence**, so park a manual save in a spare slot before you start.
 
 ## The UFO abduction (hidden trophy)
 

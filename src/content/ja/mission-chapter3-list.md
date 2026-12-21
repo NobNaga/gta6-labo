@@ -7,7 +7,6 @@ category: missions
 related: [mission-chapter1-list, mission-chapter2-list, key-cloner-guide, pc-passwords, chapter-unlocks]
 sources: []
 draft: false
-spoiler: true
 ---
 
 チャプター3「Tits, Ass, Drug Money」は、バイスシティを舞台にした全26ミッションの章で、本編で最も長い章です。

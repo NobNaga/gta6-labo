@@ -7,7 +7,6 @@ category: missions
 related: [mission-chapter1-list, mission-chapter2-list, key-cloner-guide, pc-passwords, chapter-unlocks]
 sources: []
 draft: false
-spoiler: true
 ---
 
 Here is the short version: Chapter 3, "Tits, Ass, Drug Money," is a 26-mission chapter set in Vice City, and the longest chapter in the game. Based in a Bayside apartment, you work for Boobie, Raul and others, building toward the bank job "The Cartel Heist." The single biggest caution: starting the finale means leaving the apartment behind for good, so collect anything that only exists there first. This guide discusses Chapter 3's story, so avoid it if you are playing unspoiled.

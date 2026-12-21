@@ -7,7 +7,6 @@ category: missions
 related: [money-making, money-ranking, mission-chapter2-list]
 sources: []
 draft: false
-spoiler: true
 ---
 
 ダシティコイン（DacityCoin、略称DCTY）は「投資して増やす」ものではなく、売り時を逃すと価値が0になる一回きりの換金イベントです。

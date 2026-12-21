@@ -7,7 +7,6 @@ category: missions
 related: [money-making, money-ranking, mission-chapter2-list]
 sources: []
 draft: false
-spoiler: true
 ---
 
 Here is the short answer: DacityCoin (DCTY) is not an investment you grow over time. It is a one-time cash-out event, and if you miss the window its value drops to zero. According to multiple guide reports that agree with each other, the peak price comes during the final mission, "The Audacity": sell after the helicopter ride and before the final motorcycle stunt, and your 5,000 DCTY are worth **$25,250**. Wait until after the stunt and the price reportedly crashes to $0 and never recovers. This article covers the end of a side-mission chain, so stop here if you want to avoid spoilers.
