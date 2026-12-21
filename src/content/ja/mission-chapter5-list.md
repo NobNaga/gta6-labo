@@ -32,7 +32,7 @@ draft: false
 | 88 | Doggie Bag（お持ち帰り） | ルシア | ヴィニーの仕事です。87番と順番が入れ替わる場合があります |
 | 89 | Operation Savage Glory（サベージグローリー作戦） | 両方 | 報酬$50,000とトロフィー「Snow Storm」。自由行動もここで戻ります |
 | 90 | Protective Custody（身柄の保護） | 両方 | エンディングに関わる重要な選択が出てきます |
-| 91 | The End of the Road（道の果て） | 両方 | 物語の最終ミッション。トロフィー「You Gotta Know When to Get Off」 |
+| 91 | The End of the Road（道の果て）【後戻り不可】 | 両方 | 物語の最終ミッション。トロフィー「You Gotta Know When to Get Off」 |
 
 ミッションの数え方には情報によって幅があります。短いストーリーステップ（Honest Abe、Unfinished Business、Pay Abe's Fee）を独立したミッションとして数える情報では、8〜10ミッションになります。
 
