@@ -1,5 +1,5 @@
 ---
-title: "GTA6の画面酔い対策設定｜まず変えるべき5項目と効く順番"
+title: "画面酔い対策設定｜まず変えるべき5項目と効く順番"
 description: "GTA6で画面酔いする主因は、操作していないのに画面が揺れる・ぼやける演出です。中央ドット、カメラの揺れ、カメラの上下動、モーションブラー、武器の揺れの5項目を、効く順に変える方法をまとめます。"
 pubDate: 2026-12-21T15:40:00+09:00
 related: [settings-recommended, first-person, controls-and-settings]

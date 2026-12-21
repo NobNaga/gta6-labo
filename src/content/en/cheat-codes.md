@@ -1,5 +1,5 @@
 ---
-title: "GTA6 Cheat Codes: All 61 Codes, Unlocks and How to Enter Them on PS5 and Xbox"
+title: "Cheat Codes: All 61 Codes, Unlocks and How to Enter Them on PS5 and Xbox"
 description: "GTA6 has 61 cheats. They only open after you finish the story, and each one has its own unlock requirement. This guide lists every D-pad code, the entry steps, and how cheats affect trophies and saving on PS5 and Xbox."
 image: /assets/thumb-cheat-codes.webp
 pubDate: 2026-12-19T23:55:00+09:00

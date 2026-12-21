@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Magazines, Books and Comics: All 34 Reads, the 9 Timed Copies and the Road to 30"
+title: "Magazines, Books and Comics: All 34 Reads, the 9 Timed Copies and the Road to 30"
 description: "GTA 6 tracks 27 magazines, books and comics plus 7 book swaps, 34 in total, and 100% completion needs 30. Here are the nine safehouse copies that stop being readable in Chapters 1 to 3, and why missing them still leaves 100% in reach."
 pubDate: 2026-12-22T01:13:00+09:00
 image: /assets/thumb-magazines-books-comics-guide.webp

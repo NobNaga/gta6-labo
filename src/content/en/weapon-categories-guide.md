@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Weapon Categories Explained | One-Handed vs Two-Handed Weapons"
+title: "Weapon Categories Explained | One-Handed vs Two-Handed Weapons"
 description: "GTA 6 weapons split into one-handed (pistols, revolvers, submachine guns) and two-handed (submachine guns, shotguns, assault rifles, tactical rifles, sniper rifles). Using the verified values in our weapon database, this guide covers each category's traits, best situations, strengths and weaknesses."
 pubDate: 2026-12-20T06:20:00+09:00
 image: /assets/thumb-weapon-categories-guide.webp

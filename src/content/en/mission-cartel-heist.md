@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 'The Cartel Heist' Guide | The Six Prep Missions and the Point of No Return"
+title: "'The Cartel Heist' Guide | The Six Prep Missions and the Point of No Return"
 description: "A walkthrough of 'The Cartel Heist,' the Chapter 3 finale in GTA 6: how it unlocks, how to handle the six prep missions, the heist itself, the tricky spots, and the payout range."
 pubDate: 2026-12-21T22:45:00+09:00
 image: /assets/thumb-mission-cartel-heist.webp

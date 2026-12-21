@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Trains & Metro Guide | How to Ride, Lines, Stations and Fares"
+title: "Trains & Metro Guide | How to Ride, Lines, Stations and Fares"
 description: "How to ride the trains and metro in GTA 6. Covers the four lines and 25 stations, what fares look like, whether riding is safe, and whether trains make you any money."
 pubDate: 2026-12-21T15:45:00+09:00
 image: /assets/thumb-train-subway-guide.webp

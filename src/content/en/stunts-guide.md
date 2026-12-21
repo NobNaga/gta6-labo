@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Stunts | All 397 by Type and the Road to 300"
+title: "Stunts | All 397 by Type and the Road to 300"
 description: "GTA 6 has 397 stunts across four types, and 100% completion needs 300 of them. Here is the breakdown by type and the most efficient way to reach 300."
 pubDate: 2026-12-22T00:37:00+09:00
 image: /assets/thumb-stunts-guide.webp

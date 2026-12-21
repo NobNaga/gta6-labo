@@ -1,5 +1,5 @@
 ---
-title: "GTA6のスマホの使い方｜電話・メッセージ・WAiNKなどアプリ早見"
+title: "スマホの使い方｜電話・メッセージ・WAiNKなどアプリ早見"
 description: "GTA6のスマホは十字キー上で開き、ゲームが止まらないまま使えます。電話のかけ方、メッセージの返信、車をスキャンするWAiNKの開き方、銀行アプリBuckMeまで、よく使うアプリと操作をPS5とXboxのデフォルト操作でまとめます。"
 pubDate: 2026-12-19
 image: /assets/thumb-phone-apps.webp

@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Vehicle Scans: All 277 Base Models and the 200 You Need"
+title: "Vehicle Scans: All 277 Base Models and the 200 You Need"
 description: "GTA 6 counts 277 base model vehicles, and 100% completion needs 200 of them scanned with WAiNK. Here are the scan controls, the class breakdown, why Standout vehicles do not count, and how to pair scans with the vehicle catalogue."
 pubDate: 2026-12-22T01:42:00+09:00
 image: /assets/thumb-vehicle-scans-guide.webp

@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Update 1.003.001 Released | Three Broken Missions Fixed"
+title: "Update 1.003.001 Released | Three Broken Missions Fixed"
 description: "Rockstar Games released GTA 6 update 1.003.001 (Xbox 1.0.3.1) on December 8. The patch fixes three missions that could block progress, and also improves autosaves and Wanted Levels."
 pubDate: 2026-12-10
 image: /assets/thumb-news-update-2026-12-08.webp

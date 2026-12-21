@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Plane and Helicopter Controls | Takeoff, Landing and the Rudder Buttons"
+title: "Plane and Helicopter Controls | Takeoff, Landing and the Rudder Buttons"
 description: "Planes and helicopters share one control layout in GTA 6. This guide covers the R2 throttle, left-stick pitch and roll, the Square and Circle rudder, takeoff and landing steps, and the inversion setting, for PS5 and Xbox on the Default layout."
 pubDate: 2026-12-19
 image: /assets/thumb-aircraft-controls.webp

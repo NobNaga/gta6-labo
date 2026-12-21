@@ -1,5 +1,5 @@
 ---
-title: "GTA6「VCIA Takedown」攻略｜空港強盗の解放条件と進め方"
+title: "「VCIA Takedown」攻略｜空港強盗の解放条件と進め方"
 description: "チャプター4の空港強盗「VCIA Takedown」の解放条件と進め方をまとめます。準備ミッション12件と担当キャラ、制限時間5分の端末、ユニーク武器「Francisco's LMG-6」の拾い方、報酬250,000ドルまで解説します。"
 pubDate: 2026-12-21T22:45:00+09:00
 image: /assets/thumb-mission-vcia-takedown.webp

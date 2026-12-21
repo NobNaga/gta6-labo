@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Best Weapons Ranking | Top Picks by Category and Overall"
+title: "Best Weapons Ranking | Top Picks by Category and Overall"
 description: "We rank GTA 6 weapons using the damage, range, capacity and price values registered in our weapon database: an overall top 10, plus the best picks for handguns, SMGs, shotguns, rifles, sniper rifles and LMGs, and a loadout for when you cannot decide."
 pubDate: 2026-12-20T23:20:00+09:00
 image: /assets/thumb-best-weapons-ranking.webp

@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Bank Vault Robbery Guide | Why You Can't Open the Door Yourself"
+title: "Bank Vault Robbery Guide | Why You Can't Open the Door Yourself"
 description: "The vault doors of GTA 6's large banks cannot be opened with explosives, a drill, or the snap gun. Only a Gruppe 6 security guard opens them, during a cash delivery. This guide covers the unlock mission That's Where the Money Is..., the tailing and entry steps, the deposit boxes, the escape, and the expected payouts."
 pubDate: 2026-12-20T07:55:00+09:00
 image: /assets/thumb-bank-vault-robbery.webp

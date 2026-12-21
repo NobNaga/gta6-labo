@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Chapter 5 'Top of the World, Ma' Mission List | All 7 Missions and Pre-Ending Cautions"
+title: "Chapter 5 'Top of the World, Ma' Mission List | All 7 Missions and Pre-Ending Cautions"
 description: "The full list of all 7 missions in GTA 6's final chapter, Chapter 5 'Top of the World, Ma' (story missions 85-91). Covers the point of no return, when to keep manual saves, and what opens up after the ending."
 pubDate: 2026-12-21T21:15:00+09:00
 updatedDate: 2026-12-21T22:45:00+09:00

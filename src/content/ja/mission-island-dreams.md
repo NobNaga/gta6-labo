@@ -1,5 +1,5 @@
 ---
-title: "GTA6「Island Dreams」攻略｜沈船ダイビングで発見物3つを回収する手順"
+title: "「Island Dreams」攻略｜沈船ダイビングで発見物3つを回収する手順"
 description: "ケントンのボートチャーターで受けるダイビング仕事「Island Dreams」の進め方です。スキューバ装備の着け方、金属探知機での発見物3つの回収、酸素管理とサメ襲撃への注意までまとめます。"
 pubDate: 2026-12-19
 image: /assets/thumb-mission-island-dreams.webp

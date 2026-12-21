@@ -1,5 +1,5 @@
 ---
-title: "GTA6 Evergreen Cabin攻略｜コード7304と宝石$60,000超の取り方"
+title: "Evergreen Cabin攻略｜コード7304と宝石$60,000超の取り方"
 description: "タラロコ湖のEvergreen Cabinにあるロックボックス（宝石 約$60,000〜$67,200と報告）の開け方を解説します。コード7304が効く前提条件はメール2通の撮影です。BURG研究施設とポッパーズ・コンビニの回り方、店内・キャビンの見取り図、侵入ルート、コードの由来までまとめます。"
 pubDate: 2026-12-20T12:35:00+09:00
 image: /assets/thumb-evergreen-cabin-guide.webp

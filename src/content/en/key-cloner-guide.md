@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Key Cloner Guide | How to Get It and Steal Luxury Cars Quietly"
+title: "Key Cloner Guide | How to Get It and Steal Luxury Cars Quietly"
 description: "Keyless cars in GTA 6, including luxury cars, supercars and EVs, will not start even if you smash a window and climb in. You need the Key Cloner phone plugin to steal them. This guide covers how to get it in Randy's Chapter 3 mission, how to scan cars with WAiNK and clone a key, plus tracker tips and how to sell what you steal."
 pubDate: 2026-12-20T08:02:00+09:00
 image: /assets/thumb-key-cloner-guide.webp

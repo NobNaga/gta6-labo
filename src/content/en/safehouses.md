@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Safehouses and Bases | Saving, Wardrobes and Garages Explained"
+title: "Safehouses and Bases | Saving, Wardrobes and Garages Explained"
 description: "You cannot buy a house in GTA 6. Safehouses arrive through the story with a bed, a wardrobe and a cash stash, saving works from the pause menu anywhere, and garages are the only property you can buy. Here is how it all fits together."
 pubDate: 2026-12-19
 image: /assets/thumb-safehouses.webp

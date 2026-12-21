@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Animal Study Guide: All 255 Entries and the 100 You Need"
+title: "Animal Study Guide: All 255 Entries and the 100 You Need"
 description: "GTA 6 tracks 255 animal entries, and 100% completion needs 100 of them studied. Here are the binocular controls, the eight category sizes, the dog and cat breed trick, and the one catch with fish."
 pubDate: 2026-12-22T01:40:00+09:00
 image: /assets/thumb-animal-study-guide.webp

@@ -1,5 +1,5 @@
 ---
-title: "GTA6キャラ固有アクションまとめ｜ジェイソンとルシアの違い"
+title: "キャラ固有アクションまとめ｜ジェイソンとルシアの違い"
 description: "GTA6のジェイソンとルシアに固有の特殊能力はあるのかを整理します。共通のフォーカス、キャラ別の格闘技、別々に育つ能力値、専用の活動の違いをPS5とXbox共通で解説します。"
 pubDate: 2026-12-20T08:35:00+09:00
 image: /assets/thumb-character-unique-actions.webp

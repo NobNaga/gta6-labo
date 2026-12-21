@@ -1,5 +1,5 @@
 ---
-title: "GTA6 VCIA Takedown Walkthrough | Unlock Requirements and the Airport Heist"
+title: "VCIA Takedown Walkthrough | Unlock Requirements and the Airport Heist"
 description: "How to unlock and complete VCIA Takedown, the Chapter 4 airport heist in GTA 6. All 12 prep missions and who plays them, the 5-minute rooftop terminal, the missable Francisco's LMG-6, and the $250,000 reward."
 pubDate: 2026-12-21T22:45:00+09:00
 image: /assets/thumb-mission-vcia-takedown.webp

@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Best Settings | Controls, Display and Audio Changes to Make First"
+title: "Best Settings | Controls, Display and Audio Changes to Make First"
 description: "GTA 6 has no graphics mode toggle and reportedly targets 30 fps on every console. What actually helps is motion blur, aim assist and deadzone tuning. Here are the settings to change first, split into controls, display and audio."
 pubDate: 2026-12-19
 updatedDate: 2026-12-21

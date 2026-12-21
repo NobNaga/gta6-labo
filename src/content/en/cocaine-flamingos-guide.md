@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Cocaine Flamingos | How to Spot and Break All 125"
+title: "Cocaine Flamingos | How to Spot and Break All 125"
 description: "There are 125 cocaine flamingos in GTA 6, and 100% completion needs 100 destroyed. Here is how to tell the real ones from decorations, and what you get for breaking them."
 pubDate: 2026-12-22T00:36:00+09:00
 image: /assets/thumb-cocaine-flamingos-guide.webp

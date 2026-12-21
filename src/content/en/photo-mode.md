@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Photo Mode Guide | How to Use Photo Studio and Take Selfies"
+title: "Photo Mode Guide | How to Use Photo Studio and Take Selfies"
 description: "GTA 6's photo mode is called Photo Studio and opens from the pause menu, with a free camera, filters and up to five extra lights. Your phone camera handles quick snaps and selfies. Here is how both work."
 pubDate: 2026-12-19
 image: /assets/thumb-photo-mode.webp

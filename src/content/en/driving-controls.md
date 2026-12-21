@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Driving Controls: Drifting, Auto Drive and Ducking [PS5/Xbox]"
+title: "Driving Controls: Drifting, Auto Drive and Ducking [PS5/Xbox]"
 description: "Every GTA 6 vehicle control in one place. The handbrake moved to Cross/A, plus how to drift, use turn signals, auto drive in cinematic mode, and duck from the police."
 pubDate: 2026-12-19
 image: /assets/thumb-driving.webp

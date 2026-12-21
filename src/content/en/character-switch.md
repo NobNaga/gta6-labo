@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Character Switching and the Partner System Explained"
+title: "Character Switching and the Partner System Explained"
 description: "GTA 6 swaps between Jason and Lucia through the Partner Menu instead of a character wheel. This guide covers the hold D-pad Right inputs, when free switching unlocks, and how to summon your partner or hand them the wheel, for PS5 and Xbox."
 pubDate: 2026-12-19
 image: /assets/thumb-character-switch.webp

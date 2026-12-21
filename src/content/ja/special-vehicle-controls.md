@@ -1,5 +1,5 @@
 ---
-title: "GTA6乗り物別・特殊操作早見表｜車・バイク・飛行機・ボート"
+title: "乗り物別・特殊操作早見表｜車・バイク・飛行機・ボート"
 description: "GTA6の乗り物ごとに違う特殊操作だけを集めました。車のドリフトと自動運転、バイクのウィリー、飛行機のラダー、ボートと潜水の操作をPS5とXboxでまとめます。"
 pubDate: 2026-12-21T08:23:00+09:00
 image: /assets/thumb-special-vehicle-controls.webp

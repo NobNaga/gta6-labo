@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 'Sunset' Walkthrough | The Point of No Return, How It Starts and What to Finish First"
+title: "'Sunset' Walkthrough | The Point of No Return, How It Starts and What to Finish First"
 description: "How to start Sunset, Chapter 4's point of no return: pick up the note at the Y Hotel front desk after VCIA Takedown, what to finish beforehand, the dock shootout and boat chase, and how long free roam stays locked."
 pubDate: 2026-12-21T22:50:00+09:00
 image: /assets/thumb-mission-sunset.webp

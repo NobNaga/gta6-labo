@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Hidden Events and Secrets: From the UFO to the Portal to 2002 Vice City"
+title: "Hidden Events and Secrets: From the UFO to the Portal to 2002 Vice City"
 description: "GTA 6 hides some of its biggest content off the map. This guide collects the secrets that multiple sources agree on: the portal back to 2002 Vice City, the UFO abduction, the Skunk Ape, the ghost cat, and the unmarked entrances to hidden side missions, with triggers and rewards."
 pubDate: 2026-12-20T23:52:00+09:00
 image: /assets/thumb-hidden-events-guide.webp

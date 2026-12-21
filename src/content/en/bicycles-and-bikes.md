@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Motorcycle and Bicycle Controls | How to Wheelie and Bunny Hop"
+title: "Motorcycle and Bicycle Controls | How to Wheelie and Bunny Hop"
 description: "Motorcycles in GTA 6 share the car layout, but add wheelies and stoppies through the left stick. Bicycles get pedals, a sprint and a bunny hop. Here is the full Default layout for PS5 and Xbox."
 pubDate: 2026-12-19
 image: /assets/thumb-bicycles-and-bikes.webp

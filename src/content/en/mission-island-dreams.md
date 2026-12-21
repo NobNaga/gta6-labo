@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 'Island Dreams' Walkthrough | Recovering Three Finds from the Wreck"
+title: "'Island Dreams' Walkthrough | Recovering Three Finds from the Wreck"
 description: "How to complete Island Dreams, Kenton's boat-charter diving job: putting on scuba gear, using the metal detector to recover three finds from the wreck, watching your oxygen, and handling the shark on the way back."
 pubDate: 2026-12-19
 image: /assets/thumb-mission-island-dreams.webp

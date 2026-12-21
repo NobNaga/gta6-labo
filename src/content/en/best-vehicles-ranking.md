@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Fastest Vehicles Ranking | Top Speed and Best Picks by Use"
+title: "Fastest Vehicles Ranking | Top Speed and Best Picks by Use"
 description: "We rank GTA 6 vehicles using the speed, acceleration, on-road and off-road handling and registration fees registered in our vehicle database: a top-speed top 10, an acceleration ranking, the best picks by category and use, and the cars you can get for free."
 pubDate: 2026-12-20T23:35:00+09:00
 updatedDate: 2026-12-21T16:15:00+09:00

@@ -1,5 +1,5 @@
 ---
-title: "GTA6「Gone Fishing」攻略｜ドニーの荷物回収と救出の手順"
+title: "「Gone Fishing」攻略｜ドニーの荷物回収と救出の手順"
 description: "チャプター1最初の実務ミッション「Gone Fishing」の進め方をまとめます。ボートでの荷物回収、キングフィッシャーズのキャンプからのドニー救出、水上機での帰還まで、手順とコツを解説します。"
 pubDate: 2026-12-19
 image: /assets/thumb-mission-gone-fishing.webp

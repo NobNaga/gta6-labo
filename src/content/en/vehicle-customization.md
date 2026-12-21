@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Vehicle Customization | How Specialist Mod Shops Work"
+title: "Vehicle Customization | How Specialist Mod Shops Work"
 description: "There is no Los Santos Customs in GTA 6. Instead, specialist mod shops across Leonida handle customization, and the best parts and Pro Builds only appear at the shop that matches your vehicle. Here is how to find the right shop and read the menu."
 pubDate: 2026-12-19
 image: /assets/thumb-vehicle-customization.webp

@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Melee Combat Guide: Grabs, Throws and Character Moves [PS5]"
+title: "Melee Combat Guide: Grabs, Throws and Character Moves [PS5]"
 description: "GTA 6 fistfights are more than mashing Square. Grab throws change with stick direction, and Jason and Lucia each have signature moves. Full PS5 default controls inside."
 pubDate: 2026-12-19
 image: /assets/thumb-melee.webp

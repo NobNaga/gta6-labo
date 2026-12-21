@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 'Operation Savage Glory' Walkthrough | Free Roam Returns After This Job"
+title: "'Operation Savage Glory' Walkthrough | Free Roam Returns After This Job"
 description: "A full walkthrough of Operation Savage Glory, mission 89 in GTA 6's Chapter 5. Covers the bridge charges, the cargo ship sniping, the Coast Guard infiltration, the $50,000 reward, and the return of free roam."
 pubDate: 2026-12-21T22:45:00+09:00
 image: /assets/thumb-mission-savage-glory.webp

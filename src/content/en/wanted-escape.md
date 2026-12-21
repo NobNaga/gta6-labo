@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Wanted Level Guide: How to Lose the Cops, Star Colors and Heat"
+title: "Wanted Level Guide: How to Lose the Cops, Star Colors and Heat"
 description: "How to clear your wanted level in GTA 6: what the star colors mean, how the search area works, what changes at each star, what happens at 6 stars, and how to clear Heat marks."
 pubDate: 2026-12-19
 image: /assets/thumb-wanted.webp

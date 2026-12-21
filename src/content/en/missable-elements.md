@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Missable Elements: Everything You Can Permanently Lose"
+title: "Missable Elements: Everything You Can Permanently Lose"
 description: "GTA 6 has no mission replay, and several points of no return can lock you out of content for good. This guide covers the Chapter 1 balcony meditation, the Starlet Motel collectibles before Checking Out in Chapter 2, the DacityCoin sell window, Yasmani's optional mission in Chapter 4, and how manual saves protect you."
 pubDate: 2026-12-20T23:10:00+09:00
 image: /assets/thumb-missable-elements.webp

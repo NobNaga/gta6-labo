@@ -1,5 +1,5 @@
 ---
-title: "GTA6の基本情報まとめ｜発売日・対応機種・価格・エディション"
+title: "基本情報まとめ｜発売日・対応機種・価格・エディション"
 description: "GTA6（Grand Theft Auto VI）の発売日、対応機種、価格、エディションの違いを公式発表ベースでまとめます。"
 pubDate: 2026-12-19
 image: /assets/thumb-basics.webp

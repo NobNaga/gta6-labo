@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Character Unique Actions | How Jason and Lucia Differ"
+title: "Character Unique Actions | How Jason and Lucia Differ"
 description: "Do Jason and Lucia have unique special abilities in GTA 6? This guide separates what is shared (Focus) from what differs: melee styles, signature moves, separate stats and exclusive activities, for PS5 and Xbox."
 pubDate: 2026-12-20T08:35:00+09:00
 image: /assets/thumb-character-unique-actions.webp

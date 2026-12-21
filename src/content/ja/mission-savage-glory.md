@@ -1,5 +1,5 @@
 ---
-title: "GTA6「Operation Savage Glory」攻略｜自由行動が戻る作戦の流れとコツ"
+title: "「Operation Savage Glory」攻略｜自由行動が戻る作戦の流れとコツ"
 description: "チャプター5の作戦ミッション「Operation Savage Glory（サベージグローリー作戦）」の進め方をまとめます。橋の爆弾設置、貨物船の狙撃、沿岸警備隊の基地への潜入、報酬$50,000と自由行動の再開までを解説します。"
 pubDate: 2026-12-21T22:45:00+09:00
 image: /assets/thumb-mission-savage-glory.webp

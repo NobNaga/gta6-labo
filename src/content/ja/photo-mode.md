@@ -1,5 +1,5 @@
 ---
-title: "GTA6のフォトモード「Photo Studio」の使い方｜スマホ撮影と自撮りの方法"
+title: "フォトモード「Photo Studio」の使い方｜スマホ撮影と自撮りの方法"
 description: "GTA6のフォトモードはポーズメニューから開くPhoto Studioです。フリーカメラやフィルター、照明の調整ができる本格仕様で、スマホのカメラでは自撮りも撮れます。2つの撮影方法の違いと操作をまとめます。"
 pubDate: 2026-12-19
 image: /assets/thumb-photo-mode.webp

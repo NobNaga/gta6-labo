@@ -1,5 +1,5 @@
 ---
-title: "GTA6の操作方法とおすすめ設定｜走り方が変わった点に注意"
+title: "操作方法とおすすめ設定｜走り方が変わった点に注意"
 description: "GTA6の基本操作（PS5/Xbox）と、最初に見直したいおすすめ設定をまとめます。走る操作がスティック押し込みに変わった点がポイントです。"
 pubDate: 2026-12-19
 image: /assets/thumb-controls.webp

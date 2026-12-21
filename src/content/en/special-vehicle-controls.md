@@ -1,5 +1,5 @@
 ---
-title: "GTA6 Special Vehicle Controls Cheat Sheet: Cars, Bikes, Planes and Boats [PS5/Xbox]"
+title: "Special Vehicle Controls Cheat Sheet: Cars, Bikes, Planes and Boats [PS5/Xbox]"
 description: "Only the special controls that differ by vehicle in GTA6. Car drifts and auto-drive, bike wheelies, plane rudder inputs, and boat and diving controls for PS5 and Xbox."
 pubDate: 2026-12-21T08:23:00+09:00
 image: /assets/thumb-special-vehicle-controls.webp

@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 WAiNK Scans: All 108 Locations, the Five Sets and the 100 You Need"
+title: "WAiNK Scans: All 108 Locations, the Five Sets and the 100 You Need"
 description: "WAiNK scans cover about 108 landmarks, curiosities, sculptures and more in GTA 6, and 100% completion needs any 100 of them. Here is the Chapter 1 unlock, the on-foot scan controls, the five set sizes and how to progress as you travel."
 pubDate: 2026-12-22T01:38:00+09:00
 image: /assets/thumb-waink-scans-guide.webp

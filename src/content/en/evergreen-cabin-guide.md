@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Evergreen Cabin Guide | Code 7304 and the $60,000+ Jewelry"
+title: "Evergreen Cabin Guide | Code 7304 and the $60,000+ Jewelry"
 description: "How to open the lockbox at the Evergreen Cabin on Lake Tallaloko (jewelry reported at roughly $60,000 to $67,200). Code 7304 only works after you photograph two clue emails. Covers the BURG facility and Popper's convenience store, floor-plan diagrams, the entry route, and where the code comes from."
 pubDate: 2026-12-20T12:35:00+09:00
 image: /assets/thumb-evergreen-cabin-guide.webp

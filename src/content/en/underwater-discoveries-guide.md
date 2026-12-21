@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Underwater Discoveries | All 33 Sites and Kenton's Treasure"
+title: "Underwater Discoveries | All 33 Sites and Kenton's Treasure"
 description: "All 33 underwater discoveries in GTA 6 are required for 100% completion. This guide covers the unlock mission, how the metal detector works, and how Kenton's treasure sets differ."
 pubDate: 2026-12-22T00:35:00+09:00
 image: /assets/thumb-underwater-discoveries-guide.webp

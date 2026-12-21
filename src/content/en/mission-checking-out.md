@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 'Checking Out' Walkthrough | The $15,000 Goal and the Point of No Return"
+title: "'Checking Out' Walkthrough | The $15,000 Goal and the Point of No Return"
 description: "A walkthrough for 'Checking Out,' the final mission of Chapter 2. How the $15,000 goal is really counted, the motel collectibles to grab before you start, and every step from the shootout to the bike chase."
 pubDate: 2026-12-21T22:39:00+09:00
 image: /assets/thumb-mission-checking-out.webp

@@ -1,5 +1,5 @@
 ---
-title: "GTA6で最高に速い車とバイク｜最高速ランキング トップ5"
+title: "最高に速い車とバイク｜最高速ランキング トップ5"
 description: "GTA6で最高に速い車とバイクを、ゲーム内の速度評価と実測の報告値で比べます。素の最速は車がTruffade Thrax、バイクがPrincipe Burnished Alvino。カスタム後は車がFathom FR36、バイクがBurnished Alvinoです。トップ5と入手方法まで解説します。"
 pubDate: 2026-12-21T16:15:00+09:00
 updatedDate: 2026-12-21T17:28:00+09:00

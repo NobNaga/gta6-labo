@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Best Safes Ranking | Where the Most Money Is Stored"
+title: "Best Safes Ranking | Where the Most Money Is Stored"
 description: "A ranking of the safes holding the most money in GTA 6: all 8 large-bank vaults (up to the $205,000 class), the 14 small-bank safes, and hidden safes that open with fixed codes, with expected payouts and the key cautions for each."
 pubDate: 2026-12-20T12:20:00+09:00
 image: /assets/thumb-best-safes-ranking.webp

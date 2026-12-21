@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 PC Passwords: Every Laptop Login and Code You Learn From a Computer"
+title: "PC Passwords: Every Laptop Login and Code You Learn From a Computer"
 description: "Every PC and laptop password in GTA 6, plus the safe and door codes revealed by reading in-game emails and messages: CLEAVES at the Pelican Valley outpost, the Chapter 3 apartment laptop, and the Watson Bay and Waxman Island safes. Only entries confirmed by multiple sources are listed."
 pubDate: 2026-12-20T23:33:00+09:00
 image: /assets/thumb-pc-passwords.webp

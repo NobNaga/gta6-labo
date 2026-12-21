@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Collectible Cards: All 480 Cards in 18 Sets and the 15 Sets You Need"
+title: "Collectible Cards: All 480 Cards in 18 Sets and the 15 Sets You Need"
 description: "GTA 6 has 480 collectible cards across 18 sets, and 100% completion only asks for 15 finished sets. Here are the set sizes and themes, how to spot cards, why selling them is safe, and the three Starlet Motel cards to grab early."
 pubDate: 2026-12-22T01:12:00+09:00
 image: /assets/thumb-collectible-cards-guide.webp

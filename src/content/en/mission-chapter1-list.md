@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Chapter 1 'Just Like Paradise' Mission List | All 22 Missions"
+title: "Chapter 1 'Just Like Paradise' Mission List | All 22 Missions"
 description: "GTA 6's story is reported to span 5 chapters and 91 missions. Here is the full list of all 22 missions in Chapter 1, 'Just Like Paradise,' with the playable character, rewards and unlocks for each."
 pubDate: 2026-12-19
 updatedDate: 2026-12-21T21:59:00+09:00

@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Health and Body Armor | How to Heal and Equip a Vest"
+title: "Health and Body Armor | How to Heal and Equip a Vest"
 description: "Health in GTA 6 only regenerates partway on its own. Full recovery takes items, food or sleep. Here are the Zombix quick-heal buttons, how food icons work, and how to buy body armor and actually switch it on."
 pubDate: 2026-12-19
 image: /assets/thumb-health-and-armor.webp

@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Gym and Stat Guide | Fastest Way to Max Strength"
+title: "Gym and Stat Guide | Fastest Way to Max Strength"
 description: "GTA 6 has three stats - Strength, Endurance/Cardio and Focus - each capped at four levels. Strength is reported to rise fastest with a three-day cycle of weights, food and sleep. This guide covers the daily workout window, why stats decay, gym locations and membership fees, all based on matching player reports."
 pubDate: 2026-12-20T23:12:00+09:00
 image: /assets/thumb-gym-strength-guide.webp

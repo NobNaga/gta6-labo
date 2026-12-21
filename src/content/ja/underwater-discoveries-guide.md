@@ -1,5 +1,5 @@
 ---
-title: "GTA6の水中の発見物｜全33件の探し方とケントンの宝物"
+title: "水中の発見物｜全33件の探し方とケントンの宝物"
 description: "GTA6の水中の発見物は全33件が達成度100%に必須です。解放条件のミッション、金属探知機の使い方、ケントンの宝物セットとの違いを整理します。"
 pubDate: 2026-12-22T00:35:00+09:00
 image: /assets/thumb-underwater-discoveries-guide.webp

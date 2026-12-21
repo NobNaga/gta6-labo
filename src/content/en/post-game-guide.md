@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Post-Game Guide: What to Do After Beating the Story"
+title: "Post-Game Guide: What to Do After Beating the Story"
 description: "After the credits, GTA 6 returns you to free roam just before the finale, with both Jason and Lucia playable. This guide organizes what unlocks (cheats and the 100% Completion checklist), how to see another ending, and the endgame that remains: trophies, collectibles, side missions and repeatable free-roam robberies, with links to the detailed guides."
 pubDate: 2026-12-20T23:58:00+09:00
 updatedDate: 2026-12-22

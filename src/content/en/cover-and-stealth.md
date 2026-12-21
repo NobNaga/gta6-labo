@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Cover and Stealth Guide | Crouching, Silent Takedowns and Whistling"
+title: "Cover and Stealth Guide | Crouching, Silent Takedowns and Whistling"
 description: "Crouch with Circle in GTA 6 to sneak up on enemies and take them down silently from behind. This guide covers snapping into cover, sliding around corners, the stealth takedown steps and whistling to lure guards, for PS5 and Xbox on the Default layout."
 pubDate: 2026-12-19
 image: /assets/thumb-cover-and-stealth.webp

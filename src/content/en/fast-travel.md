@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Fast Travel Guide | Taxis, RydeMe and the $100 Skip"
+title: "Fast Travel Guide | Taxis, RydeMe and the $100 Skip"
 description: "GTA 6 has no teleport-style fast travel. Instead you call a taxi or a RydeMe, and pay $100 on top of the fare to skip the journey entirely. Here is how to call a ride and how the skip works."
 pubDate: 2026-12-19
 image: /assets/thumb-fast-travel.webp

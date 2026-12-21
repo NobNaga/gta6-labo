@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Mission List | All 5 Chapters, 91 Missions, and Every Point of No Return"
+title: "Mission List | All 5 Chapters, 91 Missions, and Every Point of No Return"
 description: "Every GTA 6 story mission, organized by chapter: all 91 missions across 5 chapters, with each chapter's mission count, main setting, point of no return, and links to the full chapter lists."
 pubDate: 2026-12-21T21:45:00+09:00
 updatedDate: 2026-12-21T22:45:00+09:00

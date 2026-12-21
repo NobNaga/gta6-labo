@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 NPCs Dropping Objects Off Bridges | Locations and How to Stop Them"
+title: "NPCs Dropping Objects Off Bridges | Locations and How to Stop Them"
 description: "The NPCs dropping objects from bridges in GTA 6 are a real random event. This guide covers what they throw, where they have been reported, what happens if your car gets hit, and how to chase them off without involving the police."
 pubDate: 2026-12-21T15:45:00+09:00
 image: /assets/thumb-npc-mischief-guide.webp

@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Motion Sickness Settings | 5 Changes That Help, In Order"
+title: "Motion Sickness Settings | 5 Changes That Help, In Order"
 description: "Motion sickness in GTA 6 mostly comes from effects that shake or blur the screen on their own. Here are the five settings to change first — the center dot, camera shake, camera bob, motion blur and weapon sway — in the order they help."
 pubDate: 2026-12-21T15:40:00+09:00
 related: [settings-recommended, first-person, controls-and-settings]

@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Swimming and Diving Guide | Boat Controls and Scuba Gear"
+title: "Swimming and Diving Guide | Boat Controls and Scuba Gear"
 description: "GTA 6 lets you dive as well as swim. Learn the R1 dive and Cross surface controls, how scuba gear and the oxygen bar work, and how to handle a boat, for PS5 and Xbox on the Default layout."
 pubDate: 2026-12-19
 image: /assets/thumb-swimming-and-boats.webp

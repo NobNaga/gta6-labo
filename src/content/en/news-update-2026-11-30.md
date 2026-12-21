@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Title Update 01.003.000 Released | More Than 100 Fixes"
+title: "Title Update 01.003.000 Released | More Than 100 Fixes"
 description: "Rockstar Games released GTA 6 title update 930.087.001 (01.003.000) on November 30. The large patch carries more than 100 fixes, covering progress blockers, frozen weather and Wanted Level errors."
 pubDate: 2026-11-30
 image: /assets/thumb-news-update-2026-11-30.webp

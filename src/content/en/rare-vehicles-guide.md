@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Rare and Limited Vehicles: How to Get the 5 Free Cars and the One-Off Finds"
+title: "Rare and Limited Vehicles: How to Get the 5 Free Cars and the One-Off Finds"
 description: "How to get GTA 6's rare and limited vehicles, based on the 43 models registered in the vehicle catalog: the five cars you can register for free in Chapter 4's Company Cars, the Zorrusso you steal in Chapter 3, high-end cars parked at fixed spots, and the pink Growler that disappears if you miss it."
 pubDate: 2026-12-20T23:36:00+09:00
 image: /assets/thumb-rare-vehicles-guide.webp

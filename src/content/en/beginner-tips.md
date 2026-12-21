@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Beginner Guide | What to Do First and Rules That Cost You If You Miss Them"
+title: "Beginner Guide | What to Do First and Rules That Cost You If You Miss Them"
 description: "New to GTA 6? This guide covers the habits that matter most in the opening hours: manual saves, banking your cash instead of carrying it, and picking your first long gun, for PS5 and Xbox."
 pubDate: 2026-12-19
 image: /assets/thumb-beginner-tips.webp

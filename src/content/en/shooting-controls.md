@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Shooting Controls | Weapon Wheel, Shoulder Swap and Drive-By Buttons"
+title: "Shooting Controls | Weapon Wheel, Shoulder Swap and Drive-By Buttons"
 description: "Shooting in GTA 6 is more than holding L2 and pressing R2. This guide covers the weapon wheel, shoulder swapping, scope zoom and why the fire button changes inside a vehicle, for PS5 and Xbox on the Default layout."
 pubDate: 2026-12-19
 image: /assets/thumb-shooting-controls.webp

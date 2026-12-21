@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Bret's Target Decks: All 15 Hunts, Animals and Rewards"
+title: "Bret's Target Decks: All 15 Hunts, Animals and Rewards"
 description: "Bret's Target Decks are 15 hunting jobs in GTA 6, and every one is required for 100% completion. Here is the Chapter 2 unlock, how to keep carcasses Pristine, and each deck's animals and reported payout."
 pubDate: 2026-12-22T01:14:00+09:00
 image: /assets/thumb-bret-target-decks-guide.webp

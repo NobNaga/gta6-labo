@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Helicopter and Plane Locations | Free Aircraft Spots From Chapter 1"
+title: "Helicopter and Plane Locations | Free Aircraft Spots From Chapter 1"
 description: "Aircraft cannot be bought in GTA 6, so you climb into parked ones instead. This guide lists helipads and airfields you can use from early on with no wanted level, the two aircraft you can keep, and the airport and air base to avoid."
 pubDate: 2026-12-21T15:23:00+09:00
 image: /assets/thumb-aircraft-spawn-locations.webp

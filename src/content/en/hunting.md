@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Hunting Basics | Studying, Tracking, Clean Kills and Selling"
+title: "Hunting Basics | Studying, Tracking, Clean Kills and Selling"
 description: "Hunting in GTA 6 starts with studying animals through binoculars. Learn how tracking works, how one clean shot to a weak spot earns a Pristine carcass, and how to sell it, on PS5 and Xbox."
 pubDate: 2026-12-19
 image: /assets/thumb-hunting.webp

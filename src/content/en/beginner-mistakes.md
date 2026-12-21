@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Beginner Mistakes: 10 Habits That Cost You Early"
+title: "Beginner Mistakes: 10 Habits That Cost You Early"
 description: "Ten early GTA 6 mistakes that are easy to avoid: skipping manual saves, carrying cash, and overspending on your first gun, for PS5 and Xbox."
 pubDate: 2026-12-20T08:30:00+09:00
 image: /assets/thumb-beginner-mistakes.webp

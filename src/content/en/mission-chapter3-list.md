@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Chapter 3 'Tits, Ass, Drug Money' Mission List | All 26 Missions and the Tricky Spots"
+title: "Chapter 3 'Tits, Ass, Drug Money' Mission List | All 26 Missions and the Tricky Spots"
 description: "The full list of all 26 missions in GTA 6 Chapter 3, 'Tits, Ass, Drug Money,' the longest chapter, set in Vice City. Covers getting the Key Cloner, the six heist prep missions, and the point of no return in the finale, 'The Cartel Heist.'"
 pubDate: 2026-12-20T23:39:00+09:00
 updatedDate: 2026-12-21T22:45:00+09:00

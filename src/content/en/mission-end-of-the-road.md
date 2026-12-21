@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 'Protective Custody' to the Final Mission | Checks and Saves Before the Point of No Return"
+title: "'Protective Custody' to the Final Mission | Checks and Saves Before the Point of No Return"
 description: "How the Chapter 5 endgame plays out, from \"Protective Custody\" into \"The End of the Road\": the start prompt you can postpone, where free roam ends, the $150,000 fee, and the two manual saves to keep."
 pubDate: 2026-12-21T22:45:00+09:00
 image: /assets/thumb-mission-end-of-the-road.webp

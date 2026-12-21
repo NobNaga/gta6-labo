@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Dropped Weapons: Should You Pick Them Up? | What Stays Yours and What Vanishes"
+title: "Dropped Weapons: Should You Pick Them Up? | What Stays Yours and What Vanishes"
 description: "What happens when you pick up a weapon dropped by an enemy or found at a robbery scene in GTA 6: when it disappears, when it becomes permanently yours, and how the carry limit affects your choice."
 pubDate: 2026-12-21T15:20:00+09:00
 image: /assets/thumb-dropped-weapons-pickup.webp

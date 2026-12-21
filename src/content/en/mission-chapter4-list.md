@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Chapter 4 'Vice City, Baby!' Mission List | All 25 Missions and the Tricky Spots"
+title: "Chapter 4 'Vice City, Baby!' Mission List | All 25 Missions and the Tricky Spots"
 description: "The full list of all 25 missions in GTA 6 Chapter 4, 'Vice City, Baby!'. Covers the move to the Y Hotel, the split-character infiltration stretch, what unlocks the VCIA Takedown airport heist, the two optional jobs that can disappear, and the point of no return at 'Sunset'."
 pubDate: 2026-12-21T21:25:00+09:00
 updatedDate: 2026-12-21T22:55:00+09:00

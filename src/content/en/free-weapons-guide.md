@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Free Weapons: Where to Find 11 Pickup Weapons and the Unique Guns"
+title: "Free Weapons: Where to Find 11 Pickup Weapons and the Unique Guns"
 description: "Every weapon you can get for free in GTA 6. A list of the 11 pickup weapons registered in the weapons catalog with no price, where each one lies, plus the unique weapons hidden behind puzzles: the Crabshack VF5 and the Quarter Mile ES9."
 pubDate: 2026-12-20T23:30:00+09:00
 image: /assets/thumb-free-weapons-guide.webp

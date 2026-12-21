@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 Unlocks by Chapter | When Everything Opens Up"
+title: "Unlocks by Chapter | When Everything Opens Up"
 description: "A chapter-by-chapter list of what unlocks in GTA 6 and when. From the police scanner and Focus in Chapter 1, car selling and pawn shop robberies in Chapter 2, the Key Cloner and small bank robberies in Chapter 3, and the bank vault robbery late in Chapter 4, to cheat codes after the story."
 pubDate: 2026-12-20T23:07:00+09:00
 updatedDate: 2026-12-21T21:55:00+09:00

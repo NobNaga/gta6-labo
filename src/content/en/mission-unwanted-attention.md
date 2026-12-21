@@ -1,5 +1,5 @@
 ---
-title: "GTA6 Unwanted Attention Walkthrough | Freeing the Phoenix and Changing Your Look"
+title: "Unwanted Attention Walkthrough | Freeing the Phoenix and Changing Your Look"
 description: "Chapter 1 mission Unwanted Attention (Go See Cal) with the answers first: how to unhook the Phoenix from the tow truck, how to lose the police, and how the recognition reset works. Reward: police scanner app and $150."
 pubDate: 2026-12-19
 category: missions

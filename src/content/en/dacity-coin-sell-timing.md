@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 DacityCoin: When to Sell for the Max $25,250"
+title: "DacityCoin: When to Sell for the Max $25,250"
 description: "DacityCoin (DCTY) in GTA 6 can only be sold during Papa Audacity's final mission, The Audacity. This guide covers the difference between selling in the elevator and selling at the peak price, how to cash out before the crash to $0, and why a manual save beforehand matters."
 pubDate: 2026-12-20T07:30:00+09:00
 image: /assets/thumb-dacity-coin-sell-timing.webp

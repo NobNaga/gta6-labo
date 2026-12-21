@@ -1,5 +1,5 @@
 ---
-title: "GTA VI Basics: Release Date, Platforms, Price and Editions"
+title: "Basics: Release Date, Platforms, Price and Editions"
 description: "A sourced summary of GTA VI's release date, platforms, pricing and edition differences, based on official announcements."
 pubDate: 2026-12-19
 image: /assets/thumb-basics.webp

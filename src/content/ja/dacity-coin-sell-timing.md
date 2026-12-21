@@ -1,5 +1,5 @@
 ---
-title: "GTA6 ダシティコイン（DacityCoin）の売り時｜最高値$25,250で換金するタイミング"
+title: "ダシティコイン（DacityCoin）の売り時｜最高値$25,250で換金するタイミング"
 description: "GTA6のダシティコイン（DCTY）は、Papa Audacityの最終ミッション「The Audacity」の中でしか売れません。エレベーターで売る場合と最高値で売る場合の金額の違い、暴落で0になる前に換金する手順と、開始前の手動セーブの重要性をまとめます。"
 pubDate: 2026-12-20T07:30:00+09:00
 image: /assets/thumb-dacity-coin-sell-timing.webp

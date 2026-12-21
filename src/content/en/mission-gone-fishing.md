@@ -1,5 +1,5 @@
 ---
-title: "GTA 6 'Gone Fishing' Walkthrough | Recovering Donnie's Cargo and Rescuing Him"
+title: "'Gone Fishing' Walkthrough | Recovering Donnie's Cargo and Rescuing Him"
 description: "How to complete Gone Fishing, the first hands-on job of Chapter 1: collect the cargo Donnie's plane dropped by boat, free him from the Kingfishers' swamp camp, and fly the seaplane home."
 pubDate: 2026-12-19
 image: /assets/thumb-mission-gone-fishing.webp

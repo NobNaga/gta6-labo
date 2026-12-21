@@ -1,5 +1,5 @@
 ---
-title: "GTA VI Controls and Recommended Settings: Sprinting Has Changed"
+title: "Controls and Recommended Settings: Sprinting Has Changed"
 description: "GTA VI's basic controls on PS5 and Xbox, plus the settings worth adjusting first. Sprinting is now on the stick click, not button mashing."
 pubDate: 2026-12-19
 image: /assets/thumb-controls.webp
