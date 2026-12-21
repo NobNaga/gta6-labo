@@ -59,11 +59,17 @@ for (const file of files) {
   let titles = 0;
   let noindex = false;
   let guide;
+  const chapterList = /^\/(ja|en)\/missions\/mission-chapter\d+-list\/$/.test(path);
   const likes = [];
   let bodyFound = false;
   pages.set(path, ids);
   walk(parse(html), ({ tagName,childNodes }, attrs) => {
     if (attrs.class === 'prose') bodyFound = childNodes.some(n => ['p','ul','ol','table','h2'].includes(n.tagName));
+    // A cached Markdown render can outlive a remark plugin change on the build server.
+    if (chapterList && ['td','p','li','strong','em'].includes(tagName) &&
+        childNodes.some(n => n.nodeName === '#text' && /【(後戻り不可|時限|任意)】|\[(No Return|Timed|Optional)\]/i.test(n.value))) {
+      fail(path,'ミッションのバッジが変換されていません');
+    }
     if (attrs.class === 'guide-map') links.push([path, '/map-points/' + attrs['data-set'] + '.json']);
     if (attrs.id === 'atlas-data') {
       const data = JSON.parse(childNodes[0].value);
