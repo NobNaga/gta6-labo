@@ -1,5 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import articles from '../dist/article-ids.json';
+import { handleLike, initLikes, likeCount } from './likes.js';
 
 const dayInJapan = () => Math.floor((Date.now() + 9 * 3600000) / 86400000);
 
@@ -9,6 +10,14 @@ export class GuideViews extends DurableObject {
     super(ctx, env);
     this.sql = ctx.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS views (day INTEGER, slug TEXT, n INTEGER NOT NULL, PRIMARY KEY(day,slug))');
+  }
+
+  likeCount(slug, change) {
+    if (!this.likesReady) {
+      initLikes(this.sql);
+      this.likesReady = true;
+    }
+    return likeCount(this.sql, slug, change);
   }
 
   record(slug) {
@@ -44,6 +53,14 @@ export default {
     const path = url.pathname;
     const rank = path.match(/^\/api\/popular\/(ja|en)$/);
     const read = path.match(/^\/api\/read\/(ja|en)\/([a-z0-9_-]+)$/);
+    const like = path.match(/^\/api\/likes\/([a-z0-9_-]+)$/);
+    if (like) {
+      try {
+        return await handleLike(request, env, like[1], articles);
+      } catch {
+        return new Response(null, {status:503});
+      }
+    }
     if (!rank && !read) return env.ASSETS.fetch(request);
     const lang = (rank || read)[1];
     if (url.search) return new Response(null, { status: 400 });

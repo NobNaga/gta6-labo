@@ -1,0 +1,40 @@
+---
+import type { Lang } from '../guides';
+interface Props { lang:Lang; slug:string }
+const { lang,slug }=Astro.props;
+---
+<div class="article-like" data-like={slug} hidden>
+  <button type="button" aria-pressed="false" aria-describedby="like-status">
+    <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true">
+      <path d="M12 20.7C10.5 19.5 2 13.4 2 7.9A5.4 5.4 0 0 1 12 5.2 5.4 5.4 0 0 1 22 7.9C22 13.4 13.5 19.5 12 20.7Z"/>
+    </svg>
+    {lang==='ja'?'いいね':'Like'}
+    <span class="like-count" hidden></span>
+  </button>
+  <div id="like-status" role="status"></div>
+</div>
+<script>
+  import { setupLike } from '../articleLike';
+  const root=document.querySelector<HTMLElement>('[data-like]');
+  if(root) setupLike(root);
+</script>
+<style>
+  .article-like { margin:24px auto 0; text-align:center; }
+  button {
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-height:48px; min-width:134px; padding:8px 20px; border-radius:99px;
+    background:var(--paper); border:1.5px solid var(--highlight); color:var(--highlight);
+    font-size:1rem; font-weight:700; line-height:1.4; touch-action:manipulation;
+  }
+  svg { stroke:currentColor; fill:none; stroke-width:1.9; stroke-linejoin:round; }
+  button[aria-pressed=true] { color:var(--paper); background:var(--highlight); }
+  button[aria-pressed=true] svg { fill:currentColor; }
+  button[aria-busy=true] { cursor:progress; }
+  button:disabled { opacity:.65; cursor:default; }
+  button:focus-visible { outline-offset:4px; }
+  @media (hover:hover) { button:hover:not(:disabled) { box-shadow:0 0 0 4px color-mix(in srgb,var(--highlight) 14%,transparent); } }
+  .like-count { font-variant-numeric:tabular-nums; font-size:.92em; }
+  #like-status:not(:empty) { margin-top:6px; color:var(--secondary); font-size:.86rem; }
+  @media print { .article-like { display:none; } }
+  @media (forced-colors:active) { button[aria-pressed=true] { border:3px double ButtonText; } }
+</style>

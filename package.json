@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/images.mjs && node scripts/offline.mjs && node scripts/check-site.mjs",
     "report": "node scripts/report.mjs && node scripts/check-picks.mjs",
-    "test": "node --test scripts/quality.test.mjs",
+    "test": "node --test scripts/quality.test.mjs scripts/likes.test.mjs",
     "check": "npm run build",
     "preview": "astro preview"
   },
