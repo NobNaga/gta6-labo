@@ -5,7 +5,7 @@ pubDate: 2026-12-20T23:07:00+09:00
 updatedDate: 2026-12-21T21:55:00+09:00
 image: /assets/thumb-chapter-unlocks.webp
 category: basics
-related: [mission-chapter1-list, mission-chapter2-list, key-cloner-guide, bank-vault-robbery, cheat-codes, evergreen-cabin-guide]
+related: [mission-chapter1-list, mission-chapter2-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list, mission-all-chapters, key-cloner-guide, bank-vault-robbery, cheat-codes, evergreen-cabin-guide]
 sources: []
 draft: false
 ---
@@ -27,17 +27,17 @@ Here is the short answer: GTA 6 unlocks its systems step by step as the chapters
 | Chapter 2 | Character switching | Mission "Coffee Break" |
 | Chapter 2 | Pawn shop robberies | From Chapter 2; reported to become available after "Coffee Break" |
 | After Chapter 2 | Evergreen Cabin's hidden room (lockbox) | Finish Chapter 2 and photograph both clue emails on your phone first |
-| Chapter 3 | Key Cloner | Sent to you for free during Randy's mission "Clonin' Keys, Makin' Gs", after clearing "Crosstown Traffic" |
-| Chapter 3 | Randy's wishlist (luxury car buy list) | After clearing "Clonin' Keys, Makin' Gs" |
+| Chapter 3 | Key Cloner | Sent to you for free during Randy's mission "Clonin’ Keys, Makin’ Gs", after clearing "Crosstown Traffic" |
+| Chapter 3 | Randy's wishlist (luxury car buy list) | After clearing "Clonin’ Keys, Makin’ Gs" |
 | Chapter 3 | Dye pack jammer | Obtained in the mission "Credit Check" |
 | Chapter 3 | Small bank and payday loan robberies | Reported to become targets after finishing "Credit Check" |
 | Chapter 3 | Jewelry store robberies | From Chapter 3; reported to open after working through Yasmani's jobs |
 | Chapter 3 onward | DacityCoin (DCTY) | Reward from Papa Audacity's side missions (reported as six in total); you build up 5,000 DCTY across them |
-| Late Chapter 4 | Large bank vault robberies | After the optional mission "That's Where the Money Is..."; the dye pack jammer is also required |
+| Late Chapter 4 | Large bank vault robberies | After the optional mission "That’s Where the Money Is…"; the dye pack jammer is also required |
 | Chapter 5 | (No major new system tied to this chapter alone has been confirmed in our existing guides) | Treat this chapter as the one where you use everything unlocked by Chapter 4 to finish the story |
 | After the story | Cheat codes (all 61) | A Cheats list appears in the Progress menu after the credits, and each cheat also has its own unlock requirement |
 
-For the missions themselves, see the [Chapter 1 mission list](/en/missions/mission-chapter1-list/) and the [Chapter 2 mission list](/en/missions/mission-chapter2-list/).
+For the missions themselves, see the [Chapter 1 mission list](/en/missions/mission-chapter1-list/), [Chapter 2 mission list](/en/missions/mission-chapter2-list/), [Chapter 3 mission list](/en/missions/mission-chapter3-list/), [Chapter 4 mission list](/en/missions/mission-chapter4-list/) and [Chapter 5 mission list](/en/missions/mission-chapter5-list/). For an overview of every chapter, start from the [all-chapters mission hub](/en/missions/mission-all-chapters/).
 
 ## Chapter 1: the basic systems open one by one
 
@@ -63,7 +63,7 @@ On the side-mission front, Papa Audacity's missions are said to start in Chapter
 
 ## Late Chapter 4: the vault robbery is the biggest unlock
 
-The biggest late-game unlock is the [large bank vault robbery](/en/missions/bank-vault-robbery/). It takes two steps: the dye pack jammer from Chapter 3's "Credit Check," plus clearing the optional mission "That's Where the Money Is..." late in Chapter 4. That mission is optional — Yasmani brings it to you after the story mission "VCIA Takedown" — and there are reports of players missing it entirely, so finish it before moving past the branch point.
+The biggest late-game unlock is the [large bank vault robbery](/en/missions/bank-vault-robbery/). It takes two steps: the dye pack jammer from Chapter 3's "Credit Check," plus clearing the optional mission "That’s Where the Money Is…" late in Chapter 4. That mission is optional — Yasmani brings it to you after the story mission "VCIA Takedown" — and there are reports of players missing it entirely, so finish it before moving past the branch point.
 
 Once unlocked, you can repeatedly hit the vaults of eight large banks, with reported takes of roughly $65,000 to $205,000 per run. See the [best safes ranking](/en/basics/best-safes-ranking/) for how it fits into your overall money plan.
 

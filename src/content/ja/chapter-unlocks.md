@@ -5,7 +5,7 @@ pubDate: 2026-12-20T23:07:00+09:00
 updatedDate: 2026-12-21T21:55:00+09:00
 image: /assets/thumb-chapter-unlocks.webp
 category: basics
-related: [mission-chapter1-list, mission-chapter2-list, key-cloner-guide, bank-vault-robbery, cheat-codes, evergreen-cabin-guide]
+related: [mission-chapter1-list, mission-chapter2-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list, mission-all-chapters, key-cloner-guide, bank-vault-robbery, cheat-codes, evergreen-cabin-guide]
 sources: []
 draft: false
 ---
@@ -29,17 +29,17 @@ GTA6の解放要素はチャプターの進行に沿って段階的に開いて�
 | 第2章 | キャラクター切り替え | ミッション「Coffee Break」 |
 | 第2章 | 質屋強盗 | 第2章から。Coffee Break以降に狙えるようになるとされています |
 | 第2章クリア後 | Evergreen Cabinの隠し部屋（ロックボックス） | 第2章クリアに加え、手がかりのメール2通をスマホで撮影しておくことが必要です |
-| 第3章 | キークローナー | 「Crosstown Traffic」クリア後のランディのミッション「Clonin' Keys, Makin' Gs」で無料で送られてきます |
-| 第3章 | ランディのウィッシュリスト（高級車の買取リスト） | 「Clonin' Keys, Makin' Gs」クリア後 |
+| 第3章 | キークローナー | 「Crosstown Traffic」クリア後のランディのミッション「Clonin’ Keys, Makin’ Gs」で無料で送られてきます |
+| 第3章 | ランディのウィッシュリスト（高級車の買取リスト） | 「Clonin’ Keys, Makin’ Gs」クリア後 |
 | 第3章 | 染料パックジャマー | ミッション「Credit Check」で入手 |
 | 第3章 | 小型銀行・ペイデイローンの強盗 | 「Credit Check」を終えた後に対象になるとされています |
 | 第3章 | 宝石店強盗 | 第3章から。ヤスマニの仕事を進めた後とされています |
 | 第3章〜 | ダシティコイン（DCTY）の入手 | Papa Audacityのサイドミッション（全6件とされています）の報酬。進めるうちに合計5,000 DCTYがたまります |
-| 第4章終盤 | 大型銀行の金庫室強盗 | 任意ミッション「That's Where the Money Is...」クリア後。前提として染料パックジャマーも必要です |
+| 第4章終盤 | 大型銀行の金庫室強盗 | 任意ミッション「That’s Where the Money Is…」クリア後。前提として染料パックジャマーも必要です |
 | 第5章 | （章単独の大きな新規システムは、既存記事では確認できていません） | 終盤は第4章までに解放した稼ぎ方で資金と準備を整える章として扱うのが無難です |
 | ストーリークリア後 | チートコード（全61種） | クリア後に進行メニューの「チート」一覧が現れ、チートごとの個別条件を満たしたものから使えます |
 
-各章のミッションそのものの流れは、[チャプター1ミッション一覧](/ja/missions/mission-chapter1-list/)と[チャプター2ミッション一覧](/ja/missions/mission-chapter2-list/)で確認できます。
+各章のミッションそのものの流れは、[チャプター1ミッション一覧](/ja/missions/mission-chapter1-list/)、[チャプター2ミッション一覧](/ja/missions/mission-chapter2-list/)、[チャプター3ミッション一覧](/ja/missions/mission-chapter3-list/)、[チャプター4ミッション一覧](/ja/missions/mission-chapter4-list/)、[チャプター5ミッション一覧](/ja/missions/mission-chapter5-list/)の各記事で確認できます。全章をまとめて見たいときは、[全章ハブ（ミッション一覧）](/ja/missions/mission-all-chapters/)が入口です。
 
 ## 第1章：基本システムが順に開く章
 
@@ -65,7 +65,7 @@ GTA6の解放要素はチャプターの進行に沿って段階的に開いて�
 
 ## 第4章終盤：金庫室強盗が最大の節目
 
-終盤最大の解放は、[大型銀行の金庫室強盗](/ja/missions/bank-vault-robbery/)です。解放には2段階あり、第3章「Credit Check」の染料パックジャマー入手に加えて、第4章終盤の任意ミッション「That's Where the Money Is...」のクリアが必要です。このミッションはストーリーミッション「VCIA Takedown」のクリア後にヤスマニから話が来る任意扱いで、見逃したまま進めてしまう報告もあります。分岐に進む前に済ませておくのがおすすめです。
+終盤最大の解放は、[大型銀行の金庫室強盗](/ja/missions/bank-vault-robbery/)です。解放には2段階あり、第3章「Credit Check」の染料パックジャマー入手に加えて、第4章終盤の任意ミッション「That’s Where the Money Is…」のクリアが必要です。このミッションはストーリーミッション「VCIA Takedown」のクリア後にヤスマニから話が来る任意扱いで、見逃したまま進めてしまう報告もあります。分岐に進む前に済ませておくのがおすすめです。
 
 解放後は8行の大型銀行を繰り返し狙え、1回の見込み額は$65,000〜$205,000程度と報告されています。稼ぎ方全体の中での位置づけは、[おすすめ金庫ランキング](/ja/basics/best-safes-ranking/)も参考にしてください。
 
