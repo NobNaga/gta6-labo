@@ -40,6 +40,9 @@ GTA6の収集要素は種類が非常に多い一方、**達成度100%に必要�
 - [コレクションカード](/ja/collectibles/collectible-cards-guide/)：全480枚から15セットをそろえる集め方です
 - [雑誌・本・コミック](/ja/collectibles/magazines-books-comics-guide/)：全34件のうち30件と、取り逃し注意の9件です
 - [ブレットの狩猟依頼](/ja/collectibles/bret-target-decks-guide/)：全15件が必須の狩猟依頼です
+- [WAiNKスキャン](/ja/collectibles/waink-scans-guide/)：約108件のうち100件を登録する集め方です
+- [動物の調査](/ja/collectibles/animal-study-guide/)：全255種のうち100種を双眼鏡で調べる進め方です
+- [車両のスキャン](/ja/collectibles/vehicle-scans-guide/)：全277種のうち200種を集める進め方です
 
 ## 効率よく進めるコツ
 

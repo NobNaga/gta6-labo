@@ -40,6 +40,9 @@ Counts vary slightly between guides and may shift with updates, so treat these n
 - [Collectible cards](/en/collectibles/collectible-cards-guide/): finishing 15 of the 18 sets out of 480 cards
 - [Magazines, books and comics](/en/collectibles/magazines-books-comics-guide/): 30 of 34 reads, plus the nine timed copies
 - [Bret's Target Decks](/en/collectibles/bret-target-decks-guide/): all 15 hunting jobs are required in full
+- [WAiNK scans](/en/collectibles/waink-scans-guide/): any 100 of about 108 spots
+- [Animal study](/en/collectibles/animal-study-guide/): studying 100 of 255 species with binoculars
+- [Vehicle scans](/en/collectibles/vehicle-scans-guide/): scanning 200 of 277 base models
 
 ## How to make steady progress
 
