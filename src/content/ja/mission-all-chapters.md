@@ -117,6 +117,7 @@ GTA6の本編は、全5チャプター・91ミッションです。各章の概�
 
 ### チャプター5
 
+- 「Operation Savage Glory」は約50分の長丁場です。手順は[「Operation Savage Glory」攻略](/ja/missions/mission-savage-glory/)にまとめています。
 - 「Protective Custody」と最終ミッションの前に、別スロットへ手動セーブを残してください。
 - 終盤はまとまった支払いに備えて、手持ち資金に余裕を持って進めてください。
 

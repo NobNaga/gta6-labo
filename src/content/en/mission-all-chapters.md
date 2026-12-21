@@ -117,6 +117,7 @@ See the full [Chapter 5 mission list](/en/missions/mission-chapter5-list/).
 
 ### Chapter 5
 
+- "Operation Savage Glory" runs about 50 minutes. See the [Operation Savage Glory walkthrough](/en/missions/mission-savage-glory/) for the steps.
 - Keep manual saves before "Protective Custody" and before the final mission.
 - A large payment comes late in the chapter, so keep a comfortable cash buffer.
 
