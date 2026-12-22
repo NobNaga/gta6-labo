@@ -80,7 +80,7 @@ The portal puzzle, the UFO event and the rest of Leonida's off-map content make 
 
 :::spoiler[Branch conditions and how to replay]
 
-Because the finale's marker stays on the map, you can **replay the final two missions and choose differently to see another ending**, without splitting your save; you return to the same point afterwards. Reports disagree on exactly which conditions (such as the relationship level and the Criminal Profiles) steer the branch, so nothing is stated as fact here. The reported approach is to adjust what you care about in free roam first, then replay.
+Because the finale's marker stays on the map, you can **replay the final two missions and choose differently to see another ending**, without splitting your save; you return to the same point afterwards. Reports disagree on exactly which conditions (such as the relationship level and the [Criminal Profile](/en/system/criminal-profile-guide/)) steer the branch, so nothing is stated as fact here. The reported approach is to adjust what you care about in free roam first, then replay.
 
 :::
 
