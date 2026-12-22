@@ -141,8 +141,10 @@ const current = (href: string) => Astro.url.pathname === href ? 'page' : href !=
     <footer><div class="wrap footer-inner">
       <div class="footer-identity">
         <a href={base} class="brand" title={t.home}><img src="/assets/sunset.svg" width="32" height="32" alt="" />GTA6 <span>Labo</span></a>
-        <p>{t.disclaimer}</p>
-        <p id="today-visitors" hidden title={ja ? '日本時間・ブラウザ単位の概算' : 'Estimated by browser, Japan time'}></p>
+        <div class="footer-meta">
+          <span>{t.disclaimer}</span>
+          <span id="today-visitors" hidden title={ja ? '日本時間・ブラウザ単位の概算' : 'Estimated by browser, Japan time'}></span>
+        </div>
       </div>
       <nav class="footer-links" aria-label={ja ? 'サイト案内' : 'Site information'}>
         <a href={base + 'about/'}>{t.about}</a>
