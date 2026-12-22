@@ -9,6 +9,7 @@ export function trackTool(tool:Tool, action:Action) {
   sent.add(event);
   const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
   analytics.gtag?.('event', event, {
+    send_to: 'G-JHHY98BYVG',
     page_location: location.origin + location.pathname,
     tool_name: tool, tool_action: action, tool_language: document.documentElement.lang,
   });

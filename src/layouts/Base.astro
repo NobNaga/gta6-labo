@@ -66,8 +66,21 @@ const current = (href: string) => Astro.url.pathname === href ? 'page' : href !=
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('set', { page_location: location.origin + location.pathname, page_referrer: document.referrer.split(/[?#]/)[0] });
-      gtag('config', 'G-JHHY98BYVG');
+      // Google Ads can read the actual URL independently of page_location.
+      {
+        const page = new URL(location.origin + location.pathname);
+        const query = new URLSearchParams(location.search);
+        for (const name of ['gclid','gbraid','wbraid','gad_source','gad_campaignid','gclsrc','gtm_debug']) {
+          const value = query.get(name);
+          if (value && /^[A-Za-z0-9._~-]{1,512}$/.test(value)) page.searchParams.set(name, value);
+        }
+        gtag('set', { page_location: page.href, page_referrer: document.referrer.split(/[?#]/)[0] });
+        gtag('config', 'G-JHHY98BYVG');
+        const hasSearchReferrer = /[?&]q=/i.test(document.referrer);
+        if (query.size === page.searchParams.size && !hasSearchReferrer) {
+          gtag('config', 'AW-18647338889', { allow_ad_personalization_signals: false });
+        }
+      }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/assets/sunset.svg" />

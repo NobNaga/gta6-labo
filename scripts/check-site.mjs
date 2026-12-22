@@ -56,6 +56,10 @@ for (const file of files) {
   const ids = new Set();
   const actions = new Set();
   const html = read(file);
+  if (html.split('googletagmanager.com/gtag/js?id=G-JHHY98BYVG').length !== 2 ||
+      ['G-JHHY98BYVG','AW-18647338889'].some(id => html.split("gtag('config', '" + id + "'").length !== 2)) {
+    fail(path, 'Google タグの重複または送信先の欠落を確認してください');
+  }
   let titles = 0;
   let noindex = false;
   let guide;

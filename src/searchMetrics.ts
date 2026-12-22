@@ -22,6 +22,7 @@ export function zeroResults(input: HTMLInputElement, area: 'articles' | 'control
     const topic = topics.find(t => term.includes(t)) ?? 'other';
     const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
     analytics.gtag?.('event', 'search_zero_results', {
+      send_to: 'G-JHHY98BYVG',
       search_term: topic,
       search_area: area,
       search_language: document.documentElement.lang,
