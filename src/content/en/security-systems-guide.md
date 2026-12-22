@@ -63,6 +63,8 @@ At Hamlet Pawn and The Siren's Chest, the security equipment sits by the back do
 > [!TIP]
 > For a store that is not listed, scan the interior with Focus and look for the panel's glow. Start with the doorways of the back room or office, and you will find it in most stores.
 
+::map[Find a pawn shop]{group="fence"}
+
 ## Where to Look by Store Type
 
 - Liquor and gas station stores keep the recorder behind the counter
@@ -75,6 +77,8 @@ Pawn shops keep it in the back room. Some stores use a wall-screen recorder inst
 For banks, plan on the footage being impossible to erase. Shoot the cameras before they see you and wear a mask as your baseline approach.
 
 At the large Lombank in Downtown, the security room reportedly has no Destroy Footage option at all. It holds only a computer and a wallet.
+
+::map[Find a bank]{group="bank"}
 
 ## Run the Robbery in This Order
 
