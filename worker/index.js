@@ -20,14 +20,21 @@ export class GuideViews extends DurableObject {
     return likeCount(this.sql, slug, change);
   }
 
-  record(slug) {
-    const day = dayInJapan();
+  record(slug, day = dayInJapan()) {
     if (this.cleaned !== day) {
       this.sql.exec('DELETE FROM views WHERE day < ?', day - 29);
       this.cleaned = day;
     }
     this.sql.exec('INSERT INTO views (day,slug,n) VALUES (?,?,1) ON CONFLICT(day,slug) DO UPDATE SET n=n+1', day, slug);
     this.cached = undefined;
+  }
+
+  // A separate object shares the daily counters and retention policy, never the rankings.
+  visitors(increment) {
+    const day = dayInJapan();
+    if (increment) this.record('total', day);
+    const count = this.sql.exec("SELECT n FROM views WHERE day=? AND slug='total'", day).toArray()[0]?.n ?? 0;
+    return {day, count};
   }
 
   popular(lang) {
@@ -51,6 +58,24 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path === '/api/visitors') {
+      const post = request.method === 'POST';
+      if (url.search) return new Response(null, {status:400});
+      if (!post && request.method !== 'GET') return new Response(null, {status:405});
+      if (post && (request.headers.get('Origin') !== url.origin ||
+          request.headers.get('X-Site-Visit') !== '1' ||
+          (request.body !== null && request.headers.get('Content-Length') !== '0'))) {
+        return new Response(null, {status:403});
+      }
+      try {
+        const data = await env.VIEWS.getByName('visitors').visitors(post);
+        const remaining = (data.day + 1) * 86400 - 9 * 3600 - Date.now() / 1000;
+        const ttl = Math.max(0, Math.min(300, Math.floor(remaining)));
+        return Response.json(data, {headers: {'Cache-Control': post ? 'no-store' : 'private, max-age=' + ttl}});
+      } catch {
+        return new Response(null, {status:503});
+      }
+    }
     const rank = path.match(/^\/api\/popular\/(ja|en)$/);
     const read = path.match(/^\/api\/read\/(ja|en)\/([a-z0-9_-]+)$/);
     const like = path.match(/^\/api\/likes\/([a-z0-9_-]+)$/);

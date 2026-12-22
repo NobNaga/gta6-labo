@@ -83,6 +83,7 @@ footer::before {
 }
 .footer-identity .brand { width: fit-content; font-size: 1.3rem; color: var(--ink); text-decoration: none; }
 .footer-identity p { margin: 4px 0 0; color: var(--muted); font-size: .8rem; }
+#today-visitors { font-size: .78rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .footer-actions { display: flex; gap: 8px; }
 .footer-actions a {
   color: var(--ink); display: grid; place-items: center; border-radius: 50%;
