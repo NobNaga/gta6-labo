@@ -61,7 +61,6 @@ const current = (href: string) => Astro.url.pathname === href ? 'page' : href !=
       }, true);
     </script>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JHHY98BYVG"></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -75,11 +74,19 @@ const current = (href: string) => Astro.url.pathname === href ? 'page' : href !=
           if (value && /^[A-Za-z0-9._~-]{1,512}$/.test(value)) page.searchParams.set(name, value);
         }
         gtag('set', { page_location: page.href, page_referrer: document.referrer.split(/[?#]/)[0] });
-        gtag('config', 'G-JHHY98BYVG');
         const hasSearchReferrer = /[?&]q=/i.test(document.referrer);
-        if (query.size === page.searchParams.size && !hasSearchReferrer) {
+        const adsAllowed = query.size === page.searchParams.size && !hasSearchReferrer;
+        // Load the Ads container directly on the conversion and landing pages.
+        // Keep a single loader and never load Ads for private query strings.
+        const adsFirst = adsAllowed && ['/ja/about/', '/ja/map/'].includes(location.pathname);
+        const tag = document.createElement('script');
+        tag.async = true;
+        tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + (adsFirst ? 'AW-18647338889' : 'G-JHHY98BYVG');
+        gtag('config', 'G-JHHY98BYVG');
+        if (adsAllowed) {
           gtag('config', 'AW-18647338889', { allow_ad_personalization_signals: false });
         }
+        document.head.appendChild(tag);
       }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
