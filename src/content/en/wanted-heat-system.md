@@ -42,7 +42,7 @@ Being seen together can add a partner clue for the pair of you. Camera footage a
 - Flashing: they lost sight and are searching
 - Red: the chase is over, but heat remains
 
-::table[facts]
+::table[normal]
 
 | Star display | Police state | What works |
 | --- | --- | --- |

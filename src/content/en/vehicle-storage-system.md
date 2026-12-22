@@ -30,7 +30,7 @@ The same applies to the trunk. Anything stored in an unregistered car is lost wi
 - No tracker goes to Moses; a standard tracker goes to a Pay 'n' Spray
 - Your first registration during the mission is free
 
-::table[facts]
+::table[normal]
 
 | Car state | Where to register | Unlocks |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ Safehouses themselves add no garage slots. Parking space and registration slots 
 - From Chapter 2, the Scooter Bros app handles recovery
 - An impounded car can also be stolen back from the lot
 
-::table[quick]
+::table[facts]
 
 | Situation | How to get it back |
 | --- | --- |

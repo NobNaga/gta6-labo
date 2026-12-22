@@ -27,7 +27,7 @@ The rig players call the "vacuum truck" or "manure truck" is a Jack Sheepe manur
 - The tractor dealer in Ambrosia has a set too
 - A Chapter 2 random encounter also puts you on one
 
-::table[facts]
+::table[normal]
 
 | Place | What you get | Conditions |
 | --- | --- | --- |

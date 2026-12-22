@@ -66,9 +66,11 @@ This is the gaining routine in reverse. If you want to keep muscle while cutting
 Bodybuilder is the top form only Lucia can reach. Reports put the condition at maximum enhanced Muscle with low Body Fat.
 
 :::spoiler[How to unlock it (contains Chapter 4 content)]
+
 The Chapter 4 mission "Making Gainz" raises Lucia's Strength cap to 5/5, and reports treat that unlock as the prerequisite for Bodybuilder. Jason's cap stays at 4/4, so he cannot reach the same form.
 
 Reports conflict on the steroid choice in that mission. Some say accepting changes your build for good; others reached the form after refusing, or say the effect fades if you stop training. The only consistent difference is that accepting mainly reduces button-mashing and makes veins more prominent.
+
 :::
 
 ## Things to keep in mind

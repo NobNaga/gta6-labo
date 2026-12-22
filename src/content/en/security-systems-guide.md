@@ -36,7 +36,7 @@ The CCTV recorder usually sits near the panel, in the same back area. Walk up to
 - For the remaining stores, only their security level is known, not the exact positions
 - An "Unknown" entry means the recorder's position has not been reported
 
-::table[facts]
+::table[normal]
 
 | Store | Alarm panel location | CCTV recorder location |
 |---|---|---|
