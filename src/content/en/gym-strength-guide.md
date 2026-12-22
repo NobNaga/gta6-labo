@@ -76,6 +76,6 @@ The fastest method is reported to be **repeating shooting range challenges**, wi
 
 Max out **both characters' Strength** to earn the Bronze trophy/achievement "Personal Best". Maxing only one character is not enough, so do not forget Lucia's training. The full list is in the [Trophy List](/en/basics/trophy-list/).
 
-## Weight and muscle are separate
+## Changing your body type itself
 
-One easy point of confusion: **weight comes from eating, muscle from training** - the two are tracked separately, according to reports. What you should do depends on which of the two you want to change.
+Weight and muscle are tracked separately, and their combination even changes your body type name. For the step-by-step methods to build muscle, gain fat or slim down, plus the Lucia-only Bodybuilder form, see [How to Change Your Body Type](/en/howto/body-types-guide/).
