@@ -40,3 +40,7 @@ The short version: **the rod is free at the dock behind Jason's house in Key Len
 - If the line keeps snapping, you are reeling against the fight. Stop reeling while the fish is pulling hard.
 - Pressing Circle (B) with a fish on cuts the line. Do not confuse it with anything else mid-fight.
 - If rotating the stick is uncomfortable, the Accessibility settings reportedly offer alternative fishing inputs, such as holding or tapping instead.
+
+## Secret: a lure you cannot buy, and a hidden fish
+
+One lure cannot be bought in any store and can only be picked up. The secret fish that only takes that lure is covered in [How to Catch the Secret Candy Fish](/en/howto/candy-fish-guide/).
