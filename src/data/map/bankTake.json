@@ -80,8 +80,8 @@
     "vault": true
   },
   "bank-020": {
-    "min": 65000,
-    "max": 110000,
+    "min": 62000,
+    "max": 98000,
     "vault": true
   },
   "bank-021": {
