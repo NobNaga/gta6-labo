@@ -13,13 +13,13 @@ export function savedPosition() {
 export function savePosition(point?:L.LatLng) {
   write(key,point?[String(point.lat),String(point.lng)]:[]);
 }
-export function bearing(start:L.LatLng,p:{x:number;y:number},ja:boolean) {
+export function bearing(start:L.LatLng,p:{x:number;y:number},ja:boolean,withArrow=true) {
   const dx=p.x-start.lng,dy=p.y+start.lat;
   if(Math.hypot(dx,dy)<0.00001) return ja?'現在地':'Here';
   const i=(Math.round(Math.atan2(dx,-dy)*4/Math.PI)+8)%8;
   const arrows=['↑','↗','→','↘','↓','↙','←','↖'];
   const labels=ja?['北','北東','東','南東','南','南西','西','北西']:['N','NE','E','SE','S','SW','W','NW'];
-  return arrows[i]+' '+labels[i];
+  return (withArrow?arrows[i]+' ':'')+labels[i];
 }
 
 // A press must stay still. Cancel on panning, pinching or leaving the map.

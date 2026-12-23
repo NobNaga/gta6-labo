@@ -10,6 +10,25 @@
 - 英語版では英語名を表示します。マップ内検索では日英どちらのページでも英語名と採用された日本語名を検索できます。
 - `npm run check` で日英のマップに名前が反映されたか確認できます。元地図を再取り込みすると `points.json` は再生成されるため、独自に追加した地点と日本語名が消えていないか差分を確認します。
 
+## 建物の目印と入口（Muse向け）
+
+[placeHints.json](../src/data/map/placeHints.json) に地点IDをキーとして登録します。攻略マップと記事の埋め込み地図で共通です。ピンを開くとすぐに表示されるので、現地で迷った人が一目で読める長さにします。
+
+```json
+{
+  "bank-026": {
+    "reference": { "name": ["テケスタ駅", "Tequesta Station"], "x": 483.7, "y": 550.2 },
+    "landmark": ["正面の広い階段とSNBのロゴ", "Wide steps and SNB logo"],
+    "entrance": ["正面が工事中なら側面のガラス扉へ。通常は施錠されています。", "Front closed? Use the glass side doors (locked)."]
+  }
+}
+```
+
+- `landmark` は建物の目印、`entrance` は入口と利用条件です。少なくとも一方を記入し、未確認の項目は省略します。各項目は日本語、英語の順です。特定の進行度で扉が変わるときは、工事中など現地で分かる条件を優先してください。
+- `reference` は任意です。駅など別の目印の位置を同じ地図座標で確認できた場合だけ、日英の名称と座標を登録します。選択中に金色の点で示し、そこから見たピンの方角を自動計算します。混雑時や縮小時はラベルが隠れることがあります。入口の推測位置やピン自身の座標は入れません。
+- テケスタ駅の座標は [Open GTA 6 Map の locations.json](https://github.com/fbritoferreira/gta6/blob/3524ee3cd83e498661b2cdd117847ae01b684bd8/public/data/locations.json) の `public-transport-036` を使用しています。コミュニティ報告に基づく目印です。銀行の入口は [関連記事](../src/content/ja/sinfrontera-bank-glitch.md) と照合します。
+- 登録後に `npm run check` を実行し、日英のピン詳細と埋め込み地図を確認してください。地図内では目印の名前や説明も検索できます。
+
 ## Muse向けの記事内マップ
 
 場所を案内する段落・手順・表の**直後**に、下の例から必要な1行を書きます。前後に空行を入れ、行頭から書きます。箇条書きの途中や表のセルには入れません。日英で同じIDを使い、角括弧内の見出しだけを翻訳します。地点数は自動表示されます。
@@ -85,6 +104,12 @@
 地図データは [Open GTA 6 Map（fbritoferreira）](https://github.com/fbritoferreira/gta6/tree/3524ee3cd83e498661b2cdd117847ae01b684bd8) の [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 公開版を利用しています。地点の抽出・再分類、日本語表示、座標の量子化、配色・描画の変更を行いました。ページのクレジット、変更表示、ライセンスリンクと [Leafletの著作権表示](../public/licenses/leaflet.txt) を維持します。ゲーム画像や他サイトの地図タイル・アイコンは取り込みません。
 
 2026年12月20日の店舗追加後は37カテゴリ、3,612地点です。依頼専用の Vehicle request と版限定のフラグが付いたものは除外しました。施設や車両は同じ名前で複数の場所に出現します。地点数をゲーム内の収集対象の総数として紹介しません。収集率は総数・対象を照合した水中の発見物33件だけに表示します。チェックはプレイヤーの自己申告で、ゲーム全体の達成度とは別に扱います。
+
+### 建物の輪郭
+
+[同じ版の surface.json](https://github.com/fbritoferreira/gta6/blob/3524ee3cd83e498661b2cdd117847ae01b684bd8/public/data/surface.json) から `building` のみを抽出し、地形と同じ座標系に量子化した [buildings.bin](../src/data/map/buildings.bin) を配信します。拡大時（描画ズーム4以上）に読み込み、道路の下に描きます。2,634件の概略図形で、すべての建物は網羅していません。シンフロンテラ銀行のピンに重なる輪郭もないため、近くの別の輪郭を銀行として強調しないでください。
+
+再生成は `node scripts/import-buildings.mjs <surface.jsonのパス>` で行います。この処理は `points.json` を変更しません。配布元を更新する際は、利用条件・道路との位置合わせ・図形数・SHA-256 を確認してください。
 
 ## 金庫と銀行の登録
 

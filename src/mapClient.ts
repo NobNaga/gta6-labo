@@ -173,13 +173,19 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     if(inSafeGuide(p)) return safeName(p,ja,label);
     return ['atm','towatm','charge'].includes(p.group)?label+' #'+p.id.split('-').at(-1):label;
   };
-  const nearby=(p:Pin)=>t(townName(area(p))+' 方面','Near '+townName(area(p)));
+  function nearby(p:Pin) {
+    const ref=p.hint?.reference;
+    if (!ref) return t(townName(area(p))+' 方面','Near '+townName(area(p)));
+    const direction=bearing(L.latLng(-ref.y,ref.x),p,ja,false);
+    return t(ref.name[0]+'の'+direction,direction+' of '+ref.name[1]);
+  }
   const index=new Map<Pin,string>();
   function keywords(p:Pin) {
     const cached=index.get(p);
     if(cached) return cached;
     const town=towns[area(p)].name;
     const text=fold([name(p),p.name,p.alias,japaneseLabel(p.name),p.type,options.get(p.group),town,jpTowns[town],
+      p.hint?.landmark?.join(' '),p.hint?.entrance?.join(' '),p.hint?.reference?.name.join(' '),
       p.safe?.cash,p.safe?.cashMax,p.safe?.mode==='fixed'?p.safe.codes?.[0]:'',p.id==='safe-079'?'Evergreen Cabin エバーグリーンキャビン 7304':'',
       p.id===shedId?shedTerms:p.id===labId?'Pelican Valley Crab research outpost ペリカンバレー':''].join(' '));
     index.set(p,text);
@@ -206,7 +212,8 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
   function fit(points:Pin[]) {
     if(!points.length) return;
     const bounds=L.latLngBounds(points.map(coords));
-    map.fitBounds(bounds,{paddingTopLeft:[28,28],paddingBottomRight:[72,28],maxZoom:6,animate:false});
+    const maxZoom=points.length===1 && points[0].hint?.reference ? 5 : 6;
+    map.fitBounds(bounds,{paddingTopLeft:[28,28],paddingBottomRight:[72,28],maxZoom,animate:false});
   }
   function frameNearby(destination?:Pin) {
     if(!origin) return;
@@ -306,6 +313,16 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
       link.href=deepLink(p); actions.append(link);
     }
     detail.replaceChildren(note,heading);
+    if (p.hint) {
+      const box=element('dl','atlas-hints');
+      for (const key of ['landmark','entrance'] as const) {
+        const line=p.hint[key];
+        if (!line) continue;
+        const label=key==='landmark'?t('目印','Look for'):t('入口','Entry');
+        box.append(element('dt','',label),element('dd','',line[ja?0:1]));
+      }
+      detail.append(box);
+    }
     if(inSafeGuide(p)||p.bank) detail.append(safeReadout(p,ja));
     else if (name(p)!==p.name && !['atm','charge'].includes(p.group)) detail.append(element('small','',p.name));
     if(!plan && ['store','liquor','loan','gas'].includes(p.group)) {
@@ -450,6 +467,23 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     if(selected) obstacles.push(map.latLngToContainerPoint(coords(selected)));
     const textPositions:L.Point[]=[];
     const size=map.getSize();
+    // This is a landmark for orientation, never another selectable pin or a door.
+    const ref=selected?.hint?.reference;
+    if (ref && bounds.contains([-ref.y,ref.x])) {
+      const pos=map.latLngToContainerPoint([-ref.y,ref.x]);
+      const right=pos.y<195?size.x-64:size.x-6;
+      const width=ja?82:126;
+      const left=Math.min(right-width,Math.max(6,pos.x-width/2));
+      if (pos.y>=35 && pos.x<right && !obstacles.some(o=>o.distanceTo(pos)<31 ||
+          (Math.abs(o.x-left-width/2)<width/2+20 && Math.abs(o.y-pos.y+23)<34))) {
+        const html=element('span','',ref.name[ja?0:1]);
+        html.style.left=(left-pos.x+5)+'px';
+        html.style.width=width+'px';
+        L.marker([-ref.y,ref.x],{pane:'overlayPane',interactive:false,keyboard:false,
+          icon:L.divIcon({className:'atlas-reference',iconSize:[10,10],html})}).addTo(labels);
+        textPositions.push(pos.add([0,-23]));
+      }
+    }
     towns.forEach((town,i)=>{
       if(!bounds.contains(coords(town)))return;
       const center=map.latLngToContainerPoint(coords(town));

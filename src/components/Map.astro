@@ -115,7 +115,9 @@ if (pins.some(p=>!groups.has(p.group))) throw new Error('Missing map filter');
           <a href={`/${lang}/collectibles/collectibles-intro/`}>{ja?'収集ガイド':'Collectibles guide'}</a></p>
         <p><strong>{ja?'金庫の番号と金額':'Safe codes and payouts'}</strong>
           {ja?'銀行や店舗の番号は変わるため、現地のメモや店員から確認してください。固定番号と金額は攻略情報とプレイヤーの報告に基づきます。金額は金庫内の現金の報告例で、実際の入手額は変わる場合があります。':'Bank and shop codes can change. Check notes and staff on site. Fixed codes and cash amounts come from guides and player reports. Actual cash may vary.'}</p>
-        <p>{ja?'地図データから地点を抜粋・分類し、地形と道路を簡略化して描画しています。':'Locations are selected, categorized and localized. Roads and coastlines are simplified and restyled.'}</p>
+        <p><strong>{ja?'建物と入口':'Buildings and entrances'}</strong>
+          {ja?'拡大すると一部の建物の輪郭が見えます。形や位置は目安です。ピンは地点を示し、入口の位置とは限りません。目印や入口の情報がある場合はピンを選ぶと表示されます。':'Zoom in to see approximate outlines where available. Pins mark places, not necessarily doorways. Select a pin to see landmarks and entry notes when available.'}</p>
+        <p>{ja?'地図データから地点を抜粋・分類し、地形・道路・建物を簡略化して描画しています。':'Locations are selected, categorized and localized. Roads, coastlines and buildings are simplified and restyled.'}</p>
       </div>
     </details>
     <div class="atlas-credit">

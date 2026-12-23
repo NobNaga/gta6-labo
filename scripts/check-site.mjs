@@ -17,6 +17,13 @@ const problems = new Set();
 const sitemap = [...files].filter(file => /^sitemap-\d+\.xml$/.test(file)).map(read).join('');
 const articles = JSON.parse(read('article-ids.json'));
 const mapPoints = JSON.parse(readFileSync('src/data/map/points.json','utf8')).pins;
+const hints = JSON.parse(readFileSync('src/data/map/placeHints.json','utf8'));
+const embeddedHints = new Map();
+for (const group of new Set(mapPoints.filter(p=>hints[p.id]).map(p=>p.group))) {
+  for (const pin of JSON.parse(read('map-points/'+group+'.json')).pins) {
+    if (pin.hint) embeddedHints.set(pin.id,pin.hint);
+  }
+}
 const catalogAliases = new Map();
 for (const group of ['vehicle','weapon']) {
   const items = JSON.parse(readFileSync('src/data/'+group+'s.json','utf8'));
@@ -86,6 +93,11 @@ for (const file of files) {
     if (attrs.id === 'atlas-data') {
       const data = JSON.parse(childNodes[0].value);
       const published = new Map(data.pins.map(pin => [pin.id,pin]));
+      for (const id of Object.keys(hints)) {
+        const hint = published.get(id)?.hint;
+        if (!hint || JSON.stringify(hint)!==JSON.stringify(embeddedHints.get(id)))
+          fail(path,'建物の案内が攻略マップまたは記事内地図に反映されていません '+id);
+      }
       for (const point of mapPoints) {
         const pin = published.get(point.id);
         const expected = catalogAliases.get(point.group+'/'+pin?.item) || point.alias?.trim() || '';

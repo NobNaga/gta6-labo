@@ -1,0 +1,7 @@
+{
+  "bank-026": {
+    "reference": { "name": ["テケスタ駅", "Tequesta Station"], "x": 483.7, "y": 550.2 },
+    "landmark": ["正面の広い階段とSNBのロゴ", "Wide steps and SNB logo"],
+    "entrance": ["正面が工事中なら側面のガラス扉へ。通常は施錠されています。", "Front closed? Use the glass side doors (locked)."]
+  }
+}
