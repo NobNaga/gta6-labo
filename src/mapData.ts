@@ -36,7 +36,9 @@ const safeIds=new Set(points.pins.filter(p=>p.group==='safe').map(p=>p.id));
 for(const id of safes.keys()) if(!safeIds.has(id)) throw new Error('Missing safe pin: '+id);
 export const pins = points.pins.map(({group,name,...rest}) => {
   const model = (group === 'vehicle' || group === 'weapon') && models[group].get(spellings.get(name) ?? name);
-  return { ...rest, group, name, item: model ? model.id : '', alias: model ? model.alias : '',
+  const alias = 'alias' in rest ? rest.alias : '';
+  if (typeof alias !== 'string') throw new Error('Invalid map alias: ' + rest.id);
+  return { ...rest, group, name, item: model ? model.id : '', alias: (model && model.alias) || alias.trim(),
     safe:safes.get(rest.id),bank:group==='bank'?banks.get(rest.id):undefined };
 });
 export const towns = points.towns;

@@ -16,6 +16,12 @@ const links = [];
 const problems = new Set();
 const sitemap = [...files].filter(file => /^sitemap-\d+\.xml$/.test(file)).map(read).join('');
 const articles = JSON.parse(read('article-ids.json'));
+const mapPoints = JSON.parse(readFileSync('src/data/map/points.json','utf8')).pins;
+const catalogAliases = new Map();
+for (const group of ['vehicle','weapon']) {
+  const items = JSON.parse(readFileSync('src/data/'+group+'s.json','utf8'));
+  for (const item of items) catalogAliases.set(group+'/'+item.id,item.alias);
+}
 for(const pick of JSON.parse(readFileSync('src/data/picks.json','utf8'))) {
   if(pick.draft) continue;
   for(const id of pick.guides??[]) {
@@ -79,6 +85,13 @@ for (const file of files) {
     if (attrs.class === 'guide-map') links.push([path, '/map-points/' + attrs['data-set'] + '.json']);
     if (attrs.id === 'atlas-data') {
       const data = JSON.parse(childNodes[0].value);
+      const published = new Map(data.pins.map(pin => [pin.id,pin]));
+      for (const point of mapPoints) {
+        const pin = published.get(point.id);
+        const expected = catalogAliases.get(point.group+'/'+pin?.item) || point.alias?.trim() || '';
+        if (!pin || pin.name !== point.name || (pin.alias ?? '') !== expected)
+          fail(path,'地図の地点名または日本語名が一致しません '+point.id);
+      }
       for (const row of Object.values(data.related)) for(const guide of row) links.push([path,guide.href]);
     }
     if (attrs.id) {
