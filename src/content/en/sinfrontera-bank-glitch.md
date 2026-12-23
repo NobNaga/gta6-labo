@@ -18,7 +18,7 @@ Sinfrontera National Bank in Tequesta is the cartel bank from Chapter 3, and it 
 > [!WARNING]
 > This is a glitch. A future patch may close it at any time, and a character can end up stuck inside, so make a manual save before trying. It is confirmed working on the December 8 update (PS5 1.003.001).
 
-::map[Find banks near Sinfrontera Bank]{group="bank"}
+::map[Sinfrontera National Bank]{pin="bank-026"}
 
 ## What you need
 
