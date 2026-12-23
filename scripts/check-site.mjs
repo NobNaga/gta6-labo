@@ -18,6 +18,17 @@ const sitemap = [...files].filter(file => /^sitemap-\d+\.xml$/.test(file)).map(r
 const articles = JSON.parse(read('article-ids.json'));
 const mapPoints = JSON.parse(readFileSync('src/data/map/points.json','utf8')).pins;
 const hints = JSON.parse(readFileSync('src/data/map/placeHints.json','utf8'));
+const landmarks = JSON.parse(readFileSync('src/data/map/landmarks.json','utf8'));
+for (const {ja,en,x,y,zoom} of landmarks) {
+  if (!ja?.trim() || !en?.trim() || ![x,y].every(n=>Number.isFinite(n)&&n>=0&&n<1024) ||
+      !Number.isInteger(zoom) || zoom<0 || zoom>8) throw Error('Invalid map landmark: '+en);
+}
+for (const {reference} of Object.values(hints)) {
+  if (!reference) continue;
+  const matched=landmarks.find(place=>place.en===reference.name[1]);
+  if (matched && (matched.x!==reference.x || matched.y!==reference.y || matched.ja!==reference.name[0]))
+    throw Error('Inconsistent reference and landmark: '+matched.en);
+}
 const embeddedHints = new Map();
 for (const group of new Set(mapPoints.filter(p=>hints[p.id]).map(p=>p.group))) {
   for (const pin of JSON.parse(read('map-points/'+group+'.json')).pins) {

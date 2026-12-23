@@ -1,6 +1,7 @@
 import * as L from 'leaflet';
 import terrain from './data/map/terrain.bin?url';
 import buildings from './data/map/buildings.bin?url';
+import surface from './data/map/surface.bin?url';
 
 const buildingZoom = 4;
 
@@ -20,23 +21,49 @@ function decode(data:ArrayBuffer) {
       left=Math.min(left,x); right=Math.max(right,x);
       top=Math.min(top,y); bottom=Math.max(bottom,y);
     }
-    if (layer===0 || layer===5) path.closePath();
+    if (layer===0 || layer>=5) path.closePath();
     lines.push({layer,path,left,right,top,bottom});
   }
   return lines;
 }
 
 // Draw local vectors in the same 1024 x 1024 space as the pins. No tile server.
-let cached:Promise<Line[]>|undefined;
-let buildingCache:Promise<Line[]>|undefined;
-async function loadTerrain(url:string) {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error('Terrain unavailable');
-  return decode(await response.arrayBuffer());
+const cache=new Map<string,Promise<Line[]>>();
+function loadTerrain(url:string) {
+  let request=cache.get(url);
+  if (!request) {
+    request=fetch(url).then(async response=>{
+      if (!response.ok) throw new Error('Terrain unavailable');
+      return decode(await response.arrayBuffer());
+    }).catch(error=>{cache.delete(url);throw error;});
+    cache.set(url,request);
+  }
+  return request;
 }
 export async function addTerrain(map:L.Map) {
-  const lines = await (cached ??= loadTerrain(terrain).catch(error=>{cached=undefined;throw error;}));
+  let areas:Line[]|undefined;
   let roofs:Line[]|undefined;
+  let grid:L.GridLayer|undefined;
+  // Start optional layers in parallel. Never block the roads, retry on the next zoom.
+  function optional(url:string,minZoom:number,save:(lines:Line[])=>void) {
+    async function load() {
+      if (Math.round(map.getZoom())<minZoom) return;
+      map.off('zoomend',load);
+      try {
+        save(await loadTerrain(url));
+      } catch {
+        map.on('zoomend',load);
+        return;
+      }
+      if (grid && Math.round(map.getZoom())>=minZoom) grid.redraw();
+    }
+    map.on('zoomend',load);
+    void load();
+  }
+  const base=loadTerrain(terrain);
+  optional(surface,-1,data=>areas=data);
+  optional(buildings,buildingZoom,data=>roofs=data);
+  const lines=await base;
   class Terrain extends L.GridLayer {
     createTile(coords:L.Coords) {
       const canvas = document.createElement('canvas');
@@ -45,13 +72,15 @@ export async function addTerrain(map:L.Map) {
       canvas.width=canvas.height=Math.round(size*px);
       const ctx=canvas.getContext('2d')!;
       const x=coords.x*size, y=coords.y*size;
-      const layers=Array.from({length:6},()=>new Path2D());
+      const day=map.getContainer().classList.contains('atlas-day');
+      const layers=Array.from({length:10},()=>new Path2D());
       const collect=(line:Line)=>{
         if (line.left*scale>x+size+12 || line.right*scale<x-12 || line.top*scale>y+size+12 || line.bottom*scale<y-12) return;
         if (line.layer===1 && coords.z<2 || line.layer===2 && coords.z<1) return;
         layers[line.layer].addPath(line.path);
       };
       lines.forEach(collect);
+      areas?.forEach(collect);
       if (coords.z>=buildingZoom) roofs?.forEach(collect);
       ctx.scale(px,px);
       ctx.translate(-x,-y);
@@ -61,46 +90,42 @@ export async function addTerrain(map:L.Map) {
       const stroke=(layer:number,color:string,width:number)=>{
         ctx.lineWidth=width/scale; ctx.strokeStyle=color; ctx.stroke(layers[layer]);
       };
-      stroke(0,'#10394c',14);
-      stroke(0,'#17516a',5);
-      ctx.fillStyle='#243344';
-      ctx.fill(layers[0],'evenodd');
-      stroke(0,'#3c8396',0.9);
+      const fill=(layer:number,color:string)=>{
+        ctx.fillStyle=color; ctx.fill(layers[layer],'evenodd');
+      };
+      fill(6,day?'#b1e2ee':'#155776');
+      fill(0,day?'#dcebd3':'#1e3941');
+      if (areas) {
+        ctx.save();
+        ctx.clip(layers[0],'evenodd');
+        fill(7,day?'#e2ded5':'#293744');
+        fill(8,day?'#a4d6a7':'#26594c');
+        fill(9,day?'#fae1a6':'#9a8055');
+        ctx.restore();
+      }
+      stroke(0,day?'#75b8c8':'#48879b',.9);
       if (coords.z>=buildingZoom && roofs) {
         // Even-odd fill leaves courtyards open. Keep roads legible over approximate outlines.
         ctx.save();
         ctx.translate(1/scale,2/scale);
-        ctx.fillStyle='#121f2f';
-        ctx.fill(layers[5],'evenodd');
+        fill(5,day?'#b8b1a6':'#121f2f');
         ctx.restore();
-        ctx.fillStyle='#435a70';
-        ctx.fill(layers[5],'evenodd');
-        stroke(5,'#7993a9',coords.z>=5 ? 1.1 : .7);
+        fill(5,day?'#c8beaf':'#435a70');
+        stroke(5,day?'#ad9f90':'#7993a9',coords.z>=5 ? 1.1 : .7);
       }
-      const factor=Math.max(.46,Math.min(2.2,scale**.39/2.6));
-      stroke(1,'#435366',factor);
-      stroke(2,'#687889',1.35*factor);
-      stroke(3,'#1c2737',4.4*factor);
-      stroke(3,'#a1abba',2.35*factor);
-      stroke(4,'#1c2737',6*factor);
-      stroke(4,'#f4b777',3*factor);
+      const factor=Math.max(.42,Math.min(2.6,scale**.43/3.2));
+      const road=(layer:number,width:number,color:string)=>{
+        if (layer>=3 || coords.z>=4) stroke(layer,day?'#baafa1':'#192534',width+Math.min(2,1.35*factor));
+        stroke(layer,color,width);
+      };
+      road(1,1.25*factor,day?'#faf8f1':'#515f6d');
+      road(2,2.1*factor,day?'#ffffff':'#788896');
+      road(3,3.7*factor,day?'#ffffff':'#d4dce2');
+      road(4,5.2*factor,day?'#ffbf64':'#ffc875');
       return canvas;
     }
   }
-  const grid = new Terrain({tileSize:512,minZoom:-1,noWrap:true,keepBuffer:1,updateWhenIdle:true,
+  grid = new Terrain({tileSize:512,minZoom:-1,noWrap:true,keepBuffer:1,updateWhenIdle:true,
     bounds:L.latLngBounds([-800,175],[-180,640])}).addTo(map);
-  // One shared request across article maps. A missing layer must not hide the roads.
-  async function showBuildings() {
-    if (Math.round(map.getZoom())<buildingZoom) return;
-    map.off('zoomend',showBuildings);
-    try {
-      roofs = await (buildingCache ??= loadTerrain(buildings).catch(error=>{buildingCache=undefined;throw error;}));
-    } catch {
-      map.on('zoomend',showBuildings);
-      return;
-    }
-    if (map.hasLayer(grid) && Math.round(map.getZoom())>=buildingZoom) grid.redraw();
-  }
-  map.on('zoomend',showBuildings);
-  void showBuildings();
+  map.on('atlas-theme',()=>grid?.redraw());
 }

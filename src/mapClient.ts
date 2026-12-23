@@ -1,6 +1,7 @@
 import * as L from 'leaflet';
 import type { pins } from './mapData';
 import { addTerrain } from './mapTerrain';
+import landmarks from './data/map/landmarks.json';
 import { japaneseLabel } from './mapLabels';
 import { read, toggleItem, write } from './storage';
 import { bearing, bindPosition, savedPosition, savePosition } from './mapPosition';
@@ -146,12 +147,31 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
   }).setView([-482,496],3.5);
   L.control.zoom({position:'topright',zoomInTitle:t('拡大','Zoom in'),zoomOutTitle:t('縮小','Zoom out')}).addTo(map);
   const loading=get('.atlas-load');
+  const theme=get<HTMLButtonElement>('.atlas-theme');
+  function applyTheme() {
+    const day=read('map:theme')[0]==='day';
+    theme.title=day?t('夜間の地図に切り替え','Switch to night map'):t('昼間の地図に切り替え','Switch to day map');
+    theme.setAttribute('aria-pressed',String(day));
+    const surface=map.getContainer();
+    if (surface.classList.contains('atlas-day')===day) return;
+    surface.classList.toggle('atlas-day',day);
+    map.fire('atlas-theme');
+  }
+  theme.onclick=()=>{
+    write('map:theme',theme.getAttribute('aria-pressed')==='true'?[]:['day']);
+    document.dispatchEvent(new Event('map-theme'));
+  };
+  document.addEventListener('map-theme',applyTheme);
+  applyTheme();
   addTerrain(map).then(()=>loading.hidden=true).catch(()=>{
     loading.textContent=t('背景の読み込みに失敗しました。再読み込みしてください。','Map background unavailable. Reload to retry.');
   });
   const labels=L.layerGroup().addTo(map);
   const marks=L.layerGroup().addTo(map);
   const guides=L.layerGroup().addTo(map);
+  map.on('atlas-theme',drawGuides);
+  const measure=document.createElement('canvas').getContext('2d')!;
+  const family=getComputedStyle(map.getContainer()).fontFamily;
   const isNear=()=>mode==='near' && !!origin && !activePlan();
   const distance=(p:Pin)=>origin?Math.hypot(p.x-origin.lng,p.y+origin.lat):0;
   const orderedNear=()=>filtered.slice().sort((a,b)=>distance(a)-distance(b));
@@ -250,7 +270,7 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
   function drawGuides(){
     guides.clearLayers();
     const plan=activePlan();
-    if(plan && filtered.length>1) L.polyline(filtered.map(coords),{color:'#ffcf68',weight:2,dashArray:'5 6',interactive:false}).addTo(guides);
+    if(plan && filtered.length>1) L.polyline(filtered.map(coords),{color:map.getContainer().classList.contains('atlas-day')?'#903966':'#ffcf68',weight:2.5,dashArray:'5 6',interactive:false}).addTo(guides);
     if(!origin) return;
     if(isNear()&&selected) {
       const points=[origin,L.latLng(coords(selected))];
@@ -444,13 +464,29 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     // Cluster in screen space. Keep the selected point individually accessible at every scale.
     const buckets=new Map<string,{center:L.Point;group:Pin[]}>();
     const safesOnly=preview?pins[0].group==='safe':select.value==='safe';
-    const radius=safesOnly?55:43;
+    const zoom=map.getZoom();
+    const dense=!preview && filtered.length>250 && (select.value==='all'||select.value==='shops');
+    const radius=dense?Math.max(43,Math.min(104,144-18*zoom)):safesOnly?55:43;
+    // Keep a cell's diagonal within the clustering radius. Otherwise two
+    // distant corners of one cell could overwrite one another in the Map.
+    const cellSize=radius/Math.SQRT2;
+    const size=map.getSize();
+    // Prefer a visible member as the anchor for each dense cluster, keeping
+    // its actual coordinates and counting edge points in a second pass.
+    const edge:Pin[]=[];
     for (const p of filtered){
       if(!bounds.contains(coords(p))||p===selected) continue;
       const pos=map.latLngToContainerPoint(coords(p));
-      const x=Math.floor(pos.x/radius),y=Math.floor(pos.y/radius);
+      if (dense && (pos.x<18 || pos.y<18 || pos.x>size.x-18 || pos.y>size.y-18 ||
+          pos.x<72 && pos.y<116 || pos.x>size.x-72 && pos.y<(origin?215:163))) {
+        edge.push(p);
+      } else cluster(p,pos);
+    }
+    for (const p of edge) cluster(p,map.latLngToContainerPoint(coords(p)));
+    function cluster(p:Pin,pos:L.Point) {
+      const x=Math.floor(pos.x/cellSize),y=Math.floor(pos.y/cellSize);
       let found=false;
-      for(let i=x-1;i<=x+1&&!found;i++) for(let j=y-1;j<=y+1;j++){
+      for(let i=x-2;i<=x+2&&!found;i++) for(let j=y-2;j<=y+2;j++){
         const cell=buckets.get(i+','+j);
         if(cell && cell.center.distanceTo(pos)<radius) { cell.group.push(p); found=true; break; }
       }
@@ -465,40 +501,68 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     const obstacles=Array.from(buckets.values(),cell=>cell.center);
     if(origin) obstacles.push(map.latLngToContainerPoint(origin));
     if(selected) obstacles.push(map.latLngToContainerPoint(coords(selected)));
-    const textPositions:L.Point[]=[];
-    const size=map.getSize();
+    const blocked:L.Bounds[]=[
+      L.bounds([0,0],[60,105]),
+      L.bounds([size.x-60,0],[size.x,origin?205:152])
+    ];
+    if (!panel.hidden) blocked.push(L.bounds([0,size.y-panel.offsetHeight-15],size));
+    if (picking) blocked.push(L.bounds([0,size.y-70],size));
+    for (const p of obstacles) blocked.push(L.bounds(p.subtract([22,23]),p.add([22,safesOnly?43:23])));
+    function free(box:L.Bounds) {
+      return box.min!.x>=4 && box.min!.y>=3 && box.max!.x<size.x-4 && box.max!.y<size.y-3 &&
+        !blocked.some(b=>b.intersects(box));
+    }
     // This is a landmark for orientation, never another selectable pin or a door.
     const ref=selected?.hint?.reference;
     if (ref && bounds.contains([-ref.y,ref.x])) {
       const pos=map.latLngToContainerPoint([-ref.y,ref.x]);
       const right=pos.y<195?size.x-64:size.x-6;
       const width=ja?82:126;
-      const left=Math.min(right-width,Math.max(6,pos.x-width/2));
-      if (pos.y>=35 && pos.x<right && !obstacles.some(o=>o.distanceTo(pos)<31 ||
+      const left=Math.min(right-width,Math.max(pos.y<128?60:6,pos.x-width/2));
+      if (pos.y>=35 && pos.x<right && (pos.y>=110 || pos.x>=60 && left>=60) && !obstacles.some(o=>o.distanceTo(pos)<31 ||
           (Math.abs(o.x-left-width/2)<width/2+20 && Math.abs(o.y-pos.y+23)<34))) {
         const html=element('span','',ref.name[ja?0:1]);
         html.style.left=(left-pos.x+5)+'px';
         html.style.width=width+'px';
         L.marker([-ref.y,ref.x],{pane:'overlayPane',interactive:false,keyboard:false,
           icon:L.divIcon({className:'atlas-reference',iconSize:[10,10],html})}).addTo(labels);
-        textPositions.push(pos.add([0,-23]));
+        blocked.push(L.bounds([left-6,pos.y-38],[left+width+6,pos.y+10]));
       }
     }
+    measure.font='750 14px '+family;
     towns.forEach((town,i)=>{
       if(!bounds.contains(coords(town)))return;
       const center=map.latLngToContainerPoint(coords(town));
-      const half=townName(i).length*(ja?7:4)+4;
-      const pos=[0,-29,29,-55,55].map(y=>center.add([0,y])).find(v=>
-        v.x>half && v.x<size.x-half && v.y>13 && v.y<size.y-13 &&
-        !(v.x+half>size.x-56 && v.y<(origin?210:160)) &&
-        !obstacles.some(p=>Math.abs(p.x-v.x)<half+(safesOnly?25:16) && Math.abs(p.y-v.y)<(safesOnly?46:27)) &&
-        !textPositions.some(p=>Math.abs(p.x-v.x)<half+48&&Math.abs(p.y-v.y)<35));
+      const half=Math.ceil(measure.measureText(townName(i)).width/2)+6;
+      const box=(v:L.Point)=>L.bounds(v.subtract([half,15]),v.add([half,15]));
+      const pos=[0,-40,40,-58,58].map(y=>center.add([0,y])).find(v=>free(box(v)));
       if(!pos)return;
-      textPositions.push(pos);
+      blocked.push(box(pos));
       const html=element('span','',townName(i));
       L.marker(map.containerPointToLatLng(pos),{pane:'overlayPane',interactive:false,keyboard:false,
         icon:L.divIcon({className:'atlas-town',iconSize:[160,24],html})}).addTo(labels);
     });
+    // Background labels never enter search, counts, or the selectable pin layer.
+    measure.font='700 12px '+family;
+    let budget=Math.max(2,Math.min(14,Math.floor(size.x*size.y/38000)));
+    for (const place of landmarks) {
+      if (!budget) break;
+      if (zoom<place.zoom || !bounds.contains(coords(place))) continue;
+      if (ref && place.x===ref.x && place.y===ref.y) continue;
+      const name=ja?place.ja:place.en;
+      const pos=map.latLngToContainerPoint(coords(place));
+      const width=Math.ceil(measure.measureText(name).width)+8;
+      const right=L.bounds(pos.subtract([7,14]),pos.add([width+10,14]));
+      const left=L.bounds(pos.subtract([width+10,14]),pos.add([7,14]));
+      const space=free(right)?right:free(left)?left:null;
+      if (!space) continue;
+      blocked.push(space);
+      budget--;
+      const html=element('span','',name);
+      html.style[space===right?'left':'right']='10px';
+      L.marker(coords(place),{pane:'overlayPane',interactive:false,keyboard:false,
+        icon:L.divIcon({className:'atlas-landmark',iconSize:[7,7],html})}).addTo(labels);
+    }
     renderList();
   }
   function filter(reframe:boolean) {
@@ -627,6 +691,7 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
   map.on('moveend',()=>{if(!preview&&mode==='bounds'){limit=30;list.scrollTop=0;}draw();});
   new ResizeObserver(()=>{if(root.offsetWidth)map.invalidateSize({pan:false});}).observe(get('.atlas-surface'));
   window.addEventListener('storage',e=>{
+    if(e.key===null || e.key==='gta6labo:map:theme') applyTheme();
     if(e.key===null || e.key==='gta6labo:map:position') {
       origin=savedPosition();mode=origin?'near':'bounds';picking=false;positionUI();
     } else if(e.key!=='gta6labo:map:checked' && e.key!=='gta6labo:map:stars') return;
@@ -649,6 +714,7 @@ export function setupMap(root=document.querySelector<HTMLElement>('.atlas')!,pre
     window.addEventListener('pageshow',e=>{if(e.persisted)refresh();});
   }
   function refresh(){
+    applyTheme();
     map.invalidateSize({pan:false});
     stars=new Set(read('map:stars'));
     checked=new Set(read(key));

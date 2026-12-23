@@ -105,11 +105,18 @@
 
 2026年12月20日の店舗追加後は37カテゴリ、3,612地点です。依頼専用の Vehicle request と版限定のフラグが付いたものは除外しました。施設や車両は同じ名前で複数の場所に出現します。地点数をゲーム内の収集対象の総数として紹介しません。収集率は総数・対象を照合した水中の発見物33件だけに表示します。チェックはプレイヤーの自己申告で、ゲーム全体の達成度とは別に扱います。
 
+### 地図の配色と目印
+
+- 通常地図と記事内地図の左上にある太陽・月のボタンで昼間と夜間を切り替えます。初期表示は夜間です。設定はこのブラウザの `gta6labo:map:theme` に保存し、日英共通で使用します。記事の背景設定とは独立しています。地図の上は常に北です。
+- 浅瀬183件、市街地217件、舗装地4件、公園216件、砂地242件を [surface.bin](../src/data/map/surface.bin) にまとめました。舗装地は市街地と同色です。道路は種類と倍率によって描き分けます。道幅は見やすさのための表現で、実際の幅を示しません。
+- [landmarks.json](../src/data/map/landmarks.json) の139件は方角をつかむための目印です。広域では空港など、拡大すると駅・警察署・病院・給油所などが表示されます。小さな点と名前だけを描き、選択ピンやラベルに重なる場合は省略します。検索や収集の件数には加算しません。金色の目印は上記の `placeHints.json` で指定したものです。
+- 目印は同じ版の [locations.json](https://github.com/fbritoferreira/gta6/blob/3524ee3cd83e498661b2cdd117847ae01b684bd8/public/data/locations.json) と [places.json](https://github.com/fbritoferreira/gta6/blob/3524ee3cd83e498661b2cdd117847ae01b684bd8/public/data/places.json) から抜粋・短縮・翻訳しています。目印を変更する場合は [抽出スクリプト](../scripts/import-landmarks.mjs) を編集し、`node scripts/import-landmarks.mjs <上記2ファイルのあるフォルダ>` で再生成します。通常の記事追加で再生成する必要はありません。
+
 ### 建物の輪郭
 
 [同じ版の surface.json](https://github.com/fbritoferreira/gta6/blob/3524ee3cd83e498661b2cdd117847ae01b684bd8/public/data/surface.json) から `building` のみを抽出し、地形と同じ座標系に量子化した [buildings.bin](../src/data/map/buildings.bin) を配信します。拡大時（描画ズーム4以上）に読み込み、道路の下に描きます。2,634件の概略図形で、すべての建物は網羅していません。シンフロンテラ銀行のピンに重なる輪郭もないため、近くの別の輪郭を銀行として強調しないでください。
 
-再生成は `node scripts/import-buildings.mjs <surface.jsonのパス>` で行います。この処理は `points.json` を変更しません。配布元を更新する際は、利用条件・道路との位置合わせ・図形数・SHA-256 を確認してください。
+建物と地形の再生成は `node scripts/import-buildings.mjs <surface.jsonのパス>` で行います。この処理は `points.json` を変更しません。配布元を更新する際は、利用条件・道路との位置合わせ・図形数・SHA-256 を確認してください。
 
 ## 金庫と銀行の登録
 
