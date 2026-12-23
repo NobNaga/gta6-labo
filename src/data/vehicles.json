@@ -41,5 +41,6 @@
   {"id":"wastelander","category":"offroad","name":"HVY Wastelander","alias":"HVY ウェイストランダー","speed":3.1,"accel":3.8,"road":2.6,"dirt":7},
   {"id":"sea-sparrow","category":"heli","name":"Nagasaki Sea Sparrow","alias":"ナガサキ シースパロー"},
   {"id":"scorcher","category":"cycle","name":"Del Perro Scorcher","alias":"デルペロ スコーチャー"},
-  {"id":"bmx","category":"cycle","name":"Tuff BMX","alias":"タフ BMX"}
+  {"id":"bmx","category":"cycle","name":"Tuff BMX","alias":"タフ BMX"},
+  {"id":"cheetah-95","category":"super","name":"'95 Grotti Cheetah","alias":"グロッティ チーター '95","speed":6.6,"accel":5.9,"road":6.5,"dirt":4.4,"registration":32750,"location":{"ja":"オーシャンビーチ周辺の交通","en":"Traffic around Ocean Beach"}}
 ]
