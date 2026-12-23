@@ -95,7 +95,7 @@ Mariana CountyのBalsero、アンテナが立つジャンクヤードが目印�
 
 - 優先度が高いのはHyde島（重スナイパー）とBalsero（SMG＋ロケラン）です
 - 専用武器は拾えば両主人公で共有され、ロッカーからいつでも取り出せます
-- 武器全体の強さ比べは[武器ランキング](/ja/howto/best-weapons-ranking/)、能力アップ系は[隠しクエストまとめ](/ja/howto/permanent-stat-boosts-guide/)で解説しています
+- 武器全体の強さ比べは[武器ランキング](/ja/system/best-weapons-ranking/)、能力アップ系は[隠しクエストまとめ](/ja/howto/permanent-stat-boosts-guide/)で解説しています
 
 > [!TIP]
 > この記事の内容は複数の攻略情報で一致している報告ベースの目安です。公式発表された仕様ではありません。金額など報告が分かれる点は、その旨を書いています。

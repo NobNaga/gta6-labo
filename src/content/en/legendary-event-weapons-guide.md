@@ -95,7 +95,7 @@ Fine as a detour, but not a weapon run.
 
 - Highest value first: Hyde Island (heavy sniper) and Balsero (SMG plus rocket launcher)
 - Unique weapons are shared once collected and can be re-taken from any locker
-- For overall weapon strength see the [weapons ranking](/en/howto/best-weapons-ranking/); for stat boosts see the [hidden quest roundup](/en/howto/permanent-stat-boosts-guide/)
+- For overall weapon strength see the [weapons ranking](/en/system/best-weapons-ranking/); for stat boosts see the [hidden quest roundup](/en/howto/permanent-stat-boosts-guide/)
 
 > [!TIP]
 > Everything here is a report-based summary where multiple guides agree; none of it is an official specification. Where reports conflict, such as cash amounts, that is noted in the text.

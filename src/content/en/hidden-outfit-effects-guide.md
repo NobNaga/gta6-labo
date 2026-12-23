@@ -72,7 +72,7 @@ Change clothes while out of sight and the outfit icon clears. Your car trunk hol
 
 What counts is changing your top and bottoms; shoes alone do not count. Swapping a jacket for body armor, or taking the armor off, is also reported to count as a change.
 
-A change alone does not remove your stars. The full system is covered in [Wanted levels and heat](/en/howto/wanted-heat-system/).
+A change alone does not remove your stars. The full system is covered in [Wanted levels and heat](/en/system/wanted-heat-system/).
 
 ## Summary
 
