@@ -1,0 +1,61 @@
+---
+title: "ATM Robbery Guide | Getting a Winch, Ripping ATMs Out and Selling the Bills"
+description: "ATM robbery means pulling an outdoor ATM out of the wall with a winched vehicle. This guide covers the three ways to get a towing vehicle (tow truck, your own winched pickup, Yasmani's Rancher), the sticky bomb and Dye Pack Jammer prep, the rip-out and cash case steps, and selling the marked bills to a fence."
+pubDate: 2026-12-25T07:05:00+09:00
+image: /assets/thumb-atm-robbery-guide.webp
+category: howto
+related: [money-ranking, bank-vault-robbery, robbery-escape-tips, tower-crane-money-method]
+sources: []
+draft: false
+---
+
+ATM robbery means ripping an outdoor ATM out of the wall with a winch-equipped vehicle. There are three ways to get the vehicle, and the tow truck is the quickest.
+
+## You need a winch: three ways to get one
+
+- A tow truck is free and works from Chapter 1
+- Fitting a winch to your own pickup opens up in Chapter 2
+- Yasmani's truck can be borrowed in Chapter 3
+
+::table[normal]
+
+| Vehicle | How to get it | Available |
+|---|---|---|
+| Tow truck | Police impound lots (Key Lento, Port Gellhorn and others) | Chapter 1 |
+| Winched pickup | Register a pickup or 4x4, then fit Bodywork → Towing → Winch at a mod shop (about $1,600) | Chapter 2 |
+| Yasmani's '86 Rancher | Parked behind Yasmani's shop in Little Cuba | Chapter 3 |
+
+A stolen vehicle cannot be modified at a mod shop. Register it first so it becomes yours.
+
+> [!WARNING]
+> A tow hitch (ball hitch) is not a winch. Reports say a hitch alone will not pull an ATM out. Buy the Winch under Towing.
+
+## Prep: a sticky bomb and the jammer
+
+- A sticky bomb opens the machine in seconds
+- Without the Dye Pack Jammer, the bills can be ruined
+- Towable ATMs turn green on the map
+
+Sticky bombs are sold at Ammu-Nation ($185) and are the fastest way to open an ATM. Without one, you can keep dragging the machine until it bursts. Bring a pistol to open the cash cases.
+
+The Dye Pack Jammer comes from the Chapter 3 mission Credit Check. Without it, a dye pack can burst and ruin the bills you collected, leaving them worthless. For repeated runs, wait until you have it.
+
+Only outdoor, wall-mounted ATMs can be towed (one count puts 127 of 227 machines as towable). While you sit in a winch vehicle, towable ATMs show a green icon on the map. You can also filter the pause map under Robberies → Targets → Towable ATMs.
+
+## From rip-out to cash, step by step
+
+1. Pick an ATM with open road in front of it, so you have room to drag it and a clean escape route
+2. Reverse the rear of the vehicle up to the ATM. A winch hooks on by itself and an "Unhook" prompt appears at the bottom right. In a tow truck, lower the hook with the left stick first
+3. Floor it with :ps5[R2]. After a few seconds the ATM tears out of the wall. The police are alerted at that exact moment
+4. Drag it somewhere quiet and unhook with :ps5[D-pad Right]. Place a sticky bomb on it, step back and detonate to blow the cases out
+5. Four cash cases drop. Shoot or kick them open and collect the marked bills inside
+
+## Sell the bills to a fence: Yasmani pays most
+
+- Marked bills cannot be spent as they are
+- Fences buy them, and Yasmani in Little Cuba pays the best rate
+- Nobody buys the empty machine itself
+
+Once you have the bills, leave the red search area and lose the police before heading to sell. If your vehicle is known, a respray at a Pay 'n' Spray helps.
+
+The empty ATM casing stays where it fell. There is no drop-off point for it, so take the bills and leave the machine behind.
