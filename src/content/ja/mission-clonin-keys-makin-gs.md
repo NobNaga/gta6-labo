@@ -1,6 +1,6 @@
 ---
-title: "「Clonin' Keys, Makin' Gs」攻略｜Zorrussoの盗み方と無傷ボーナス"
-description: "チャプター3「Clonin' Keys, Makin' Gs」（Steal the Zorrusso for Randy）の攻略です。キークローナーの導入と使い方、高度トラッカーをかいくぐる運転、無傷ボーナス$10,000の条件とWish Listの解放をまとめます。"
+title: "「キーの複製いい人生」攻略｜Zorrussoの盗み方と無傷ボーナス"
+description: "チャプター3「キーの複製いい人生」（Steal the Zorrusso for Randy）の攻略です。キークローナーの導入と使い方、高度トラッカーをかいくぐる運転、無傷ボーナス$10,000の条件とWish Listの解放をまとめます。"
 pubDate: 2026-12-22T02:30:00+09:00
 image: /assets/thumb-mission-clonin-keys-makin-gs.webp
 category: missions
@@ -9,12 +9,12 @@ sources: []
 draft: false
 ---
 
-「Clonin' Keys, Makin' Gs」では、スマホ用ツール「キークローナー」を受け取り、高級車Zorrussoを盗みます。報酬$21,250に加え、無傷で届けると$10,000のボーナスが付きます。
+「キーの複製いい人生」では、スマホ用ツール「キークローナー」を受け取り、高級車Zorrussoを盗みます。報酬$21,250に加え、無傷で届けると$10,000のボーナスが付きます。
 
 ## 開始条件はランディからの電話です
 
-- 前提は「Crosstown Traffic」の完了です
-- 「Dealer's Choice」「Meet the Heders」「Car Service」も済ませておきます
+- 前提は「クロスタウントラフィック」の完了です
+- 「ディーラーの選択」「ミートザヘダー夫妻」「カーサービス」も済ませておきます
 - 目的地は、オーシャンビーチのHathaway Apartmentsです
 
 ランディからの電話が来ると、マーカーが現れます。ジェイソンとルシアの、どちらでも進められる仕事です。

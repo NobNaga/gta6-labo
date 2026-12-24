@@ -1,6 +1,6 @@
 ---
-title: "「Credit Check」攻略｜Fleeca3行の回り方とDye Pack Jammer"
-description: "チャプター3「Credit Check」の攻略です。ラウルの一味との顔合わせ、マスクとDye Pack Jammerの受け取り、Fleeca銀行3行の回り方と、小型銀行強盗が解放される流れをまとめます。"
+title: "「信用調査」攻略｜Fleeca3行の回り方とDye Pack Jammer"
+description: "チャプター3「信用調査」の攻略です。ラウルの一味との顔合わせ、マスクとDye Pack Jammerの受け取り、Fleeca銀行3行の回り方と、小型銀行強盗が解放される流れをまとめます。"
 pubDate: 2026-12-22T02:28:00+09:00
 image: /assets/thumb-mission-credit-check.webp
 category: missions
@@ -9,11 +9,11 @@ sources: []
 draft: false
 ---
 
-「Credit Check」は、ラウルの一味とFleeca銀行を3行続けて襲うミッションです。報酬に加えて、Dye Pack Jammerと小型銀行強盗が解放される節目の仕事です。
+「信用調査」は、ラウルの一味とFleeca銀行を3行続けて襲うミッションです。報酬に加えて、Dye Pack Jammerと小型銀行強盗が解放される節目の仕事です。
 
 ## 開始は2人そろってインターホンから
 
-- 前提は「Crosstown Traffic」の完了です
+- 前提は「クロスタウントラフィック」の完了です
 - ラウルから連絡が来たら、ストックヤードのVice Vinyl近くの拠点へ向かいます
 - ジェイソンとルシアの2人そろって行く必要があります
 
@@ -73,4 +73,4 @@ draft: false
 
 ジャマーがないと、マーキング紙幣は染料で使い物にならなくなります。以後の銀行仕事では、常備前提の道具です。
 
-前後の流れは[チャプター3 ミッション一覧](/ja/missions/mission-chapter3-list/)で確認できます。本番の銀行強盗は[「The Cartel Heist」攻略](/ja/missions/mission-cartel-heist/)にまとめています。
+前後の流れは[チャプター3 ミッション一覧](/ja/missions/mission-chapter3-list/)で確認できます。本番の銀行強盗は[「カルテル強盗」攻略](/ja/missions/mission-cartel-heist/)にまとめています。

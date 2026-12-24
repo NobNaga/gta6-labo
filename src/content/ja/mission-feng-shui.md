@@ -1,6 +1,6 @@
 ---
-title: "「Feng Shui」攻略｜家具の動かし方とJoySystemのゲーム2本"
-description: "チャプター1「Feng Shui」の攻略です。自宅でカルと家具4点を運ぶ操作、コーヒーテーブルの選択肢、Tenebrae LuxとStreet Trash IIIの進め方、翌朝の電話とJoySystemの解放をまとめます。"
+title: "「風水」攻略｜家具の動かし方とJoySystemのゲーム2本"
+description: "チャプター1「風水」の攻略です。自宅でカルと家具4点を運ぶ操作、コーヒーテーブルの選択肢、Tenebrae LuxとStreet Trash IIIの進め方、翌朝の電話とJoySystemの解放をまとめます。"
 pubDate: 2026-12-24T16:06:00+09:00
 image: /assets/thumb-mission-feng-shui.webp
 category: missions
@@ -9,11 +9,11 @@ sources: []
 draft: false
 ---
 
-「Feng Shui」は、ルシアの帰りを前に自宅を整える、静かなミッションです。現金の報酬はありませんが、ゲーム機のJoySystemが自宅に残ります。
+「風水」は、ルシアの帰りを前に自宅を整える、静かなミッションです。現金の報酬はありませんが、ゲーム機のJoySystemが自宅に残ります。
 
 ## 開始は自宅でカルと合流します
 
-- 「Island Dreams」の後、カルから連絡が入ります
+- 「アイランド・ドリームズ」の後、カルから連絡が入ります
 - キー・レントの自宅に「Meet Cal」のマーカーが出ます
 - 家に入ると始まり、カルはテレビにJoySystemをつないでいます
 
@@ -56,13 +56,13 @@ draft: false
 
 勝敗を競う場面ではありません。操作を確かめるくらいの気持ちで遊んでください。
 
-## 翌朝の電話で「Coming Home」へ続きます
+## 翌朝の電話で「帰宅」へ続きます
 
 - 2本目を遊んでいると電話が鳴り、夜が明けます
 - 翌朝、ハムレット矯正施設から着信があります
 - ここから、出所したルシアを迎えに行く流れに入ります
 
-迎えの当日にしかできない用事は、ミッションが始まると受けられなくなります。続きは[「Coming Home」攻略](/ja/missions/mission-coming-home/)にまとめています。
+迎えの当日にしかできない用事は、ミッションが始まると受けられなくなります。続きは[「帰宅」攻略](/ja/missions/mission-coming-home/)にまとめています。
 
 ## 報酬はJoySystemが残ることです
 

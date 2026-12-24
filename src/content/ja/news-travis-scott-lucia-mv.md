@@ -19,7 +19,7 @@ MVは5分22秒の短編フィルム形式で、監督はGabriel Moses、撮影�
 
 ## 曲は公式アルバムの収録曲
 
-「Burn This Shit Down」は、公式サウンドトラック『Grand Theft Auto VI: The Album』Deluxe Editionの収録曲である。ゲーム内では第1章のミッション「Home Sweet Home」で流れる。
+「Burn This Shit Down」は、公式サウンドトラック『Grand Theft Auto VI: The Album』Deluxe Editionの収録曲である。ゲーム内では第1章のミッション「愛しの我が家」で流れる。
 
 ペレスのルシア役は、発売前日のThe Game Awards 2026で演技部門にノミネートされたことで初めて公式に明かされ、同部門を受賞した。それまで1年以上、配役は噂の域を出なかった。
 

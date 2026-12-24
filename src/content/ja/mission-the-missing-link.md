@@ -1,6 +1,6 @@
 ---
-title: "「The Missing Link」攻略｜モンティの聞き出しと1922の回収"
-description: "チャプター3の強盗準備ミッション「The Missing Link」の攻略です。写真室での撮影、モンティとの殴り合い、取り逃し注意のユニーク拳銃、ショベルカーでの聞き出しまでをまとめます。"
+title: "「欠けたリンク」攻略｜モンティの聞き出しと1922の回収"
+description: "チャプター3の強盗準備ミッション「欠けたリンク」の攻略です。写真室での撮影、モンティとの殴り合い、取り逃し注意のユニーク拳銃、ショベルカーでの聞き出しまでをまとめます。"
 pubDate: 2026-12-24T16:05:00+09:00
 image: /assets/thumb-mission-the-missing-link.webp
 category: missions
@@ -9,11 +9,11 @@ sources: []
 draft: false
 ---
 
-「The Missing Link」は、カルテルの幹部モンティを捕らえて銀行の貸金庫を聞き出す、チャプター3の強盗準備ミッションです。ルシア1人で始まり、後半はジェイソンに替わります。
+「欠けたリンク」は、カルテルの幹部モンティを捕らえて銀行の貸金庫を聞き出す、チャプター3の強盗準備ミッションです。ルシア1人で始まり、後半はジェイソンに替わります。
 
 ## 発生条件と進み方
 
-- 「Company Property」を終えた後、ルシアで始めます
+- 「とある会社の所有物」を終えた後、ルシアで始めます
 - ワトソン・ベイの「Sloppy Molly's」でアンドレアと合流します
 - モンティはカルテル「La Polilla Negra」の幹部です
 
@@ -84,4 +84,4 @@ draft: false
 - 聞き出した貸金庫198と289が、本番の強盗で開けられる対象に加わります
 - 拾った場合のみ、ユニーク拳銃「Monty's 1922」が残ります
 
-準備の全体像と本番の進め方は[「The Cartel Heist」攻略](/ja/missions/mission-cartel-heist/)に、前後の流れは[チャプター3 ミッション一覧](/ja/missions/mission-chapter3-list/)にまとめています。
+準備の全体像と本番の進め方は[「カルテル強盗」攻略](/ja/missions/mission-cartel-heist/)に、前後の流れは[チャプター3 ミッション一覧](/ja/missions/mission-chapter3-list/)にまとめています。

@@ -42,18 +42,18 @@ GTA6のトロフィーは全55個で、内訳はプラチナ1個、ゴールド2
 
 | トロフィー | グレード | 条件 |
 | --- | --- | --- |
-| Just Like Paradise | ブロンズ | Gone Fishingを完了する |
+| Just Like Paradise | ブロンズ | ちょっとした釣りを完了する |
 | Paradise Lost | ブロンズ | チャプター1を完了する |
 | T**s Ass Drug Money | ブロンズ | チャプター2を完了する |
 | Vice City, Baby! | ブロンズ | チャプター3を完了する |
 | Top Of The World, Ma | ブロンズ | チャプター4を完了する |
 | You Gotta Know When to Get Off | ゴールド | 最終ミッションを完了する |
-| Trust | ブロンズ | Breakfast Runを完了する |
-| Break the Bank | ブロンズ | The Cartel Heistを完了する |
-| Family Matters | ブロンズ | Child's Playを完了する |
-| DWNFALL | ブロンズ | Headlinersを完了する |
-| Hi-Jacked | ブロンズ | VCIA Takedownを完了する |
-| Snow Storm | ブロンズ | Operation Savage Gloryを完了する |
+| Trust | ブロンズ | 朝飯前を完了する |
+| Break the Bank | ブロンズ | カルテル強盗を完了する |
+| Family Matters | ブロンズ | 子どもの遊びを完了する |
+| DWNFALL | ブロンズ | ヘッドライナーを完了する |
+| Hi-Jacked | ブロンズ | バイスシティ国際空港テイクダウンを完了する |
+| Snow Storm | ブロンズ | サベージグローリー作戦を完了する |
 
 ## アクティビティと収集のトロフィー
 

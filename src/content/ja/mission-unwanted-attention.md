@@ -1,6 +1,6 @@
 ---
-title: "「Unwanted Attention」攻略｜Phoenixの回収と変装の手順"
-description: "第1章ミッション「Unwanted Attention（Go See Cal）」の詰まりポイントを答え先出しで解説します。レッカー車からPhoenixを外す操作、警察の振り切り方、報酬の警察無線スキャナーと150ドルまでまとめます。"
+title: "「余計な注目」攻略｜Phoenixの回収と変装の手順"
+description: "第1章ミッション「余計な注目」の詰まりポイントを答え先出しで解説します。レッカー車からPhoenixを外す操作、警察の振り切り方、報酬の警察無線スキャナーと150ドルまでまとめます。"
 pubDate: 2026-12-19
 category: missions
 related: [mission-chapter1-list, mission-gone-fishing, wanted-escape]
@@ -16,7 +16,7 @@ draft: false
 
 ## ミッションの基本情報
 
-- 開始条件: 「Gone Fishing」クリア後、キーレント北のビーチにいるカルに話しかける
+- 開始条件: 「ちょっとした釣り」クリア後、キーレント北のビーチにいるカルに話しかける
 - 操作キャラ: ジェイソン
 - 目的地: ハムレットの警察の押収車両置き場
 - 報酬: 警察無線スキャナーアプリ、150ドル（ガレージの奥の部屋で受け取る）

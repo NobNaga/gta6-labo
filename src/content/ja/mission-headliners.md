@@ -1,6 +1,6 @@
 ---
-title: "「Headliners」攻略｜VIPテーブルの選び方とK17の回収"
-description: "チャプター4「Headliners」の攻略です。報酬が変わるVIPテーブル3席の選び方、Sexyy Redのために空ける席、DWNPLYとの乱闘、そして取り逃し注意のユニーク拳銃K17の拾い方をまとめます。"
+title: "「ヘッドライナー」攻略｜VIPテーブルの選び方とK17の回収"
+description: "チャプター4「ヘッドライナー」の攻略です。報酬が変わるVIPテーブル3席の選び方、Sexyy Redのために空ける席、DWNPLYとの乱闘、そして取り逃し注意のユニーク拳銃K17の拾い方をまとめます。"
 pubDate: 2026-12-24T16:12:00+09:00
 image: /assets/thumb-mission-headliners.webp
 category: missions
@@ -9,11 +9,11 @@ sources: []
 draft: false
 ---
 
-「Headliners」は、クラブVYBで開かれるReal Dimezのデビューイベントを仕切る、チャプター4のミッションです。VIPテーブルの3席を誰に渡すかで報酬が変わり、最後の選択ではユニーク拳銃が取り逃しになります。
+「ヘッドライナー」は、クラブVYBで開かれるReal Dimezのデビューイベントを仕切る、チャプター4のミッションです。VIPテーブルの3席を誰に渡すかで報酬が変わり、最後の選択ではユニーク拳銃が取り逃しになります。
 
 ## 発生条件と進み方
 
-- 「VCIA Takedown」より前にある第4章のメインミッションを、全て終えると解放されます
+- 「バイスシティ国際空港テイクダウン」より前にある第4章のメインミッションを、全て終えると解放されます
 - バイス・ビーチのクラブVYBの入口付近で、ドレクァンと合流します
 - ジェイソンとルシアを切り替えながら進みます
 
@@ -112,4 +112,4 @@ draft: false
 | 近接武器 | メリケンサック（ブッシュから奪う） |
 | ユニーク拳銃 | DWNPLY's K17（残るを選んだ場合のみ） |
 
-次は本番の[「VCIA Takedown」攻略](/ja/missions/mission-vcia-takedown/)へ進みます。前後の流れは[チャプター4 ミッション一覧](/ja/missions/mission-chapter4-list/)にまとめています。
+次は本番の[「バイスシティ国際空港テイクダウン」攻略](/ja/missions/mission-vcia-takedown/)へ進みます。前後の流れは[チャプター4 ミッション一覧](/ja/missions/mission-chapter4-list/)にまとめています。

@@ -22,10 +22,10 @@ draft: false
 | --- | --- |
 | 総数 | ベースモデル277種 |
 | 100%に必要 | 200種 |
-| 使うアプリ | WAiNK（第1章「Unwanted Attention」で解放） |
+| 使うアプリ | WAiNK（第1章「余計な注目」で解放） |
 | 進捗の確認 | 進行状況→車両（区分ごとに表示） |
 
-WAiNKは第1章の[「Unwanted Attention」](/ja/missions/mission-unwanted-attention/)で使えるようになります。名所のスキャンとは別の記録で、詳しくは[WAiNKスキャンの進め方](/ja/collectibles/waink-scans-guide/)を見てください。
+WAiNKは第1章の[「余計な注目」](/ja/missions/mission-unwanted-attention/)で使えるようになります。名所のスキャンとは別の記録で、詳しくは[WAiNKスキャンの進め方](/ja/collectibles/waink-scans-guide/)を見てください。
 
 スキャン結果では、その車のロックやアラーム、トラッカーの有無も分かります。盗む前に確かめる習慣を付けると、実用面でも役立ちます。
 
