@@ -35,6 +35,14 @@ The story mission Buck Me in Chapter 1 opens your bank account, and with it the 
 
 The skip is $100 flat at any distance, so long trips are where it pays off. Skipping also advances the in-game clock by the length of the drive, so mind the arrival time if your destination closes at night.
 
+## The Chapter 4 hotel service is free
+
+At The Y Hotel, your Chapter 4 safehouse, a tablet inside the room lets you order the hotel's car service. There is no need to take the elevator down to the lobby.
+
+- "Call My Vehicle" puts you straight into your own car outside the hotel
+- "Call Car Service" sends a luxury car to take you to your destination, and skipping the ride is free as well
+- It only works from the hotel room. You cannot summon it from out in the world
+
 ## When it does not work
 
 - If no car shows up, check where you are standing. Rides cannot reach spots cars cannot get to, such as small islands in the Keys or deep swamp.
