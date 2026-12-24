@@ -9,11 +9,15 @@ sources: []
 draft: false
 ---
 
-Here is the short answer: GTA6 has 61 cheats, and **none of them works until you finish the main story**. After the credits, a Cheats list appears in the Progress menu, and each cheat also has its own unlock requirement. Every code is a D-pad direction sequence, so the codes are the same on PS5 and Xbox Series X|S. The phone-number and button codes from GTA5 do not work in GTA6.
+GTA6 has 61 cheats, and **none of them works until you finish the main story**. After the credits, a Cheats list appears in the Progress menu, and each cheat also has its own unlock requirement.
+
+Every code is a D-pad direction sequence, so the codes are the same on PS5 and Xbox Series X|S. The phone-number and button codes from GTA5 do not work in GTA6.
 
 ## How to enter a cheat
 
 Only the opening input differs by platform. The codes themselves are shared.
+
+::table[controls]
 
 | Operation | PS5 | Xbox |
 | --- | --- | --- |
@@ -39,6 +43,10 @@ Follow these steps:
 
 ## Player cheats (10)
 
+These cheats affect the player character.
+
+::table[codes]
+
 | Cheat | Code (D-pad) | Unlock requirement |
 | --- | --- | --- |
 | $250,000 | ↑ → ↓ ← ↑ ← ↓ → | Finish the story |
@@ -53,6 +61,10 @@ Follow these steps:
 | Unlimited Nitrous | → ↓ ↓ → ↓ → → ← | Complete 50 stunt jumps |
 
 ## Combat cheats (11)
+
+These cheats affect weapons and combat.
+
+::table[codes]
 
 | Cheat | Code (D-pad) | Unlock requirement |
 | --- | --- | --- |
@@ -71,6 +83,8 @@ Follow these steps:
 ## Vehicle spawn cheats (21)
 
 Every vehicle code starts with ← ↑ → ↓ ←, and the last three inputs pick the vehicle.
+
+::table[codes]
 
 | Cheat | Code (D-pad) | Unlock requirement |
 | --- | --- | --- |
@@ -100,6 +114,10 @@ Some lists print the same code for the tank as for the Lapwing Mallard, which ca
 
 ## Time and weather cheats (3)
 
+These cheats change the time and weather.
+
+::table[codes]
+
 | Cheat | Code (D-pad) | Unlock requirement |
 | --- | --- | --- |
 | Move Time Forward | ↓ → ↑ ↓ → ↑ ↑ | Find 10 collectible watches |
@@ -109,6 +127,8 @@ Some lists print the same code for the tank as for the Lapwing Mallard, which ca
 ## Screen filter cheats (16)
 
 Every filter starts with ↓ ↓ ↑ → → ↑ ← ←, and the last two inputs pick the filter. These only change how the game looks.
+
+::table[codes]
 
 | Cheat | Code (D-pad) | Unlock requirement |
 | --- | --- | --- |

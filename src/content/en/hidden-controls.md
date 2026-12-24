@@ -9,9 +9,15 @@ sources: []
 draft: false
 ---
 
-The short version: the two biggest wastes in GTA6 are **abandoning a flipped car** and **driving every long trip yourself**. Both have dedicated controls. This page collects the "hidden" inputs the tutorials never explain, split into vehicle, on-foot and partner, and shooting and stealth tables. All inputs use the default control scheme.
+The two biggest wastes in GTA6 are **abandoning a flipped car** and **driving every long trip yourself**. Both have dedicated controls.
+
+This page collects the "hidden" inputs the tutorials never explain, split into vehicle, on-foot and partner, and shooting and stealth tables. All inputs use the default control scheme.
 
 ## Hidden vehicle controls
+
+Vehicle controls run from flipping a car to auto-drive, nine in total.
+
+::table[controls]
 
 | Action | PS5 | Xbox |
 | --- | --- | --- |
@@ -31,7 +37,9 @@ The short version: the two biggest wastes in GTA6 are **abandoning a flipped car
 2. Click L3 (LS on Xbox) to brace against it.
 3. Hold Square (X on Xbox) to heave it back onto its wheels.
 
-Very heavy vehicles and steep slopes can make this fail, and low stamina is also reported to block it. If the spot looks hopeless, take another car instead. The same hold-Square input pushes a car that ran out of fuel, or a beached boat or jet ski, back into position.
+Very heavy vehicles and steep slopes can make this fail, and low stamina is also reported to block it. If the spot looks hopeless, take another car instead.
+
+The same hold-Square input pushes a car that ran out of fuel, or a beached boat or jet ski, back into position.
 
 ### How to use auto-drive (cinematic mode)
 
@@ -40,13 +48,19 @@ Very heavy vehicles and steep slopes can make this fail, and low stamina is also
 3. Drive a little, and when the auto-drive prompt appears, hold Circle (B on Xbox) to start it.
 4. Adjust speed with L2 / R2 (LT / RT). Hold Circle again to take back control.
 
-If the Auto Drive gameplay setting is on Restricted, it only works in safe situations. Switch it to Unrestricted to use it anywhere. It is not fast travel, so the trip still takes real time.
+If the Auto Drive gameplay setting is on Restricted, it only works in safe situations. Switch it to Unrestricted to use it anywhere.
+
+It is not fast travel, so the trip still takes real time.
 
 ### Leave the engine running
 
 Double-tap Triangle (Y on Xbox) to get out while the engine keeps running. It makes getaways right after a robbery faster. It is easy to trigger by accident, so press once when you want a normal, quiet exit.
 
 ## Hidden on-foot, phone and partner controls
+
+On-foot controls run from sitting down to handing the driving to your partner, five in total.
+
+::table[controls]
 
 | Action | PS5 | Xbox |
 | --- | --- | --- |
@@ -56,9 +70,15 @@ Double-tap Triangle (Y on Xbox) to get out while the engine keeps running. It ma
 | Let your partner drive | Near a car, hold D-pad Right + Cross | Near a car, hold D-pad Right + A |
 | Switch character | Hold D-pad Right + R1 | Hold D-pad Right + RB |
 
-Sitting and leaning are done by standing still and holding Circle. The WAiNK shortcut skips opening the phone and picking the app, which speeds up car hunting. If your partner drives, you are free to shoot from the passenger seat.
+Sitting and leaning are done by standing still and holding Circle. They are handy for taking in the view, or for posing before photo mode.
+
+The WAiNK shortcut skips opening the phone and picking the app, which speeds up car hunting. If your partner drives, you are free to shoot from the passenger seat.
 
 ## Hidden shooting and stealth controls
+
+Shooting and stealth controls run from weapon swaps to whistling, four in total.
+
+::table[controls]
 
 | Action | PS5 | Xbox |
 | --- | --- | --- |

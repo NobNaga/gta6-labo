@@ -10,19 +10,22 @@ sources: []
 draft: false
 ---
 
-Here is the short answer: GTA6 has 55 trophies, made up of 1 Platinum, 2 Gold, 6 Silver and 46 Bronze. Every one is earned in single player, with no online, DLC or difficulty trophies. On Xbox Series X|S the same 55 appear as achievements worth 1,000 Gamerscore in total, with the Platinum replaced by a 0G achievement. This guide lists all 55 names, grades and requirements, and flags the one trophy to watch first.
+GTA6 has 55 trophies, made up of 1 Platinum, 2 Gold, 6 Silver and 46 Bronze. Every one is earned in single player, with no online, DLC or difficulty trophies.
 
-## The missable warning
+On Xbox Series X|S the same 55 appear as achievements worth 1,000 Gamerscore in total, with the Platinum replaced by a 0G achievement. This guide lists all 55 names, grades and requirements, and flags the one trophy to watch first.
 
-- **Positive Mental Attitude is the only trophy reported as potentially missable.** On the morning after an early Chapter 1 mission, Lucia invites Jason to meditate on the balcony of his house, and reports say that spot disappears if you pass it by. This is not fully confirmed, but accepting the invitation on the spot is the safe play.
+## Only one trophy may be missable
+
+- **Positive Mental Attitude is the only trophy reported as potentially missable.** On the morning after an early Chapter 1 mission, Lucia invites Jason to meditate on the balcony of his house, and reports say that spot disappears if you pass it by.
+- This is not fully confirmed, but accepting the invitation on the spot is the safe play.
 - **The 12 story trophies cannot be missed.** They unlock automatically as you finish missions. There is no mission replay, but no trophy depends on how you finish a mission.
 - **Character quest trophies stay available after the story.** Some characters disappear for a while and return later, so there is no need to rush them.
 - **Cheats disable trophies for that session.** Keep trophy hunting and cheat use on separate saves.
 - The Platinum is estimated at roughly 200 hours, with A Long Road (100% completion) as the long pole. One playthrough is enough for everything.
 
-The tables below include the 28 hidden trophies, whose names reference story missions. Skip the story table if you want to avoid spoilers.
-
 ## Platinum and 100% completion
+
+::table[normal]
 
 | Trophy | Grade | Requirement |
 | --- | --- | --- |
@@ -34,6 +37,8 @@ Every requirement for 100% is listed in the [100% completion guide](/en/basics/c
 ## Story trophies (12)
 
 All 12 are hidden and unlock automatically as you complete the missions.
+
+::table[normal]
 
 | Trophy | Grade | Requirement |
 | --- | --- | --- |
@@ -52,6 +57,8 @@ All 12 are hidden and unlock automatically as you complete the missions.
 
 ## Activity and collectible trophies
 
+::table[normal]
+
 | Trophy | Grade | Requirement |
 | --- | --- | --- |
 | Cunning Stunts | Silver | Complete 250 stunts |
@@ -69,6 +76,8 @@ All 12 are hidden and unlock automatically as you complete the missions.
 
 ## Character quest and stranger trophies
 
+::table[normal]
+
 | Trophy | Grade | Requirement |
 | --- | --- | --- |
 | Road to Rehabilitation | Bronze | Complete the final mission for Andy (hidden) |
@@ -80,6 +89,8 @@ All 12 are hidden and unlock automatically as you complete the missions.
 | Fair Game | Bronze | Hunt a unique animal for Bret (hidden) |
 
 ## Crime and money trophies
+
+::table[normal]
 
 | Trophy | Grade | Requirement |
 | --- | --- | --- |
@@ -99,6 +110,8 @@ All 12 are hidden and unlock automatically as you complete the missions.
 
 Some of these only have their official description as a hint. Where a concrete method is not confirmed, the requirement says so.
 
+::table[normal]
+
 | Trophy | Grade | Requirement |
 | --- | --- | --- |
 | Catch Me If You Can | Bronze | Make an unscheduled departure at VCIA (hidden) |
@@ -112,3 +125,5 @@ Some of these only have their official description as a hint. Where a concrete m
 | Bad Luck, I Guess | Bronze | A hidden feat (hidden; description only) |
 | The Truth Is Out There | Bronze | A hidden feat (hidden; description only) |
 | Ten Pin | Bronze | Bowl pedestrians over with a melee drive-by (hidden) |
+
+Note: the tables above include the 28 hidden trophies, whose names reference story missions. Skip the story table if you want to avoid spoilers.

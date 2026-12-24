@@ -8,7 +8,11 @@ sources: []
 draft: false
 ---
 
-Here is the short answer. This mission has three sticking points. **First, the Phoenix is hooked to a tow truck, so get into the tow truck and unhook it before driving the car. Second, the police always spot you at the gate, so stay calm and leave the search area. Third, finish by changing your headwear, glasses and outfit to reset police recognition.** The reward is the police radio scanner app and $150.
+This mission has three sticking points: unhooking the Phoenix, the guaranteed police spot at the gate, and the recognition reset at the end. The reward is the police radio scanner app and $150.
+
+- The Phoenix is hooked to a tow truck, so get into the tow truck and unhook it before driving the car.
+- The police always spot you at the gate, so stay calm and leave the search area.
+- Finish by changing your headwear, glasses and outfit to reset police recognition.
 
 ## Mission basics
 
@@ -18,6 +22,10 @@ Here is the short answer. This mission has three sticking points. **First, the P
 - Reward: police radio scanner app, plus $150 collected in the garage's back room
 
 ## Controls used in this mission
+
+Five inputs matter in this mission.
+
+::table[controls]
 
 | Action | PS5 | Xbox |
 | --- | --- | --- |

@@ -11,9 +11,13 @@ sources:
 draft: false
 ---
 
-Here is the short version. Jason and Lucia **do not have unique special abilities**. Focus, the slow-motion mode with weak-point highlights, is shared by both and starts the same way: **click L3 + R3 together (LS + RS on Xbox)**. What differs is **melee style, signature moves, separately trained stats, and exclusive activities**.
+Jason and Lucia **do not have unique special abilities**. Focus, the slow-motion mode with weak-point highlights, is shared by both and starts the same way: **click L3 + R3 together (LS + RS on Xbox)**.
+
+What differs is **melee style, signature moves, separately trained stats, and exclusive activities**.
 
 ## Side-by-side
+
+::table[compare]
 
 | Area | Jason | Lucia |
 | --- | --- | --- |
@@ -22,7 +26,7 @@ Here is the short version. Jason and Lucia **do not have unique special abilitie
 | Signature move examples | German suplex, front slam | Jumping triangle choke, leg sweep |
 | Stats | Train Strength, Cardio and Focus separately | Train Strength, Cardio and Focus separately |
 | Exclusive activities | Bret's hunting jobs are reportedly Jason only | Lucia has her own missions and activities |
-| Money | His own pocket cash and account | Her own pocket cash and account; Family Savings is the shared pot |
+| Money | His own pocket cash and account | Her own cash and account; Family Savings is shared |
 
 Full inputs for the signature moves are in the melee combat guide. This article is about drawing the line between shared and different.
 
@@ -33,6 +37,10 @@ Full inputs for the signature moves are in the melee combat guide. This article 
 - Switching uses the partner menu: hold D-pad Right and press R1 (RB on Xbox). Free switching reportedly unlocks after the Chapter 2 mission Coffee Break.
 
 ## How to use the differences
+
+- Melee: pick the style that fits
+- Stats: train both characters
+- Activities: check who you are controlling
 
 ### Pick a melee style that fits
 

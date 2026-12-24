@@ -8,24 +8,28 @@ sources: []
 draft: false
 ---
 
-Here is the short answer. A stash bag is the duffel that fills up with loot (jewelry, narcotics, marked bills and similar goods) during a robbery, and **it is worth nothing until a fence buys it**. The routine is: loot, lose the police, store the bag in a trunk, then sell it to the fence that pays best. Bags are reported to be lost if you are wasted or busted while carrying them, so do not keep carrying a full bag longer than you need to.
+A stash bag is the duffel that fills up with loot (jewelry, narcotics, marked bills and similar goods) during a robbery, and **it is worth nothing until a fence buys it**.
 
-## Basic stash bag controls
+The routine is: loot, lose the police, store the bag in a trunk, then sell it to the fence that pays best. Bags are reported to be lost if you are wasted or busted while carrying them, so do not keep carrying a full bag longer than you need to.
+
+## Three basic controls
+
+::table[controls]
 
 | Action | PS5 | Xbox |
 | --- | --- | --- |
 | Check a bag's contents and value | Hold L1 (loadout) | Hold LB (loadout) |
 | Pick up a dropped bag | Triangle | Y |
-| Hand a bag to your partner | Hold D-pad Right, then choose hand-over in the partner menu | Hold D-pad Right, then choose hand-over in the partner menu |
+| Hand a bag to your partner | Hold D-pad Right, then hand over in the partner menu | Hold D-pad Right, then hand over in the partner menu |
 
-## Carrying and storage rules
+## Carry two at most, store in a trunk
 
 - Each character is reported to carry **up to two bags**. The second bag takes up a hand and limits which weapons you can use.
 - Once a bag is full, you cannot pick up more loot. Move it to a trunk or sell it before the next job.
 - Bags can be stored in a car trunk. Capacity depends on the vehicle, and large cargo vehicles such as vans are reported to hold the most. Motorcycles cannot hold a bag.
 - When Jason and Lucia are together, you can hand a bag to your partner from the partner menu, which raises how much a single job can carry.
 
-## The best selling routine
+## Sell only after losing the police
 
 1. After a robbery, lose the police first. A bag carried while you are wasted or busted is reported to be lost with its contents.
 2. Once you are clear, store the bag in the trunk of your personal car. It is safer there than on your shoulder if you head to another job.
@@ -34,7 +38,7 @@ Here is the short answer. A stash bag is the duffel that fills up with loot (jew
 
 ::map[Find a fence]{group="fence"}
 
-## Troubleshooting and cautions
+## Watch dye packs and impounded trunks
 
 - **Watch out for dye packs.** Cash taken from banks and loan stores is reported to carry dye packs, and carrying it too far from the building can ruin the bills. Until you have a way to block them, process bill-type loot quickly.
 - **Avoid impounded trunks.** Bags left in the trunk of a car that gets impounded may become unrecoverable. Keep valuable bags in a personal car parked in a garage.

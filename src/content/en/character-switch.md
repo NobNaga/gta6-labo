@@ -8,9 +8,20 @@ sources: []
 draft: false
 ---
 
-The short version: to switch characters, **hold D-pad Right to open the Partner Menu, then press R1 (RB on Xbox)**. GTA 5's character wheel is gone, and commands for your partner live in the same menu. Free switching is not available from the start — it is reported to unlock **in Chapter 2, after the Coffee Break mission**. One warning first: a quick tap of D-pad Right detonates placed explosives, so hold it, never tap it.
+To switch characters, **hold D-pad Right to open the Partner Menu, then press R1 (RB on Xbox)**. GTA 5's character wheel is gone, and commands for your partner live in the same menu.
 
-## Partner Menu controls
+Free switching is not available from the start — it is reported to unlock **in Chapter 2, after the Coffee Break mission**.
+
+> [!WARNING]
+> A quick tap of D-pad Right detonates placed explosives, so hold it, never tap it.
+
+## Every command sits in the Partner Menu
+
+- Switch with hold D-pad Right + R1
+- Triangle summons your partner or splits up, Cross hands over the wheel
+- Keep holding: a tap detonates explosives instead
+
+::table[controls]
 
 | Action | PS5 | Xbox |
 | --- | --- | --- |
@@ -22,13 +33,17 @@ The short version: to switch characters, **hold D-pad Right to open the Partner 
 
 The Triangle command changes with the situation: it reads as splitting up when you are together and meeting up when you are apart, so read the on-screen label before you press it.
 
-## How a switch plays out
+## Switching is instant when you are together
 
-When Jason and Lucia are together, the swap is instant — in a car you simply trade the driver's seat for the passenger seat. When they are far apart, the camera travels across the map before control passes over. Switching works on foot, in cars, on boats and in aircraft.
+When Jason and Lucia are together, the swap is instant — in a car you simply trade the driver's seat for the passenger seat.
 
-## Roaming with your partner
+When they are far apart, the camera travels across the map before control passes over. Switching works on foot, in cars, on boats and in aircraft.
 
-A summoned partner is AI-controlled and may drive over to reach you. Travelling together lets them cover you in a fight, or take the wheel while you shoot from the passenger seat. You can also call them through the Contacts app on your phone.
+## Your partner covers you and can drive
+
+A summoned partner is AI-controlled and may drive over to reach you. Travelling together lets them cover you in a fight, or take the wheel while you shoot from the passenger seat.
+
+You can also call them through the Contacts app on your phone.
 
 ## When it does not work
 

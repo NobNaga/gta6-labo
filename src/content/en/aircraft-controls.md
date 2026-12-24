@@ -8,9 +8,17 @@ sources: []
 draft: false
 ---
 
-The short version: planes and helicopters in GTA 6 **share a single aircraft layout**. **Hold R2 (RT on Xbox) for power and L2 (LT) to cut it, steer with the left stick, and turn the nose with Square and Circle (X and B)**. The landing gear is on **L3 (left stick click)**. The one change from GTA 5 to watch for is that the rudder moved from the bumpers to Square and Circle.
+Planes and helicopters in GTA 6 **share a single aircraft layout**. Hold R2 (RT on Xbox) for power and L2 (LT) to cut it, steer with the left stick, and turn the nose with Square and Circle (X and B).
 
-## Plane controls
+The landing gear is on **L3 (left stick click)**. The one change from GTA 5 to watch for is that the rudder moved from the bumpers to Square and Circle.
+
+## Five inputs fly a plane
+
+- Power is on R2 and L2
+- The left stick handles pitch and roll, Square and Circle turn the nose
+- The landing gear is on L3
+
+::table[controls]
 
 | Action | PS5 | Xbox |
 | --- | --- | --- |
@@ -22,7 +30,13 @@ The short version: planes and helicopters in GTA 6 **share a single aircraft lay
 
 To take off, line the nose up on a runway or any long, clear stretch, hold R2 until you have real speed, then ease the left stick back to lift the nose. Once you are airborne, click L3 to tuck the gear away.
 
-## Helicopter controls
+## A helicopter hovers when you let go
+
+- Climb and descend with R2 and L2
+- Square and Circle turn you on the spot
+- Tilt the left stick to move
+
+::table[controls]
 
 | Action | PS5 | Xbox |
 | --- | --- | --- |
@@ -33,7 +47,7 @@ To take off, line the nose up on a runway or any long, clear stretch, hold R2 un
 
 A helicopter hovers on its own when you let go of the controls. To land, hover directly over your spot and feed in L2 gently so you sink slowly onto it.
 
-## How to land a plane
+## Landing a plane takes four steps
 
 1. Click L3 to lower the landing gear before you approach.
 2. Line up with the runway early and make small corrections with the rudder.

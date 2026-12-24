@@ -9,9 +9,15 @@ sources: []
 draft: false
 ---
 
-Here is the short answer: the number one way players first died in GTA6 was combat against gang members and civilians. Traffic accidents tied for second. We extracted 116 first-death stories, one per person, from two overseas Reddit threads asking how players first died, and tallied the causes. If a player was run over by a truck while fleeing the police, we counted it as a traffic accident.
+The number one way players first died in GTA6 was combat against gang members and civilians. Traffic accidents tied for second.
+
+We tallied 116 first-death stories shared in two overseas Reddit threads asking how players first died.
 
 ## First-death ranking
+
+Ranked by count, the causes look like this:
+
+::table[ranking]
 
 | Rank | Cause of death | Count |
 | --- | --- | --- |
@@ -27,7 +33,9 @@ Here is the short answer: the number one way players first died in GTA6 was comb
 
 ## 1st: Combat (22)
 
-One player got jumped in the gun store parking lot right after buying a gun. Another walked up expecting a fistfight, and the other guy simply pulled a pistol. Early on, with low health and weak gear, a casual brawl easily becomes your first death.
+One player got jumped in the gun store parking lot right after buying a gun. Another walked up expecting a fistfight, and the other guy simply pulled a pistol.
+
+Early on, with low health and weak gear, a casual brawl easily becomes your first death.
 
 ## 2nd (tie): Traffic accidents (18)
 
@@ -59,4 +67,8 @@ A tiger while exploring a hideout. A shark while diving for treasure at sea (4 c
 
 ## A note on this tally
 
-These are self-reported first deaths, so early-game experiences around gun stores, impound lots, and the first seaplane are overrepresented. The most GTA story of all: a player was tased by the police, and the finishing blow came from a passing truck. Police and traffic, the two classics, in a single death.
+We extracted one story per person, counting only posts where the cause of death could be identified. If a player was run over by a truck while fleeing the police, we counted it as a traffic accident.
+
+These are self-reported first deaths, so early-game experiences around gun stores, impound lots, and the first seaplane are overrepresented.
+
+The most GTA story of all: a player was tased by the police, and the finishing blow came from a passing truck. Police and traffic, the two classics, in a single death.

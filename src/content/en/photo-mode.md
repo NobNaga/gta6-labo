@@ -8,9 +8,15 @@ sources: []
 draft: false
 ---
 
-The short version: GTA 6's photo mode is called **Photo Studio**, and you **open it from the pause menu**. There is nothing to unlock — it works from early in the game. Use Photo Studio for composed shots, and the phone camera for quick snaps and selfies.
+GTA 6's photo mode is called **Photo Studio**, and you **open it from the pause menu**. There is nothing to unlock — it works from early in the game.
+
+Use Photo Studio for composed shots, and the phone camera for quick snaps and selfies.
 
 ## Opening Photo Studio
+
+- Opens from the pause menu, with a Square / X shortcut
+- The scene freezes on the paused frame, and there is no rewinding
+- Saved photos go to your console's capture gallery
 
 1. Pause at the moment you want to capture (Options on PS5, Menu on Xbox).
 2. Select Photo Studio in the pause menu. Pressing Square (X on Xbox) in the pause menu is a shortcut.
@@ -18,20 +24,28 @@ The short version: GTA 6's photo mode is called **Photo Studio**, and you **open
 
 The scene freezes on the exact frame you paused, and there is no rewinding, so timing your pause is the skill. Saved photos go to your console's capture gallery.
 
-## What Photo Studio lets you adjust
+## What you can adjust
+
+The controls are split across four tabs.
+
+::table[normal]
 
 | Tab | What it covers |
 | --- | --- |
-| Camera | Field of view, 8 aspect ratios, grid, tilt, depth of field, focus, and hiding your character |
+| Camera | Field of view, 8 aspect ratios, grid, tilt, depth of field, focus, character visibility |
 | Effects | Exposure, contrast, saturation, sharpness, grain, color temperature and more |
 | Lighting | Add up to five light sources, each with its own color and brightness |
-| Overlays | 17 filters, a vignette, and color isolation that keeps one color and grays out the rest |
+| Overlays | 17 filters, vignette, and color isolation (keeps one color, grays out the rest) |
 
 At night or against the light, adding a light source makes your subject stand out. A reliable routine is to pick one filter first, then nudge only the exposure.
 
 ## Phone camera and selfies
 
-The phone becomes available after the prologue.
+- The phone becomes available after the prologue
+- Switch to the selfie camera inside the Camera app
+- Photos are stored in the phone's own Gallery app
+
+::table[controls]
 
 | Action | PS5 | Xbox |
 | --- | --- | --- |
