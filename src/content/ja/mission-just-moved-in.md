@@ -4,7 +4,7 @@ description: "チャプター2「Just Moved In」の攻略です。コンビニ�
 pubDate: 2026-12-24T15:34:00+09:00
 image: /assets/thumb-mission-just-moved-in.webp
 category: missions
-related: [mission-chapter2-list, mission-all-chapters]
+related: [mission-chapter2-list, mission-all-chapters, mission-whats-in-the-bag]
 sources: []
 draft: false
 ---
@@ -68,4 +68,4 @@ draft: false
 | 出費 | 買い物 約55ドル、宿泊費 900ドル（後回しで1,080ドル） |
 | 次のミッション | 「Girls' Trip」 |
 
-この後は、ジェイソンの鎮痛剤を探す「Girls' Trip」へつながります。前後の流れは[チャプター2 ミッション一覧](/ja/missions/mission-chapter2-list/)にまとめています。
+この後は、ジェイソンの鎮痛剤を探す「Girls' Trip」へつながります。前のミッションは[「What's in the Bag?」攻略](/ja/missions/mission-whats-in-the-bag/)に、前後の流れは[チャプター2 ミッション一覧](/ja/missions/mission-chapter2-list/)にまとめています。

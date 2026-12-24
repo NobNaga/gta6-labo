@@ -4,7 +4,7 @@ description: "A walkthrough for 'Just Moved In' in Chapter 2. The 8 supplies to 
 pubDate: 2026-12-24T15:34:00+09:00
 image: /assets/thumb-mission-just-moved-in.webp
 category: missions
-related: [mission-chapter2-list, mission-all-chapters]
+related: [mission-chapter2-list, mission-all-chapters, mission-whats-in-the-bag]
 sources: []
 draft: false
 ---
@@ -68,4 +68,4 @@ If an item will not show up, use Focus (:ps5[L3＋R3]) to make it glow. The mark
 | Costs | Shopping about $55; room $900 ($1,080 if put off) |
 | Next mission | "Girls' Trip" |
 
-From here the story moves on to "Girls' Trip," the search for painkillers for Jason. The chapter order is in the [Chapter 2 mission list](/en/missions/mission-chapter2-list/).
+From here the story moves on to "Girls' Trip," the search for painkillers for Jason. The previous mission is covered in the ["What's in the Bag?" walkthrough](/en/missions/mission-whats-in-the-bag/), and the chapter order is in the [Chapter 2 mission list](/en/missions/mission-chapter2-list/).
