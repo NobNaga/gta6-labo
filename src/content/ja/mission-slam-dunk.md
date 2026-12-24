@@ -13,7 +13,7 @@ draft: false
 
 ## 開始はダンクからの2回目の電話の後です
 
-- 「ガールストリップ」の後、ダンクの連絡を待つ「Painkiller Supplier」が進みます
+- 「ガール（ス）トリップ」の後、ダンクの連絡を待つ「Painkiller Supplier」が進みます
 - 第2章の他の用事（「New Look」「How Do I Look?」など）を進めると、電話がかかってきます
 - 2回目の電話の後、ポート・ゲルホーンのダンクのトレーラーにマーカーが出ます
 
@@ -64,4 +64,4 @@ draft: false
 | 解放 | ダンクの故買屋、強盗先2か所の情報 |
 | 注意 | 開始で「救急車を追え」が消滅 |
 
-前段は[「ガールストリップ」攻略](/ja/missions/mission-girls-trip/)に、消える前に済ませたい[「救急車を追え」攻略](/ja/missions/mission-ambulance-chaser/)、前後の流れは[チャプター2 ミッション一覧](/ja/missions/mission-chapter2-list/)にまとめています。
+前段は[「ガール（ス）トリップ」攻略](/ja/missions/mission-girls-trip/)に、消える前に済ませたい[「救急車を追え」攻略](/ja/missions/mission-ambulance-chaser/)、前後の流れは[チャプター2 ミッション一覧](/ja/missions/mission-chapter2-list/)にまとめています。
