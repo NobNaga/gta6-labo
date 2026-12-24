@@ -8,9 +8,13 @@ sources: []
 draft: false
 ---
 
-The short version: press **L3 + R3 together (LS + RS on Xbox)** to trigger Focus. With no weapon aimed, it is a scouting tool and **does not drain the meter**. Aim a gun first and it becomes Combat Focus: time slows down, but the **purple meter** starts to empty. Focus itself is reported to unlock during the Chapter 1 mission Down to Earth.
+Press **L3 + R3 together (LS + RS on Xbox)** to trigger Focus. Scouting Focus costs no meter, while Combat Focus slows time and drains the **purple meter**.
+
+Focus itself is reported to unlock during the Chapter 1 mission Down to Earth.
 
 ## Focus controls
+
+::table[controls]
 
 | Action | PS5 | Xbox |
 | --- | --- | --- |
@@ -18,13 +22,24 @@ The short version: press **L3 + R3 together (LS + RS on Xbox)** to trigger Focus
 | Combat Focus | Aim with L2, then L3 + R3 | Aim with LT, then LS + RS |
 | Show the HUD meters | D-pad Down | D-pad Down |
 
-## What scouting Focus shows you
+## What scouting Focus shows
 
-Time eases off slightly and the things that matter light up: enemies, nearby police, valuables during a robbery, and the sources of sounds. Because it costs nothing, use it freely before entering a building or planning an escape. It also works behind the wheel, and vehicle weak points can light up as well.
+- Enemies, police, valuables and sound sources light up
+- It costs no meter, so use it freely before a job or an escape
+- It also works while driving, and vehicle weak points can light up
+
+Time eases off slightly and the things that matter light up: enemies, nearby police, valuables during a robbery, and the sources of sounds.
+
+Because it costs nothing, use it freely before entering a building or planning an escape. It also works behind the wheel, and vehicle weak points can light up as well.
 
 ## Weak points in Combat Focus
 
+- Red zones are lethal; yellow zones incapacitate without killing
+- On vehicles, the engine, fuel tank and tyres are marked
+
 Aim and trigger Focus, and coloured zones appear on enemies:
+
+::table[normal]
 
 | Colour | Meaning |
 | --- | --- |
@@ -33,7 +48,11 @@ Aim and trigger Focus, and coloured zones appear on enemies:
 
 On vehicles, the engine, fuel tank and tyres are marked instead. Focus does not aim for you; it buys you time and tells you where to shoot. You still place the shot yourself.
 
-## Refilling and growing the meter
+## Meter refill and growth
+
+- The meter refills over time while Combat Focus is not in use
+- Food and drink with the Focus icon speed the refill
+- The maximum grows through concentration activities, separately per character
 
 - The meter refills over time while you are not using Combat Focus.
 - Food and drink marked with the Focus icon, such as coffee and tea, are reported to speed the refill or temporarily extend the bar.

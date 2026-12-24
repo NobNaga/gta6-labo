@@ -8,9 +8,11 @@ sources: []
 draft: false
 ---
 
-Here is the short version. The two habits that matter most early on are **saving by hand, often** and **not carrying cash around**. GTA 6 reportedly has no mission replay, and cash in your pocket is lost when you are wasted or busted. Follow those two rules and the opening hours get much smoother.
+The two habits that matter most early on are **saving by hand, often** and **not carrying cash around**. With no mission replay and pocket cash lost when you are wasted or busted, those two rules make the opening hours much smoother.
 
 ## Core rules to learn first
+
+::table[normal]
 
 | Topic | How it works |
 | --- | --- |
@@ -33,7 +35,9 @@ Here is the short version. The two habits that matter most early on are **saving
 
 ## Getting around and exploring
 
-You can scan vehicles with your phone as you come across them. Scanning before you swap rides lets your collection progress build up naturally. For long trips, the game reportedly uses a ride-hailing app with a ride-skip option rather than map-based fast travel.
+You can scan vehicles with your phone as you come across them. Scanning before you swap rides lets your collection progress build up naturally.
+
+For long trips, the game reportedly uses a ride-hailing app with a ride-skip option rather than map-based fast travel.
 
 ## When it does not work
 

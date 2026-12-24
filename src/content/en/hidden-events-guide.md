@@ -9,11 +9,13 @@ sources: []
 draft: false
 ---
 
-Here is the short answer: in GTA 6, **the secrets with no map icon are the biggest ones**. The largest is a portal back to the Vice City of 2002, unlocked by a puzzle spanning twelve power substations across the state. A UFO abduction event and the swamp-dwelling Skunk Ape are also reported consistently across multiple guides. This article sticks to hidden events and secrets that several sources agree on, with their triggers and rewards, and leaves single-source rumors out. Secrets already covered in depth elsewhere on this site (the Evergreen Cabin, meditation spots, fixed-code safes and collectibles) are linked instead of repeated. Locations and triggers touch on story progression, so stop here if you want to stay spoiler-free.
-
-Everything below is based on reports that agree across multiple guides, not official announcements, and patches may change the details.
+In GTA 6, **the secrets with no map icon are the biggest ones**. The largest is a portal back to the Vice City of 2002, unlocked by a puzzle spanning twelve power substations across the state.
 
 ## The biggest secret: the portal to 2002 Vice City
+
+- A long puzzle chain: twelve substations, each with a switch to use in order
+- Beyond the portal: Club Malibu, Tommy's Hawaiian shirt and a bike
+- Dying or using fast travel mid-chain resets the sequence
 
 The portal back to the world of the 2002 game GTA: Vice City is widely described as the game's largest secret. The chain is long, and guides agree on its shape:
 
@@ -28,7 +30,8 @@ Beyond the portal is the Club Malibu recreated in PS2-era graphics, and the repo
 
 :::
 
-One caution is repeated across guides: **dying or using fast travel mid-chain resets the sequence**, so park a manual save in a spare slot before you start.
+> [!WARNING]
+> Dying or using fast travel mid-chain resets the sequence, so park a manual save in a spare slot before you start.
 
 ## The UFO abduction (hidden trophy)
 
@@ -40,19 +43,27 @@ You reportedly wake up three days later, and the hidden bronze trophy **The Trut
 
 In the Grassrivers swamps, along the eastern shore of Cottonmouth Lake, several guides describe spotting the Skunk Ape feeding on a deer. Following it leads to an effigy wreathed in green mist, where you black out.
 
-The sighting also opens a hidden side mission strand. Reading one of **Kirk's flyers** (one is posted inside the bar in Hamlet, among other places) starts the Skunk Ape hunt. Kirk's strand is reported to be one of the eight strands that count toward the Strangers & Freaks trophy. All 55 trophy conditions are listed in our [trophy list](/en/basics/trophy-list/).
+The sighting also opens a hidden side mission strand. Reading one of **Kirk's flyers** (one is posted inside the bar in Hamlet, among other places) starts the Skunk Ape hunt.
+
+Kirk's strand is reported to be one of the eight strands that count toward the Strangers & Freaks trophy. All 55 trophy conditions are listed in our [trophy list](/en/basics/trophy-list/).
 
 ## The Marbelle Hotel safe (a horror homage)
 
-The run-down Marbelle Hotel in Crosstown is a horror-flavored hidden spot with something wrong on its stairs. A note on the roof points you to the safe on the ground floor, which reportedly holds cash and a luxury watch (a Crowex Ambassador). The code, **955214**, is consistent across guides. Fixed-code safes are also organized in our [best safes ranking](/en/basics/best-safes-ranking/) and [PC passwords list](/en/system/pc-passwords/).
+The run-down Marbelle Hotel in Crosstown is a horror-flavored hidden spot with something wrong on its stairs. A note on the roof points you to the safe on the ground floor, which reportedly holds cash and a luxury watch (a Crowex Ambassador).
+
+The code, **955214**, is consistent across guides. Fixed-code safes are also organized in our [best safes ranking](/en/basics/best-safes-ranking/) and [PC passwords list](/en/system/pc-passwords/).
 
 ## The ghost cat (Pet Sematary)
 
-Around Grayson in Lummox County, reports describe a ghost cat that only appears at night, tied to a rental office that stays locked for most of the game. Meeting the conditions reportedly **unlocks a tattoo**. Sources phrase the reward differently, so the exact prize is left open here, but "something happens in Grayson at night" is consistent across guides.
+Around Grayson in Lummox County, reports describe a ghost cat that only appears at night, tied to a rental office that stays locked for most of the game. Meeting the conditions reportedly **unlocks a tattoo**.
+
+Sources phrase the reward differently, so the exact prize is left open here, but "something happens in Grayson at night" is consistent across guides.
 
 ## The devil encounter (Port Gellhorn at night)
 
-Near the waffle house in northern Port Gellhorn, guides report an encounter with a figure claiming to be the devil, **after 10 p.m. and from Chapter 2 onward**. Surviving it reportedly grants a **max health increase** and a shotgun. Reports differ on the finer trigger conditions, so treat it as a detour when passing through the area at night rather than a guaranteed event.
+Near the waffle house in northern Port Gellhorn, guides report an encounter with a figure claiming to be the devil, **after 10 p.m. and from Chapter 2 onward**. Surviving it reportedly grants a **max health increase** and a shotgun.
+
+Reports differ on the finer trigger conditions, so treat it as a detour when passing through the area at night rather than a guaranteed event.
 
 ## The dog who rescues you at sea
 
@@ -85,3 +96,9 @@ Most of these can still be done after the story, but a few are missable. Check t
 ## Summary
 
 With secrets, knowing is half the experience. The portal puzzle and the UFO event are the two worth setting aside an evening for. Both hinge on nighttime and a manual save, so split your save at dusk before you set out.
+
+## A note on coverage
+
+Everything in this guide is based on reports that agree across multiple guides, not official announcements, and patches may change the details. Single-source rumors are left out.
+
+Secrets already covered in depth elsewhere on this site (the Evergreen Cabin, meditation spots, fixed-code safes and collectibles) are linked instead of repeated. Locations and triggers touch on story progression, so be aware of spoilers if you have not played yet.
