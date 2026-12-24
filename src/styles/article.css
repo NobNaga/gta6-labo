@@ -94,7 +94,9 @@ html[data-article=dark] {
 [data-article] .prose > :first-child { margin-top:0; }
 [data-article] .prose :is(ul,ol) { padding-left:1.45em; margin-block:.7em 1em; }
 [data-article] .prose li { margin:.35em 0; }
-[data-article] .prose > :is(p,ul,ol,blockquote) strong { color:var(--ink); font-weight:750; background:linear-gradient(transparent 72%,color-mix(in srgb,var(--highlight) 16%, transparent) 0); }
+[data-article] .prose > :is(p,ul,ol,blockquote) strong {
+  color:var(--title); font-weight:750; background:none;
+}
 [data-article] .prose blockquote {
   margin:1.1em 0; padding:12px 15px; border-left:3px solid var(--rule); background:var(--wash); border-radius:0 9px 9px 0;
 }
