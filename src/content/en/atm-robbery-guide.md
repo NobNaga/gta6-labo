@@ -50,6 +50,10 @@ Only outdoor, wall-mounted ATMs can be towed (one count puts 127 of 227 machines
 4. Drag it somewhere quiet and unhook with :ps5[D-pad Right]. Place a sticky bomb on it, step back and detonate to blow the cases out
 5. Four cash cases drop. Shoot or kick them open and collect the marked bills inside
 
+## How much is inside one ATM
+
+The amount is not fixed. Reports put a normal towable ATM at roughly $6,000 to $10,000 in marked bills, most often around $7,000 to $8,000. The freshly filled machines Yasmani tips you off about pay more, around $10,000 to $13,000 each, with his first three reported at $30,000 to $40,000 combined. Indoor ATMs cannot be towed, and shooting one open yields only about $144 to $185.
+
 ## Sell the bills to a fence: Yasmani pays most
 
 - Marked bills cannot be spent as they are
