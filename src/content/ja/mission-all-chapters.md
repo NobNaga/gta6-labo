@@ -74,7 +74,7 @@ GTA6の本編は、全5チャプター・91ミッションです。各章の概�
 
 バイスシティを舞台にした、本編で最も長い章です。ベイサイドのアパートを拠点に仕事を重ね、銀行強盗「カルテル強盗」に向けた6つの準備ミッションが進みます。
 
-全ミッションは[チャプター3 ミッション一覧](/ja/missions/mission-chapter3-list/)にまとめています。銀行仕事の入口になる[「信用調査」攻略](/ja/missions/mission-credit-check/)と、キークローナーを手に入れる[「ランディのためにゾラッソを盗め」攻略](/ja/missions/mission-clonin-keys-makin-gs/)も個別ページに分けています。
+全ミッションは[チャプター3 ミッション一覧](/ja/missions/mission-chapter3-list/)にまとめています。銀行仕事の入口になる[「信用調査」攻略](/ja/missions/mission-credit-check/)と、キークローナーを手に入れる[「キーの複製、いい人生」攻略](/ja/missions/mission-clonin-keys-makin-gs/)も個別ページに分けています。
 
 最終ミッションの詳しい攻略は、[「カルテル強盗」攻略](/ja/missions/mission-cartel-heist/)です。
 
