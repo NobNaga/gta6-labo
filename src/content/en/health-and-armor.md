@@ -8,15 +8,25 @@ sources: []
 draft: false
 ---
 
-The short version: GTA 6 health **only regenerates up to a white line on the bar**. Anything above that needs an item, food or sleep. Your fast in-fight heal is **Zombix**, used by **holding L1 (LB on Xbox) and pressing Square (X)**. And body armor does nothing when you buy it — you have to equip it yourself from the item wheel.
+GTA 6 health **only regenerates up to a white line on the bar**. Anything above that line needs a healing item, food or sleep.
+
+Your fast in-fight heal is **Zombix**, used by **holding L1 (LB on Xbox) and pressing Square (X)**. Body armor does nothing when you buy it — equip it from the item wheel.
 
 ## Quick healing items
 
+- Zombix: heals on the spot, even in the middle of a fight
+- Adrenaline: full heal plus a short boost above your max
+- First aid kit: heals the moment you pick it up, but cannot be carried
+
+Here are the button inputs for each item.
+
+::table[controls]
+
 | Item | PS5 | Xbox | Notes |
 | --- | --- | --- | --- |
-| Zombix | L1 + Square | LB + X | Heals on the spot, even in the middle of a fight |
-| Adrenaline | L1 + Triangle | LB + Y | Full heal plus a short boost above your max and reduced damage taken. Save it for big fights |
-| First aid kit | Pick it up | Pick it up | Heals the moment you touch it. Cannot be carried |
+| Zombix | L1 + Square | LB + X | Heals on the spot, even mid-fight |
+| Adrenaline | L1 + Triangle | LB + Y | Full heal, brief over-max boost, less damage taken. Save it for big fights |
+| First aid kit | Pick it up | Pick it up | Heals on touch. Cannot be carried |
 
 Zombix is sold at convenience and grocery stores. It is reported to heal less when doses are chained back to back, so space them out where you can.
 
@@ -30,7 +40,7 @@ To pick items from the wheel instead, hold L1 to open it, press R1 (RB) for the 
 - Street vendors and restaurants sell food, and the fridge at your safehouse provides it for free.
 - Sleeping in a safehouse bed fully restores health and advances the clock, which makes it solid preparation before a big mission.
 
-## Buying and equipping body armor
+## Equip armor after buying it
 
 A vest soaks up gunfire and explosions before your health does, shown as a blue bar above the health bar.
 

@@ -9,11 +9,9 @@ sources: []
 draft: false
 ---
 
-This article contains **major spoilers** for one of Lake Tallaloko's hidden secrets. If you want to solve the puzzle yourself, stop here.
+Enter **7304** on the upstairs door keypad at Evergreen Cabin to reach the room with the lockbox. But **knowing the number is not enough**: you must first **photograph** two clue emails with your phone.
 
-Enter **7304** on the upstairs door keypad at Evergreen Cabin to reach the room with the lockbox. But **knowing the number is not enough**. Reports agree that you must first **photograph** two clue emails with your phone; without those photos, entering the code does nothing. This guide walks through the full process, including floor-plan diagrams, so you can cash in the jewelry without a wasted trip.
-
-All figures and steps below are **reported values** that match across multiple guides, not officially published numbers.
+Without those photos, entering the code does nothing. This guide walks through the full process, including floor-plan diagrams, so you can cash in the jewelry without a wasted trip.
 
 ## What the Evergreen Cabin is
 
@@ -21,7 +19,7 @@ The cabin sits inside the Tallaloko Lakeside Resort on the west shore of Lake Ta
 
 | Loot | Location | Notes |
 | --- | --- | --- |
-| Jewelry in the lockbox | 2F, ritual room | Reported at about $60,000 to $67,200. Sell it to a fence |
+| Jewelry in the lockbox | 2F, ritual room | Reported $60,000–$67,200. Sell to a fence |
 | Tallaloko Knife | 2F, ritual room | Unique weapon |
 | Collectible card | 1F, shelf by the TV | Grab it while you are there |
 
@@ -39,9 +37,10 @@ All three conditions must be met before the code works:
 2. **Berg's email photographed** (PC at the underwater BURG facility)
 3. **Fielding's email photographed** (PC at Popper's convenience store in Watson Bay)
 
-The key detail, consistent across reports, is that merely reading the emails is not enough: you have to **photograph them with your phone** so they are saved in your gallery.
+> [!TIP]
+> The key detail, consistent across reports, is that merely reading the emails is not enough: you have to **photograph them with your phone** so they are saved in your gallery.
 
-## Step 1: Photograph Berg's email at the BURG facility
+## Step 1: Photograph Berg's email at BURG
 
 The first clue is at the BURG research facility on the seabed.
 
@@ -50,7 +49,7 @@ The first clue is at the BURG research facility on the seabed.
 - Open Xander Berg's email on the facility PC and photograph it with your phone
 - While you are there, open the facility safe as well (code **80085**, reported to hold a meteorite) so you do not have to come back
 
-## Step 2: Photograph Fielding's email at Popper's
+## Step 2: Photograph Fielding's email
 
 The second clue is at the Popper's convenience store in Watson Bay. The PC is in the back office.
 
@@ -62,7 +61,7 @@ The second clue is at the Popper's convenience store in Watson Bay. The PC is in
 - On the desk PC, open Marcus Fielding's email (subject: "TALLALOKO CODE DECIPHERED????") and photograph it with your phone
 - Entering a staff-only area can look suspicious, so watch your surroundings and keep it quick
 
-## Step 3: Enter the cabin and enter 7304
+## Step 3: Enter the cabin, enter 7304
 
 With both emails photographed, head to the cabin.
 
@@ -114,3 +113,9 @@ Most failures reportedly come down to "read it but never photographed it." Check
 - The code is **7304**, but it only works after **photographing both clue emails** and **finishing Chapter 2**
 - Enter at night or from the lake side; guards will report you if they spot you
 - The jewelry only becomes money once you sell it to a fence. For the bigger picture, see [how to make money](/en/system/money-making/)
+
+## Notes
+
+This article contains **major spoilers** for one of Lake Tallaloko's hidden secrets. If you want to solve the puzzle yourself, stop here.
+
+All figures and steps in this guide are **reported values** that match across multiple guides, not officially published numbers.

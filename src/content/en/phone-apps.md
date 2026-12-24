@@ -8,9 +8,11 @@ sources: []
 draft: false
 ---
 
-The short version: take the phone out with **D-pad Up**. Move between apps with the D-pad, open one with **Cross (A on Xbox)**, and go back or put it away with **Circle (B)**. **Holding D-pad Up opens WAiNK, the car scanner, directly.** The game does not pause while the phone is out, so check your surroundings before you start tapping.
+The phone comes out with **D-pad Up**: move between apps with the D-pad, open one with **Cross (A on Xbox)**, and go back or put it away with **Circle (B)**. **Holding D-pad Up opens WAiNK, the car scanner, directly.**
 
 ## Basic phone controls
+
+::table[controls]
 
 | Action | PS5 | Xbox |
 | --- | --- | --- |
@@ -24,12 +26,14 @@ The short version: take the phone out with **D-pad Up**. Move between apps with 
 
 ## The apps you will actually use
 
+::table[normal]
+
 | App | What it does |
 | --- | --- |
-| WhatUp | Text messages. Job offers and shared locations mostly arrive here |
-| Contacts | Your call list. Services such as taxis are called from here too |
+| WhatUp | Messages; job offers and shared locations arrive here |
+| Contacts | Your call list, including services such as taxis |
 | WAiNK | Scans a parked car for locks, trackers and value |
-| BuckMe | The bank app. Money deposited here is safe if you are wasted or busted |
+| BuckMe | Bank app; deposited money survives being wasted or busted |
 | RydeMe | A ride service, handy for long trips |
 | Scooter Bros | Reported to deliver your own car to you |
 
@@ -37,7 +41,13 @@ New apps arrive as the story progresses, so an app someone else mentions may sim
 
 ## Calls and messages
 
-There is reported to be no keypad for dialling numbers by hand; calls are placed by picking a name in Contacts. Message replies are chosen from preset options rather than typed. Messages sometimes carry a location, and setting it as your destination puts the route on your minimap.
+- Calls are placed by picking a name in Contacts
+- Replies are chosen from preset options
+- A shared location can be set as your destination
+
+There is reported to be no keypad for dialling numbers by hand; calls are placed by picking a name in Contacts.
+
+Message replies are chosen from preset options rather than typed. Messages sometimes carry a location, and setting it as your destination puts the route on your minimap.
 
 ## When it does not work
 
