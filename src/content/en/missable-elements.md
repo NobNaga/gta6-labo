@@ -10,11 +10,7 @@ sources: []
 draft: false
 ---
 
-Here is the short answer: GTA 6 does not have many truly missable elements, but they all share one cause. **The game has no mission replay**, so once you pass a cutoff, you cannot go back through a menu and pick up what you left behind.
-
-The fix is simple: keep a manual save in a separate slot before each milestone mission, and finish the local errands before you cross each point of no return. This guide lists the reported missables in the order you reach them, separating the well-agreed ones from the disputed ones.
-
-It also closes with the reassuring part: 100% completion itself cannot be locked away, and the reasons are set out at the end.
+Very little in GTA 6 is truly missable, and it all traces back to one cause: **the game has no mission replay**. Once you pass a cutoff, there is no menu option to go back for what you left behind.
 
 ## The missable elements at a glance
 
@@ -42,11 +38,15 @@ It also closes with the reassuring part: 100% completion itself cannot be locked
 - Finished missions, story or side, cannot be selected again
 - The only redo is loading a manual save made beforehand
 
-Multiple guides agree that GTA 6 drops the mission replay and chapter select that earlier games had. Once a story mission — or reportedly a side mission — is finished, you cannot select it again from a menu.
+Multiple guides agree that GTA 6 drops the mission replay and chapter select that earlier games had.
 
-While a mission is still running you can retry a checkpoint or restart the mission, but that window closes the moment it ends. Every missable below connects back to this: the only way to redo anything is to load a manual save made before the mission started.
+Once a story mission — or reportedly a side mission — is finished, you cannot select it again from a menu.
 
-## Chapter 1, "Don Gone": the unique weapon and sunglasses are one-time only
+While a mission is still running you can retry a checkpoint or restart the mission, but that window closes the moment it ends.
+
+Every missable below connects back to this: the only way to redo anything is to load a manual save made before the mission started.
+
+## "Don Gone": the weapon and sunglasses are one-time only
 
 - Take the unique weapon from the trunk before disposing of the car
 - The sunglasses sit on a shelf in the trailer's bathroom
@@ -63,7 +63,7 @@ Donnie's aviator sunglasses, on a shelf in the bathroom, are also reported as mi
 
 The full walkthrough is in our ["Don Gone" guide](/en/missions/mission-don-gone/).
 
-## Chapter 1, "Tourist Trap": starting it wipes your cash and savings
+## "Tourist Trap" wipes your cash and savings
 
 - Carried cash, bank savings and the cash stashed under the floor are lost
 - Only family savings carry over, capped at about $5,000 at this point
@@ -80,7 +80,7 @@ The five reads inside Jason's house and the balcony meditation also meet their p
 
 The preparations and the walkthrough are covered in our ["Tourist Trap" guide](/en/missions/mission-tourist-trap/).
 
-## Chapter 1: the balcony meditation and "Positive Mental Attitude"
+## Chapter 1: the balcony meditation spot disappears
 
 - The balcony meditation spot itself disappears when Chapter 1 ends
 - Whether the trophy becomes unobtainable is disputed
@@ -88,8 +88,10 @@ The preparations and the walkthrough are covered in our ["Tourist Trap" guide](/
 
 The meditation trophy, "Positive Mental Attitude," is the one item where reports genuinely disagree.
 
-- Reports agree on the basics: on the morning after a Chapter 1 mission, Lucia invites Jason to meditate on the balcony of his house, and that spot itself disappears once Chapter 1 ends.
-- Whether skipping it locks the trophy is disputed. Some reports say an alternate meditation opportunity appears in Chapter 2 and the trophy stays achievable on the same save; others still list that as unconfirmed.
+- Reports agree on the basics: on the morning after a Chapter 1 mission, Lucia invites Jason to meditate on the balcony of his house.
+- That spot itself disappears once Chapter 1 ends.
+- Whether skipping it locks the trophy is disputed.
+- Some reports say an alternate meditation opportunity appears in Chapter 2 and the trophy stays achievable on the same save; others still list that as unconfirmed.
 - For 100% completion, reports say 15 of the 18 meditation sessions are enough, so one miss is reportedly not fatal there.
 
 We cannot settle it, but the cost of playing safe is a few minutes: **if you are still in Chapter 1 and get the invitation, accept it on the spot.** If you are already past it, that alone is not a proven reason to restart.
@@ -119,7 +121,7 @@ Even if all nine expire, the outdoor copies and the book swaps still add up past
 > [!WARNING]
 > **Not every title has a confirmed spare copy.** For a few of the nine, no second location has been mapped yet. Reading each safehouse as you unlock it is the safe habit.
 
-## Chapter 2, "Ambulance Chaser": a timed mission that vanishes
+## "Ambulance Chaser" is a timed mission that vanishes
 
 - Treat it as your top priority the moment it appears
 - Starting "Slam Dunk" first makes the mission itself disappear
@@ -131,13 +133,15 @@ Reports say that if you start "Slam Dunk" first, the police find the ambulance a
 
 The disposal itself is covered in our ["Ambulance Chaser" guide](/en/missions/mission-ambulance-chaser/).
 
-## Chapter 2: "Checking Out" closes the Starlet Motel
+## "Checking Out" closes the Starlet Motel
 
 - This is the chapter's point of no return
 - Collect the three cards inside the motel before you start
 - The motel's small errands also end at this point
 
-The final Chapter 2 mission, "Checking Out," is the chapter's point of no return. While the map shows "Move to Vice City" you can still roam freely, but interacting with the bathroom door in Jason and Lucia's room at the Starlet Motel starts the mission — and the motel stops being your safehouse and becomes inaccessible, according to reports.
+The final Chapter 2 mission, "Checking Out," is the chapter's point of no return.
+
+While the map shows "Move to Vice City" you can still roam freely. But interacting with the bathroom door in Jason and Lucia's room at the Starlet Motel starts the mission — and the motel stops being your safehouse and becomes inaccessible, according to reports.
 
 Before you touch that door, collect the three collectible cards inside: the office bathroom by reception, the laundry room, and the communal kitchen. Two publications also sit inside the motel; those are covered as part of the nine safehouse reads above.
 
@@ -151,23 +155,29 @@ The chapter flow is covered in the [Chapter 2 mission list](/en/missions/mission
 - The peak price is $25,250, and after the stunt the price is $0
 - There is no replay if you miss the window
 
-DacityCoin (DCTY), earned from Papa Audacity's side missions, can only be sold during his final mission, "The Audacity." Reports put the peak at **$25,250** for 5,000 DCTY if you sell after the helicopter ride and before the final motorcycle stunt — and say the price crashes to $0 after the stunt and never recovers.
+DacityCoin (DCTY), earned from Papa Audacity's side missions, can only be sold during his final mission, "The Audacity."
+
+Reports put the peak at **$25,250** for 5,000 DCTY if you sell after the helicopter ride and before the final motorcycle stunt — and say the price crashes to $0 after the stunt and never recovers.
 
 Selling as soon as trading unlocks in the elevator still banks $22,350 if you prefer the safe option. Again, a manual save before the mission is the only insurance.
 
 Prices and the step-by-step cash-out are in our guide on [when to sell DacityCoin](/en/missions/dacity-coin-sell-timing/).
 
-## Chapter 4: do Yasmani's optional mission before the branch
+## Yasmani's optional mission: finish it before the branch
 
 - It unlocks free-roam vault robberies at the eight large banks
 - Being optional, it is easy to walk past without noticing
 - Whether it can be missed permanently is disputed
 
-There are miss reports around the late Chapter 4 optional mission "That's Where the Money Is..." It unlocks after the story mission "VCIA Takedown," when Yasmani gets in touch — and because it is optional, it is easy to walk past.
+There are miss reports around the late Chapter 4 optional mission "That's Where the Money Is..."
+
+It unlocks after the story mission "VCIA Takedown," when Yasmani gets in touch — and because it is optional, it is easy to walk past.
 
 Completing it unlocks free-roam vault robberies at the eight large banks, so missing it can leave a major late-game income source closed. Chapter 4 reportedly has a branch — a note at a hotel front desk — that starts a linear run toward the finale.
 
-**Reports suggest the optional mission cannot be returned to for a while once you pass that branch, so the safe play is to finish "That's Where the Money Is..." before it.** Whether it can be missed permanently is disputed, so we will not state it as fact; if you want the vaults open, do it early.
+**Reports suggest the optional mission cannot be returned to for a while once you pass that branch, so the safe play is to finish "That's Where the Money Is..." before it.**
+
+Whether it can be missed permanently is disputed, so we will not state it as fact; if you want the vaults open, do it early.
 
 The robbery itself is covered in [how to rob bank vaults](/en/missions/bank-vault-robbery/).
 
@@ -190,7 +200,8 @@ Every requirement is set out in our [100% completion guide](/en/basics/completio
 Most of these losses are preventable with one habit.
 
 - The single autosave is overwritten constantly. It is not a safety net for milestones.
-- The game reportedly gives you 15 manual save slots. Keep one at the start and end of each chapter, one before each point of no return such as "Checking Out," and one before the climax of a side-mission chain.
+- The game reportedly gives you 15 manual save slots.
+- Keep one at the start and end of each chapter, one before each point of no return such as "Checking Out," and one before the climax of a side-mission chain.
 - Loading an old save rewinds that file to that moment. Save your current progress into another slot first if you may want to return to it.
 
 ## Summary

@@ -9,18 +9,26 @@ sources: []
 draft: false
 ---
 
-Here is the short version: only two passwords are typed (or picked) directly at a PC login in GTA 6 — "CLEAVES" at the Pelican Valley research outpost, and "Muffins, Queen, 15" on the laptop in your Chapter 3 apartment. Everything else is a safe or door code that you learn by reading email or messages on a PC. This guide lists only entries that multiple sources agree on. It touches on progress up to Chapter 3 and on hidden content, so avoid it if you are playing unspoiled.
+Only two passwords are typed directly at a PC login: "CLEAVES" and "Muffins, Queen, 15." Everything else here is a safe or door code you learn by reading email or messages on a PC.
 
 ## PC passwords at a glance
 
+Every PC password, and every code a PC reveals, in one list.
+
+::table[codes]
+
 | Location | Password / code | What it opens or reveals |
 | --- | --- | --- |
-| Pelican Valley research outpost PC | CLEAVES | Log in, then safe 0072, then boathouse 0212, ending with the Crabshack VF5 |
-| Chapter 3 apartment laptop (Bayside Apartments, unit 201) | Muffins, Queen, 15 | A message reveals garage code 92665, with a Pfister Growler and the garage itself |
+| Pelican Valley research outpost PC | CLEAVES | Safe 0072, boathouse 0212, and the Crabshack VF5 |
+| Chapter 3 apartment laptop (Bayside Apartments, unit 201) | Muffins, Queen, 15 | Reveals garage code 92665 and a Pfister Growler |
 | Watson Bay safehouse laptop | (the email is the clue) | Safe code 1819 |
 | Chatfield Storage & Logistics laptop | (the email is the clue) | Safe code 5800 |
 
 ## Pelican Valley outpost: CLEAVES
+
+- The password is "CLEAVES," the word left uncrossed on the bedroom floor
+- The codes chain onward: safe 0072, then boathouse 0212
+- The Crabshack VF5 waits at the end
 
 The research outpost in the Pelican Valley swamps is a chain of codes and one password.
 
@@ -48,9 +56,15 @@ Once you are in, a WhatUp message from Unknown gives the code "92665" for a gara
 
 ::map[Chapter 3 garage]{pin="garage-016"}
 
-Two cautions. First, starting the Chapter 3 finale, "The Cartel Heist," means leaving this apartment behind, so claim the car and garage before that. Second, a minority of reports give the middle answer as "King"; the crown drawing and the majority of sources point to "Queen," so pick Queen if you are unsure.
+> [!WARNING]
+> Starting the Chapter 3 finale, "The Cartel Heist," means leaving this apartment behind, so claim the car and garage before that.
+
+A minority of reports give the middle answer as "King"; the crown drawing and the majority of sources point to "Queen," so pick Queen if you are unsure.
 
 ## Safes whose codes are on a laptop
+
+- Watson Bay safehouse: safe code 1819
+- Chatfield Storage & Logistics: safe code 5800
 
 ### Watson Bay safehouse: 1819
 
@@ -60,14 +74,23 @@ An email on the laptop next to the security monitors ends with the safe code "18
 
 ### Chatfield Storage & Logistics: 5800
 
-A container yard on Waxman Island. Inside an open red container sits a laptop; the reply in its email thread gives the safe code "5800." The safe is in the raised site office at the top of the outdoor stairs. A unique pistol, the Quarter Mile ES9, is also reported to be pickable in the yard.
+A container yard on Waxman Island. Inside an open red container sits a laptop; the reply in its email thread gives the safe code "5800."
+
+The safe is in the raised site office at the top of the outdoor stairs. A unique pistol, the Quarter Mile ES9, is also reported to be pickable in the yard.
 
 ::map[Chatfield office safe]{pin="safe-028"}
 
 ## The thing with no password
 
-The encrypted hard drive from Chapter 1 is not opened with a password, and it has nothing to do with the apartment laptop. It is handled through story progress, so hunting for an input screen for it is wasted time. If you feel stuck on a password, double-check that the thing in front of you is actually a PC login.
+The encrypted hard drive from Chapter 1 is not opened with a password, and it has nothing to do with the apartment laptop. It is handled through story progress.
+
+Hunting for an input screen for it is wasted time. If you feel stuck on a password, double-check that the thing in front of you is actually a PC login.
 
 ## Shop and bank safes have no fixed code
 
 Safes in shops and banks are randomised, so no list can cover them. Look for a written note on site, or get a staff member to talk. Fixed-code hidden safes are collected in the [best safes ranking](/en/basics/best-safes-ranking/).
+
+## About the entries in this guide
+
+- Only entries that multiple sources agree on are listed.
+- This guide touches on progress up to Chapter 3 and on hidden content, so avoid it if you are playing unspoiled.
