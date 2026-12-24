@@ -8,7 +8,7 @@ sources: []
 draft: false
 ---
 
-Here is the short version. On foot, you **aim with L2 (LT on Xbox) and shoot with R2 (RT)**. Weapons are swapped through the **weapon wheel, opened by holding L1 (LB)**, and the fire button moves to **R1 (RB)** only when you shoot from a vehicle. Learn those three points and gunfights stop feeling confusing.
+On foot, you **aim with L2 (LT on Xbox) and shoot with R2 (RT)**, swap weapons through the **weapon wheel, opened by holding L1 (LB)**, and the fire button moves to **R1 (RB)** only when you shoot from a vehicle. Learn those three points and gunfights stop feeling confusing.
 
 ## Basic shooting controls
 

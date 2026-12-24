@@ -8,7 +8,9 @@ sources: []
 draft: false
 ---
 
-The short version: money in GTA 6 runs on a loop — **steal, escape, sell to a fence, deposit in the bank**. Early on that means store robberies and sunken treasure; from the mid-game, selling stolen cars and raiding hideouts; and by the end, bank vaults become the biggest scores. Payouts vary by target and progress, so figures here are rough ranges rather than promises.
+money in GTA 6 runs on a loop — **steal, escape, sell to a fence, deposit in the bank**.
+
+Early on that means store robberies and sunken treasure; from the mid-game, selling stolen cars and raiding hideouts; and by the end, bank vaults become the biggest scores. Payouts vary by target and progress, so figures here are rough ranges rather than promises.
 
 ## Main earners by chapter
 

@@ -9,7 +9,9 @@ sources: []
 draft: false
 ---
 
-The short version: to raise Strength, **finish 3 sets of weight exercises, eat, then sleep until morning - repeat for 3 days in a row** to gain one level, according to matching reports. You can only train inside **one workout window per day**, and training on an empty stomach wastes the effort. Eat first, then lift.
+To raise Strength, **finish 3 sets of weight exercises, eat, then sleep until morning - repeat for 3 days in a row** to gain one level, according to matching reports.
+
+You can only train inside **one workout window per day**, and training on an empty stomach wastes the effort. Eat first, then lift.
 
 Note that the numbers and steps in this guide are **report-based estimates** that agree across multiple guides; they are not officially published specs. Where sources disagree, such as the number of gyms, that is stated in the text.
 
@@ -70,7 +72,9 @@ The heavy bag (in the shed at Jason's house), treadmills and exercise bikes are 
 
 ## Raising Focus
 
-The fastest method is reported to be **repeating shooting range challenges**, with the range in Port Gellhorn often named. Golf, pool, fishing and meditation also raise it. Focus has **no daily time window**, unlike weight training. For how Focus works in combat, see [How to Use Focus](/en/howto/focus-ability/).
+The fastest method is reported to be **repeating shooting range challenges**, with the range in Port Gellhorn often named. Golf, pool, fishing and meditation also raise it.
+
+Focus has **no daily time window**, unlike weight training. For how Focus works in combat, see [How to Use Focus](/en/howto/focus-ability/).
 
 ## The "Personal Best" trophy
 

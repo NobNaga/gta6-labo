@@ -8,11 +8,13 @@ sources: []
 draft: false
 ---
 
-The short version: **you cannot buy houses or apartments in GTA 6. Safehouses are handed to you as the story moves from chapter to chapter.** You do not need one to save, either — the pause menu works anywhere. The only property money can buy is a **garage** for storing cars.
+**You cannot buy houses or apartments in GTA 6 — safehouses are handed to you as the story moves from chapter to chapter**, and you do not need one to save, either: the pause menu works anywhere. The only property money can buy is a **garage** for storing cars.
 
 ## What a safehouse gives you
 
 Your first base is Jason's stilt house in Key Lento, in the Leonida Keys. Later chapters move you into places like a motel and an apartment, and every base shares the same core features.
+
+::table[normal]
 
 | Feature | What it does |
 | --- | --- |

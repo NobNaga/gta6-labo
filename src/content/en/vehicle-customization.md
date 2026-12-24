@@ -8,7 +8,7 @@ sources: []
 draft: false
 ---
 
-The short version: GTA 6 has no Los Santos Customs. **Customization happens at specialist mod shops spread across the map.** Any shop will handle basics like resprays and wheels, but the dedicated parts and complete Pro Build kits for your vehicle class **only appear at the shop that specializes in it**.
+GTA 6 has no Los Santos Customs — **customization happens at specialist mod shops spread across the map**. Any shop handles basics like resprays and wheels, but the dedicated parts and complete Pro Build kits for your vehicle class **only appear at the shop that specializes in it**.
 
 ## The story introduces your first shop
 
@@ -32,6 +32,8 @@ A non-specialist shop will still repair your car and fit basic tuning, but its e
 
 The customization menu has six tabs.
 
+::table[normal]
+
 | Tab | What it covers |
 | --- | --- |
 | Pro Builds | Complete one-click styling kits (specialist shops only) |
@@ -41,7 +43,9 @@ The customization menu has six tabs.
 | Wheels | Wheels and tires |
 | Interior | Cabin trim and fittings |
 
-As you browse, a panel shows how each part moves the car's speed, acceleration, handling and strength ratings, so you can see the effect before you pay. Performance parts come in stages, and the higher stages cost more. A damaged car has to be repaired before new parts can be fitted.
+As you browse, a panel shows how each part moves the car's speed, acceleration, handling and strength ratings, so you can see the effect before you pay.
+
+Performance parts come in stages, and the higher stages cost more. A damaged car has to be repaired before new parts can be fitted.
 
 ## When it does not work
 

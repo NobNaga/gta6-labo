@@ -8,7 +8,7 @@ sources: []
 draft: false
 ---
 
-The short version: there is no map teleport in GTA 6. **Fast travel means calling a ride and skipping the journey.** Once you are in the car, paying the **fare plus a flat $100** drops you at your destination, however far away it is.
+there is no map teleport in GTA 6. **Fast travel means calling a ride and skipping the journey.** Once you are in the car, paying the **fare plus a flat $100** drops you at your destination, however far away it is.
 
 ## Calling a Paradise Taxi
 

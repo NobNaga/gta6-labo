@@ -9,7 +9,7 @@ sources: []
 draft: false
 ---
 
-The short version: **GTA 6 has no first-person mode for playing the whole game.** Unlike GTA 5, you cannot toggle the camera and walk around through your character's eyes. What the game offers instead is a set of limited first-person views, each tied to a situation.
+**GTA 6 has no first-person mode for playing the whole game.** Unlike GTA 5, you cannot toggle the camera and walk around through your character's eyes. What the game offers instead is a set of limited first-person views, each tied to a situation.
 
 ## Look around from your own eyes
 

@@ -8,7 +8,9 @@ sources: []
 draft: false
 ---
 
-The short version: hunting runs in four steps, **study, track, one clean shot, deliver**. Studying an animal through binoculars reveals its weak spots and the right weapon, and **one accurate shot to the head or heart** earns the top carcass grade. Full hunting reportedly opens in Chapter 2, when you meet the hunter Bret.
+Hunting runs in four steps, **study, track, one clean shot, deliver**. Studying an animal through binoculars reveals its weak spots and the right weapon, and **one accurate shot to the head or heart** earns the top carcass grade.
+
+Full hunting reportedly opens in Chapter 2, when you meet the hunter Bret.
 
 ## Studying controls
 
@@ -19,7 +21,9 @@ The short version: hunting runs in four steps, **study, track, one clean shot, d
 | Study | Hold R1 until the circle fills | Hold RB until the circle fills |
 | Focus (tracking and weak spots) | Click L3 + R3 together | Click LS + RS together |
 
-A rifle scope works for studying too. Killing an animal without studying it does not log it, so always study first. The animal collection reportedly holds 255 entries, and studying any 100 of them is the requirement for 100% completion. Walking right up to an animal, or swimming close to sea life, can also trigger a study.
+A rifle scope works for studying too. Killing an animal without studying it does not log it, so always study first.
+
+The animal collection reportedly holds 255 entries, and studying any 100 of them is the requirement for 100% completion. Walking right up to an animal, or swimming close to sea life, can also trigger a study.
 
 ## How a hunt goes
 
@@ -30,6 +34,8 @@ A rifle scope works for studying too. Killing an animal without studying it does
 5. Load the carcass into a vehicle and take it to Bret's place near Mount Kalaga to sell.
 
 ## Picking the right weapon
+
+::table[normal]
 
 | Game | Recommended weapon |
 | --- | --- |

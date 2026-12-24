@@ -8,7 +8,7 @@ sources: []
 draft: false
 ---
 
-The short version: motorcycles use the same layout as cars, with **R2 (RT on Xbox) to accelerate and L2 (LT) to brake**. The two-wheel tricks live on the left stick: **pull it back under power for a wheelie**, and on a bicycle, **press Circle (B) to bunny hop**. Motorcycles have no jump button at all.
+Motorcycles use the same layout as cars — **R2 (RT on Xbox) to accelerate and L2 (LT) to brake** — and the two-wheel tricks live on the left stick: **pull it back under power for a wheelie**, or on a bicycle, **press Circle (B) to bunny hop**. Motorcycles have no jump button at all.
 
 ## Motorcycle basics
 
@@ -29,7 +29,9 @@ The short version: motorcycles use the same layout as cars, with **R2 (RT on Xbo
 | Wheelie (lift the front wheel) | Hold R2 and pull the left stick back | Hold RT and pull the left stick back |
 | Stoppie (lift the rear wheel) | At speed, L2 plus left stick forward | At speed, LT plus left stick forward |
 
-Feathering the throttle holds a wheelie longer than pinning it open. Light dirt bikes lift easily, while heavy cruisers reportedly will not lift at all. A vehicle challenge asks for a long single wheelie, so practicing on a long straight road pays off. Helmets come from the wheel when you hold L1, and an auto-equip option exists in the settings.
+Feathering the throttle holds a wheelie longer than pinning it open. Light dirt bikes lift easily, while heavy cruisers reportedly will not lift at all. A vehicle challenge asks for a long single wheelie, so practicing on a long straight road pays off.
+
+Helmets come from the wheel when you hold L1, and an auto-equip option exists in the settings.
 
 ## Bicycle controls
 

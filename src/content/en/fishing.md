@@ -8,7 +8,7 @@ sources: []
 draft: false
 ---
 
-The short version: **the rod is free at the dock behind Jason's house in Key Lento**. With the rod out, **hold L2 (LT on Xbox) to grip it, hold and release R2 (RT) to cast**, and press R2 again on the strong bite to hook the fish. Fishing in free roam is reportedly catch and release.
+**The rod is free at the dock behind Jason's house in Key Lento**. With the rod out, **hold L2 (LT on Xbox) to grip it, hold and release R2 (RT) to cast**, and press R2 again on the strong bite to hook the fish. Fishing in free roam is reportedly catch and release.
 
 ## Fishing controls
 

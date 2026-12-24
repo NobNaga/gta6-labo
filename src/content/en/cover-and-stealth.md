@@ -8,7 +8,9 @@ sources: []
 draft: false
 ---
 
-Here is the short version. Stealth starts with **crouching on Circle (B on Xbox)**: you present a lower profile, and moving slowly makes less noise. From directly behind an enemy, **hold R2 (RT) to grab them, then keep tapping Square (X)** to put them down without a sound. If things go loud, press **R1 (RB)** next to a wall, car or crate to snap into cover.
+Stealth starts with **crouching on Circle (B on Xbox)**: you present a lower profile, and moving slowly makes less noise.
+
+From directly behind an enemy, **hold R2 (RT) to grab them, then keep tapping Square (X)** to put them down without a sound. If things go loud, press **R1 (RB)** next to a wall, car or crate to snap into cover.
 
 ## Cover and stealth controls
 

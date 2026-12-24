@@ -9,7 +9,7 @@ sources: []
 draft: false
 ---
 
-The short version: GTA 6 has no Performance or Quality mode, and it reportedly runs at **30 fps on every console**. The changes that actually matter are **turning Motion Blur Strength down to 0** and **tuning your aim assist and stick deadzones**. Start with those two.
+GTA 6 has no Performance or Quality mode and reportedly runs at **30 fps on every console**. The changes that actually matter are **turning Motion Blur Strength down to 0** and **tuning your aim assist and stick deadzones**, so start with those two.
 
 ## Display recommendations
 
