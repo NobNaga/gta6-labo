@@ -39,4 +39,16 @@ Lucia also starts from a front grab with R2 held; the stick direction picks the 
 - Down-diagonal + Square: leg sweep
 - After a sweep, choose your follow-up: down + Square to take the arm, or release the stick and mash Square for strikes
 
+## Lucia's kicks
+
+Lucia's heavy attack (hold Square) becomes a kick, and the left stick direction changes which one. Five kicks are confirmed:
+
+- Front kick
+- Roundhouse kick
+- Superkick
+- Flying kick
+- Knee strike
+
+The grabs only work at point-blank range, while the kicks reach from a step away. Mixing the two ranges makes Lucia's brawling much easier to control.
+
 Learn the grab into directional throw first and every street fight opens up.
