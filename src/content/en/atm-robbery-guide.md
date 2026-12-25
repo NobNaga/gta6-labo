@@ -22,13 +22,15 @@ ATM robbery means ripping an outdoor ATM out of the wall with a winch-equipped v
 | Vehicle | How to get it | Available |
 |---|---|---|
 | Tow truck | Police impound lots (Key Lento, Port Gellhorn and others) | Chapter 1 |
-| Winched pickup | Register a pickup or 4x4, then fit Bodywork → Towing → Winch at a mod shop (about $1,600) | Chapter 2 |
+| Winched pickup | Register a pickup or 4x4, then fit Bodywork → Wrecker → Winch at a mod shop ($1,995) | Chapter 2 |
 | Yasmani's '86 Rancher | Parked behind Yasmani's shop in Little Cuba | Chapter 3 |
 
 A stolen vehicle cannot be modified at a mod shop. Register it first so it becomes yours.
 
+![The mod shop Bodywork screen: the Winch under the Wrecker category costs $1,995, and its description says it is used for ATM jobs](/assets/fig-atm-winch-modshop.webp)
+
 > [!WARNING]
-> A tow hitch (ball hitch) is not a winch. Reports say a hitch alone will not pull an ATM out. Buy the Winch under Towing.
+> A tow hitch (ball hitch) is not a winch. Reports say a hitch alone will not pull an ATM out. Buy the Winch under Wrecker.
 
 ## Prep: a sticky bomb and the jammer
 
