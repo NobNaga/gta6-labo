@@ -49,7 +49,7 @@ Only outdoor, wall-mounted ATMs can be towed (one count puts 127 of 227 machines
 1. Pick an ATM with open road in front of it, so you have room to drag it and a clean escape route
 2. Reverse the rear of the vehicle up to the ATM. A winch hooks on by itself and an "Unhook" prompt appears at the bottom right. In a tow truck, lower the hook with the left stick first
 3. Floor it with :ps5[R2]. After a few seconds the ATM tears out of the wall. The police are alerted at that exact moment
-4. Drag it somewhere quiet and unhook with :ps5[D-pad Right]. Place a sticky bomb on it, step back and detonate to blow the cases out. The cassettes sit in the back of the unit. If the blast does not open it, the back panel is usually hidden; drag the unit around until the cassette side is visible, then detonate
+4. Drag it somewhere quiet and unhook with :ps5[D-pad Right]. Place a sticky bomb on it, step back and detonate to blow the cases out. The cassettes sit in the back of the unit. If the blast does not open it, the back panel is usually hidden; drag the unit around until the cassette side is visible, then detonate. The casing can also break while you are still driving, dropping cassettes on the road behind you; they appear as $ marks on the minimap, so check you have not driven past any
 5. Four cash cases drop. Shoot or kick them open and collect the marked bills inside
 
 ## How much is inside one ATM
