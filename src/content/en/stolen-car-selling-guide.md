@@ -48,7 +48,7 @@ Stealing the cars themselves is covered in the [Key Cloner guide](/en/howto/key-
 - You cannot sell while you are wanted. Lose the wanted level first
 - A car stolen right outside a shop cannot be brought into that shop
 - Damage lowers the price
-- After a sale, the same shop will not buy again for a short while (a few real-time minutes). Use a different shop to keep selling
+- After a sale, the same shop will not buy again for a short while (a few real-time minutes), so a different shop works for the next sale. However, Pay 'n' Spray shops share a cap of three stolen cars per in-game day, and switching shops does not reset it. Once you hit the cap, sleep or wait until the next in-game day
 
 ## Tips for delivering a red-tracker car
 
