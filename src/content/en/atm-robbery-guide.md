@@ -44,6 +44,8 @@ The Dye Pack Jammer comes from the Chapter 3 mission Credit Check. Without it, a
 
 Only outdoor, wall-mounted ATMs can be towed (one count puts 127 of 227 machines as towable). While you sit in a winch vehicle, towable ATMs show a green icon on the map. You can also filter the pause map under Robberies → Targets → Towable ATMs.
 
+![A towable ATM set into a store's outside wall. Only outdoor wall-mounted machines can be ripped out](/assets/fig-atm-storefront.webp)
+
 ## From rip-out to cash, step by step
 
 1. Pick an ATM with open road in front of it, so you have room to drag it and a clean escape route
@@ -51,6 +53,10 @@ Only outdoor, wall-mounted ATMs can be towed (one count puts 127 of 227 machines
 3. Floor it with :ps5[R2]. After a few seconds the ATM tears out of the wall. The police are alerted at that exact moment
 4. Drag it somewhere quiet and unhook with :ps5[D-pad Right]. Place a sticky bomb on it, step back and detonate to blow the cases out. The cassettes sit in the back of the unit. If the blast does not open it, the back panel is usually hidden; drag the unit around until the cassette side is visible, then detonate. The casing can also break while you are still driving, dropping cassettes on the road behind you; they appear as $ marks on the minimap, so check you have not driven past any
 5. Four cash cases drop, and each one has to be opened individually: shoot or kick every case, then collect the marked bills from the opened ones
+
+![The back of the ATM unit, with the four cash cassettes visible. The blast opens it when this side is showing](/assets/fig-atm-cassettes-back.webp)
+
+![Dropped cash cases, marked with $ signs on screen and on the minimap](/assets/fig-atm-cases-ground.webp)
 
 ## How much is inside one ATM
 
