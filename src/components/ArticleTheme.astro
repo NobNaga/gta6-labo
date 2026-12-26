@@ -1,0 +1,11 @@
+---
+interface Props { ja: boolean }
+const { ja } = Astro.props;
+---
+<button class="article-theme" hidden type="button" aria-pressed="false">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M21 14a9 9 0 0 1-11-11A9 9 0 1 0 21 14Z"/>
+  </svg>
+  <span>{ja?'ダーク':'Dark'}</span>
+  <span class="theme-track" aria-hidden="true"></span>
+</button>

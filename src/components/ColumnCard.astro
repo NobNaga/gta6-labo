@@ -1,0 +1,33 @@
+---
+import { columnUrl, type Column } from '../columns';
+interface Props { post: Column }
+const { post } = Astro.props;
+const { image, title, description, pubDate } = post.data;
+const date = pubDate.toISOString().slice(0, 10);
+const src = import.meta.env.DEV ? image : image.replace('/assets/', '/assets/preview/');
+---
+<a class="column-card" href={columnUrl(post)}>
+  <img src={src} width="384" height="216" alt="" loading="lazy" />
+  <div>
+    <time datetime={date}>{date.replaceAll('-', '.')}</time>
+    <strong>{title}</strong>
+    <p>{description}</p>
+  </div>
+</a>
+<style>
+  .column-card {
+    display:grid; grid-template-columns:clamp(170px,23%,248px) 1fr; gap:22px; align-items:center;
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:14px; text-decoration:none; color:var(--ink); line-height:1.55;
+  }
+  .column-card:hover { border-color:var(--pink); }
+  img { width:100%; border-radius:9px; }
+  time { color:var(--pink); font-size:.8rem; font-weight:650; }
+  strong { display:block; margin-top:3px; font-size:1.16rem; text-wrap:balance; }
+  p { text-wrap:balance; margin:6px 0 0; color:var(--muted); font-size:.93rem; }
+  @media(max-width:640px) {
+    .column-card { grid-template-columns:1fr; gap:10px; padding:12px; }
+    strong { font-size:1.04rem; }
+    p { font-size:.88rem; }
+  }
+</style>

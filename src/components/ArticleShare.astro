@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+interface Props { ja: boolean; title: string }
+const { ja, title } = Astro.props;
+const shareLabel = ja ? 'この記事をXでシェア' : 'Share this article on X';
+const share = new URL('https://x.com/intent/tweet');
+const articleUrl = new URL(Astro.url.pathname, Astro.site).href;
+const line = 'https://line.me/R/share?text=' + encodeURIComponent(title + '\n' + articleUrl);
+share.searchParams.set('text', title + ' | GTA6 Labo');
+share.searchParams.set('url', articleUrl);
+share.searchParams.set('hashtags', 'GTA6,GTAVI');
+---
+<div class="share" data-url={articleUrl} data-title={title}>
+  <a href={share.href} target="_blank" rel="noopener" aria-label={shareLabel} title={shareLabel}>
+    {/* X logo from https://about.x.com/en/who-we-are/brand-toolkit */}
+    <svg width="23" height="24" viewBox="0 0 1200 1227" fill="currentColor" aria-hidden="true">
+      <path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z" />
+    </svg>
+  </a>
+  <a class="line-share" href={line} target="_blank" rel="noopener" aria-label={ja ? 'LINEでシェア' : 'Share via LINE'}>LINE</a>
+  <button type="button" class="copy-url" aria-label={ja ? 'URLをコピー' : 'Copy link'} title={ja ? 'URLをコピー' : 'Copy link'} hidden><Icon name="link"/></button>
+  <button type="button" class="native-share" aria-label={ja ? 'ほかのアプリで共有' : 'Share in other apps'} hidden><Icon name="send"/></button>
+</div>
+<div class="share-status" role="status"></div>

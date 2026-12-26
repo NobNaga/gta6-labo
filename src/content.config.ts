@@ -27,6 +27,17 @@ const schema = z.object({
   .refine(d => !d.review || d.review.date.getTime() <= Date.now() + 9 * 3600000, '確認日が未来の日付です');
 
 export const collections = {
+  column: defineCollection({
+    loader: glob({ pattern: '*.md', base: './src/content/column' }),
+    schema: z.object({
+      title: z.string().trim().min(1),
+      description: z.string().trim().min(1),
+      pubDate: z.coerce.date(),
+      image: z.string().regex(/^\/assets\/fig-column[\w-]+-eyecatch\.webp$/),
+      imageAlt: z.string().trim().min(1),
+      draft: z.boolean().default(true),
+    }),
+  }),
   ja: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/ja' }), schema }),
   en: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/en' }), schema }),
 };

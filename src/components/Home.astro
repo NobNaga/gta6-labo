@@ -1,4 +1,6 @@
 ---
+import ColumnCard from './ColumnCard.astro';
+import { columns } from '../columns';
 import Base from '../layouts/Base.astro';
 import { categories, guides, slugs, type Lang } from '../guides';
 import GuideList from './GuideList.astro';
@@ -11,6 +13,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ja = lang === 'ja';
 const posts = await guides(lang);
+const latestColumn = ja && (await columns())[0];
 const articles = posts.filter(post => post.data.category !== 'news');
 const news = posts.filter(post => post.data.category === 'news');
 const counts = new Map(slugs.map(s => [s, posts.filter(p => p.data.category === s).length]));
@@ -70,5 +73,12 @@ const shortcuts = [['howto/hidden-controls/','隠し操作','Tricks'],['map/?gro
       </a>)}
     </div>
   </section>
+  {latestColumn && <section class="browse" aria-label="コラム">
+    <div class="library-head">
+      <h2>コラム</h2>
+      <a href="/ja/column/">一覧を見る →</a>
+    </div>
+    <ColumnCard post={latestColumn} />
+  </section>}
   <LibraryList {posts} {lang} mode="recent" compact />
 </Base>

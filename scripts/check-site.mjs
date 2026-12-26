@@ -151,7 +151,12 @@ for (const file of files) {
   if (noindex !== utility || sitemap.includes('<loc>' + origin + path + '</loc>') === utility) {
     fail(path, '検索対象の設定とサイトマップを確認してください');
   }
-  if (path.split('/').length === 5) {
+  if (/^\/ja\/column\/[^/]+\/$/.test(path)) {
+    if (!bodyFound || guide || !html.includes('data-column-id="' + path.split('/')[3] + '"'))
+      fail(path, 'コラムの本文またはIDを確認してください');
+    if (!read('ja/column/index.html').includes('href="' + path + '"'))
+      fail(path, 'コラム一覧にリンクがありません');
+  } else if (path.split('/').length === 5) {
     const [, lang, , slug] = path.split('/');
     if (!guide || guide !== slug || !articles[lang]?.includes(slug)) fail(path, '記事IDまたは公開設定を確認してください');
     const other = path.replace(/^\/(ja|en)\//, lang === 'ja' ? '/en/' : '/ja/');

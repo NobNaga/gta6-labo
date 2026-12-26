@@ -1,0 +1,58 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import ArticleTheme from '../../../components/ArticleTheme.astro';
+import ArticleShare from '../../../components/ArticleShare.astro';
+import ReaderTools from '../../../components/ReaderTools.astro';
+import ImageViewer from '../../../components/ImageViewer.astro';
+import { columns } from '../../../columns';
+import '../../../styles/article.css';
+
+export async function getStaticPaths() {
+  return (await columns()).map(post => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { title, description, image, imageAlt, pubDate } = post.data;
+const date = pubDate.toISOString().slice(0, 10);
+const { Content } = await render(post);
+---
+<Base lang="ja" {title} {description} {image} alternate={null} article>
+  <div class="essay">
+    <div class="article-nav">
+      <nav class="crumbs" aria-label="パンくず">
+        <a href="/ja/">ホーム</a><Icon name="next" size={15}/>
+        <a href="/ja/column/">コラム</a>
+      </nav>
+      <ArticleTheme ja />
+    </div>
+    <article data-column-id={post.id}>
+      <div class="byline"><span>GTA6 Labo</span><time datetime={date}>{date.replaceAll('-', '.')}</time></div>
+      <div class="article-title"><h1>{title.split(/(?<=、)/).map(part => <span>{part}</span>)}</h1></div>
+      <div class="reading">
+        <div class="column-cover">
+          <img src={image} alt={imageAlt} width="1280" height="720" fetchpriority="high" />
+        </div>
+        <ReaderTools lang="ja" />
+        <div class="prose"><Content /></div>
+      </div>
+      <ArticleShare ja {title} />
+    </article>
+    <a class="back" href="/ja/column/">コラム一覧へ <Icon name="next" size={16}/></a>
+  </div>
+  <ImageViewer lang="ja" />
+</Base>
+<style>
+  .essay { max-width:720px; margin-inline:auto; }
+  .essay .byline { margin:12px 0 6px; color:var(--muted); }
+  .byline span { color:var(--highlight); font-weight:700; }
+  .essay .article-title h1 { margin-bottom:18px; font-size:clamp(1.4rem, 5.8vw, 2rem); text-wrap:balance; }
+  h1 span { display:inline-block; max-width:100%; }
+  .column-cover img { border-radius:var(--radius); margin-bottom:16px; }
+  .essay .reading { display:block; }
+  .essay .prose { line-height:1.9; }
+  .essay .prose :global(p) { margin-bottom:1.4em; }
+  .essay .reading :global(img) { width:100%; height:auto; max-height:none; }
+  .essay :global(.zoom-trigger) { width:100%; }
+  .back { display:flex; align-items:center; gap:4px; width:fit-content; margin:24px auto 0; color:var(--link); font-size:.94rem; }
+</style>

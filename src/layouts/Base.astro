@@ -2,6 +2,7 @@
 import '../styles/site.css';
 import '../styles/library.css';
 import '../styles/reading.css';
+import { columns } from '../columns';
 import Icon from '../components/Icon.astro';
 import { categories, defaultGuideImage, slugs, type Lang } from '../guides';
 interface Props {
@@ -9,7 +10,7 @@ interface Props {
   description: string;
   lang: Lang;
   wide?: boolean;
-  alternate?: string;
+  alternate?: string | null;
   article?: boolean;
   image?: string;
 }
@@ -20,7 +21,8 @@ const noindex = /^\/(ja|en)\/(saved|search)\/?$/.test(Astro.url.pathname);
 const ja = lang === 'ja';
 const base = '/' + lang + '/';
 const other = ja ? 'en' : 'ja';
-const alternate = Astro.props.alternate ?? Astro.url.pathname.replace(base, '/' + other + '/');
+const alternate = Astro.props.alternate === null ? '/' + other + '/'
+  : Astro.props.alternate ?? Astro.url.pathname.replace(base, '/' + other + '/');
 const t = ja ? {
   home: 'ホーム', search: 'サイト内検索', menu: 'メニュー', skip: '本文へ移動',
   about: 'サイト情報', privacy: 'プライバシー', contact: 'お問い合わせ',
@@ -42,6 +44,7 @@ const links = [
   { href: base + 'picks/', label: ja ? '厳選動画・投稿' : 'Videos and posts' },
   ...slugs.map(s => ({ href: base + s + '/', label: categories[s][lang] })),
 ];
+if (ja && (await columns()).length) links.push({ href: '/ja/column/', label: 'コラム' });
 const current = (href: string) => Astro.url.pathname === href ? 'page' : href !== base && Astro.url.pathname.startsWith(href) ? 'location' : undefined;
 ---
 <!doctype html>
@@ -115,8 +118,10 @@ const current = (href: string) => Astro.url.pathname === href ? 'page' : href !=
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={socialImage} />
-    <link rel="alternate" hreflang="ja" href={ja ? Astro.url.pathname : alternate} />
-    <link rel="alternate" hreflang="en" href={ja ? alternate : Astro.url.pathname} />
+    {Astro.props.alternate !== null && <>
+      <link rel="alternate" hreflang="ja" href={ja ? Astro.url.pathname : alternate} />
+      <link rel="alternate" hreflang="en" href={ja ? alternate : Astro.url.pathname} />
+    </>}
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>

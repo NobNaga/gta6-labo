@@ -6,16 +6,17 @@ const directory='dist/assets/';
 await mkdir(directory+'preview',{recursive:true});
 const stats={ count:0, original:0, published:0, previews:0, previewBytes:0 };
 for(const name of (await readdir(directory)).sort()) {
-  const preview=/^(thumb-[\w-]+|guide-default)\.webp$/.test(name);
+  const columnCover=/^fig-column[\w-]+-eyecatch\.webp$/.test(name);
+  const preview=columnCover || /^(thumb-[\w-]+|guide-default)\.webp$/.test(name);
   const diagram=/^fig-[\w-]+\.webp$/.test(name);
   if(!preview && !diagram) continue;
   const input=await readFile('public/assets/'+name);
   let output;
   try {
-    output=await variants(input,{preview,diagram});
+    output=await variants(input,{preview,diagram,previewWidth:columnCover ? 720 : 192});
   } catch(error) {
     // guides.ts already substitutes the default for an unreadable cover.
-    if(!preview || name==='guide-default.webp') throw error;
+    if(!preview || columnCover || name==='guide-default.webp') throw error;
     console.warn('[images] Invalid cover: '+name);
     continue;
   }

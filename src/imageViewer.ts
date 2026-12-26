@@ -33,7 +33,7 @@ export function setupImageViewer() {
     if(viewer.open) fit(stage.classList.contains('actual'));
   });
 
-  for(const original of document.querySelectorAll<HTMLImageElement>('.reading aside .article-hero, .prose img')) {
+  for(const original of document.querySelectorAll<HTMLImageElement>('.reading aside .article-hero, .column-cover img, .prose img')) {
     if(original.closest('a,button,summary,.guide-map,.mini-atlas,[role=button]')) continue;
     const target=original.closest('picture')??original;
     const trigger=template.content.firstElementChild!.cloneNode(true) as HTMLButtonElement;

@@ -1,5 +1,7 @@
 ---
 import { render } from 'astro:content';
+import ArticleTheme from '../../../components/ArticleTheme.astro';
+import ArticleShare from '../../../components/ArticleShare.astro';
 import Base from '../../../layouts/Base.astro';
 import GuideList from '../../../components/GuideList.astro';
 import Icon from '../../../components/Icon.astro';
@@ -46,13 +48,6 @@ const missions = data.category === 'missions' && !data.draft &&
   (post.id === 'mission-all-chapters' || chapterNumber(post.id) !== undefined);
 const basic = onFoot(post);
 const controls = basic || articleData(post).tables.some(t => t.headers.includes('PS5') && t.headers.includes('Xbox'));
-const shareLabel = ja ? 'この記事をXでシェア' : 'Share this article on X';
-const share = new URL('https://x.com/intent/tweet');
-const articleUrl = new URL(guideUrl(post), Astro.site).href;
-const line = 'https://line.me/R/share?text=' + encodeURIComponent(data.title + '\n' + articleUrl);
-share.searchParams.set('text', data.title + ' | GTA6 Labo');
-share.searchParams.set('url', articleUrl);
-share.searchParams.set('hashtags', 'GTA6,GTAVI');
 const date = (data.updatedDate ?? data.pubDate).toISOString().slice(0, 10);
 const tocTitle = ja ? '目次' : 'On this page';
 ---
@@ -74,13 +69,7 @@ const tocTitle = ja ? '目次' : 'On this page';
       <a href={`/${lang}/`}>{ja ? 'ホーム' : 'Home'}</a><Icon name="next" size={15}/>
       <a href={`/${lang}/${data.category}/`}>{categories[data.category][lang]}</a>
     </nav>
-    <button class="article-theme" hidden type="button" aria-pressed="false">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M21 14a9 9 0 0 1-11-11A9 9 0 1 0 21 14Z"/>
-      </svg>
-      <span>{ja?'ダーク':'Dark'}</span>
-      <span class="theme-track" aria-hidden="true"></span>
-    </button>
+    <ArticleTheme {ja} />
   </div>
   <article data-guide-id={data.draft ? undefined : post.id}>
     <div class="article-title">
@@ -142,18 +131,7 @@ const tocTitle = ja ? '目次' : 'On this page';
       {!data.draft && <ArticleLike {lang} slug={post.id} />}
       <MediaPicks {lang} mode="article" guide={post.id} />
     </Body>
-    <div class="share" data-url={articleUrl} data-title={data.title}>
-      <a href={share.href} target="_blank" rel="noopener" aria-label={shareLabel} title={shareLabel}>
-        {/* X logo from https://about.x.com/en/who-we-are/brand-toolkit */}
-        <svg width="23" height="24" viewBox="0 0 1200 1227" fill="currentColor" aria-hidden="true">
-          <path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z" />
-        </svg>
-      </a>
-      <a class="line-share" href={line} target="_blank" rel="noopener" aria-label={ja ? 'LINEでシェア' : 'Share via LINE'}>LINE</a>
-      <button type="button" class="copy-url" aria-label={ja ? 'URLをコピー' : 'Copy link'} title={ja ? 'URLをコピー' : 'Copy link'} hidden><Icon name="link"/></button>
-      <button type="button" class="native-share" aria-label={ja ? 'ほかのアプリで共有' : 'Share in other apps'} hidden><Icon name="send"/></button>
-    </div>
-    <div class="share-status" role="status"></div>
+    <ArticleShare {ja} title={data.title} />
     <details class="report">
       <summary>{ja ? '記事の修正を依頼する' : 'Report an error'}</summary>
       <p>{ja ? '記事のURLをコピーして、修正箇所と一緒にXのDMまたは返信でお知らせください。' : 'Copy the article link and send it with your correction in a message or reply on X.'}</p>
