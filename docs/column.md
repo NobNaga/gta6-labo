@@ -1,6 +1,6 @@
-# 日本語コラムの追加
+# コラムの追加
 
-攻略記事から独立した日本語の読み物です。第1回の[原稿](../src/content/column/no-extra-lives-in-real-life.md)を例にします。
+攻略記事から独立した読み物です。日本語は従来どおり次の手順で追加します。第1回の[原稿](../src/content/column/no-extra-lives-in-real-life.md)を例にします。
 
 1. `src/content/column/<slug>.md` に英小文字・数字・ハイフンのファイル名で原稿を作成します。公開URLは `/ja/column/<slug>/` です。
 2. 冒頭に以下の項目を入れます。日付は公開日です。アイキャッチは16:9で `public/assets/fig-column<番号>-eyecatch.webp` に保存します。タイトル直下、一覧、トップ、SNSで共用するので本文には重ねて書きません。
@@ -18,7 +18,19 @@ draft: true
 ---
 ```
 
-公開分は日付の新しい順で[コラム一覧](https://gta6labo.com/ja/column/)に表示され、先頭の1件だけが日本語トップ下部に載ります。同日はファイル名順です。メニュー末尾からも一覧を開けます。英語への切り替え先は英語トップです。攻略の最新順・人気順・サイト内検索には入りません。公開URLはサイトマップに自動で入ります。
+公開分は日付の新しい順で[コラム一覧](https://gta6labo.com/ja/column/)に表示され、先頭の1件だけが日本語トップ下部に載ります。同日はファイル名順です。メニュー末尾からも一覧を開けます。攻略の最新順・人気順・サイト内検索には入りません。公開URLはサイトマップに自動で入ります。
+
+## 英語版の追加
+
+| 言語 | 原稿の置き場 | 公開URL |
+| --- | --- | --- |
+| 日本語 | `src/content/column/<slug>.md` | `/ja/column/<slug>/` |
+| 英語 | `src/content/column-en/<slug>.md` | `/en/column/<slug>/` |
+
+- 翻訳は日本語版と同じファイル名にします。第1回の英語版は `src/content/column-en/no-extra-lives-in-real-life.md` に置きます。`src/content/en/` は攻略記事用です。
+- 冒頭の6項目は共通です。`title`、`description`、`imageAlt`、本文と挿絵の代替テキストを英語にします。`pubDate` は英語版の公開日です。`image` は日本語と同じパスを指定します。第1回は `/assets/fig-column001-eyecatch.webp`、本文の挿絵は `/assets/fig-column001-interrogation.webp` です。画像の再登録は不要です。
+- `draft: false` で公開すると[英語一覧](https://gta6labo.com/en/column/)とサイトマップに入り、英語版の最新1件が英語トップ下部に出ます。英語メニュー末尾の「Column」からも一覧を開けます。公開前の一覧は準備中の表示です。
+- 言語ボタンは公開済みの同名記事に移動します。対訳が未作成または下書きなら、切り替え先の言語の一覧に移動します。両言語の一覧は常に生成されます。公開時にはスマホで日英の記事間を往復し、画像と記事のリンクを確認してください。
 
 ## 文体と書き方（2026-12-26決定）
 

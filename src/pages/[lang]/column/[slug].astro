@@ -6,25 +6,35 @@ import ArticleTheme from '../../../components/ArticleTheme.astro';
 import ArticleShare from '../../../components/ArticleShare.astro';
 import ReaderTools from '../../../components/ReaderTools.astro';
 import ImageViewer from '../../../components/ImageViewer.astro';
-import { columns } from '../../../columns';
+import { languages } from '../../../guides';
+import { columns, columnLang } from '../../../columns';
 import '../../../styles/article.css';
 
 export async function getStaticPaths() {
-  return (await columns()).map(post => ({ params: { slug: post.id }, props: { post } }));
+  const posts = (await Promise.all(languages.map(columns))).flat();
+  const paths = new Set(posts.map(post => columnLang(post) + '/' + post.id));
+  return posts.map(post => {
+    const lang = columnLang(post);
+    const other = lang === 'ja' ? 'en' : 'ja';
+    const languageFallback = paths.has(other + '/' + post.id) ? undefined : '/' + other + '/column/';
+    return { params: { lang, slug: post.id }, props: { post, lang, languageFallback } };
+  });
 }
-const { post } = Astro.props;
+const { post, lang, languageFallback } = Astro.props;
+const ja = lang === 'ja';
+const list = '/' + lang + '/column/';
 const { title, description, image, imageAlt, pubDate } = post.data;
 const date = pubDate.toISOString().slice(0, 10);
 const { Content } = await render(post);
 ---
-<Base lang="ja" {title} {description} {image} alternate={null} article>
+<Base {lang} {title} {description} {image} {languageFallback} article>
   <div class="essay">
     <div class="article-nav">
-      <nav class="crumbs" aria-label="パンくず">
-        <a href="/ja/">ホーム</a><Icon name="next" size={15}/>
-        <a href="/ja/column/">コラム</a>
+      <nav class="crumbs" aria-label={ja ? 'パンくず' : 'Breadcrumb'}>
+        <a href={`/${lang}/`}>{ja ? 'ホーム' : 'Home'}</a><Icon name="next" size={15}/>
+        <a href={list}>{ja ? 'コラム' : 'Column'}</a>
       </nav>
-      <ArticleTheme ja />
+      <ArticleTheme {ja} />
     </div>
     <article data-column-id={post.id}>
       <div class="byline"><span>GTA6 Labo</span><time datetime={date}>{date.replaceAll('-', '.')}</time></div>
@@ -33,14 +43,14 @@ const { Content } = await render(post);
         <div class="column-cover">
           <img src={image} alt={imageAlt} width="1280" height="720" fetchpriority="high" />
         </div>
-        <ReaderTools lang="ja" />
+        <ReaderTools {lang} />
         <div class="prose"><Content /></div>
       </div>
-      <ArticleShare ja {title} />
+      <ArticleShare {ja} {title} />
     </article>
-    <a class="back" href="/ja/column/">コラム一覧へ <Icon name="next" size={16}/></a>
+    <a class="back" href={list}>{ja ? 'コラム一覧へ' : 'All columns'} <Icon name="next" size={16}/></a>
   </div>
-  <ImageViewer lang="ja" />
+  <ImageViewer {lang} />
 </Base>
 <style>
   .essay { max-width:720px; margin-inline:auto; }
@@ -51,6 +61,7 @@ const { Content } = await render(post);
   .column-cover img { border-radius:var(--radius); margin-bottom:16px; }
   .essay .reading { display:block; }
   .essay .prose { line-height:1.9; }
+  .essay:lang(en) { overflow-wrap:anywhere; }
   .essay .prose :global(p) { margin-bottom:1.4em; }
   .essay .reading :global(img) { width:100%; height:auto; max-height:none; }
   .essay :global(.zoom-trigger) { width:100%; }

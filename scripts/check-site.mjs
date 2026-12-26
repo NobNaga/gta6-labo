@@ -88,6 +88,8 @@ for (const file of files) {
   let titles = 0;
   let noindex = false;
   let guide;
+  let languageLink;
+  const translations = new Map();
   const trophies = new Set();
   const chapterList = /^\/(ja|en)\/missions\/mission-chapter\d+-list\/$/.test(path);
   const likes = [];
@@ -127,6 +129,8 @@ for (const file of files) {
       actions.add(key);
     }
     if (tagName === 'h1') titles++;
+    if (tagName === 'a' && attrs.class === 'language') languageLink = attrs.href;
+    if (tagName === 'link' && attrs.rel === 'alternate' && attrs.hreflang) translations.set(attrs.hreflang, attrs.href);
     if (tagName === 'article') guide = attrs['data-guide-id'];
     if (tagName === 'tr' && attrs['data-trophy']) trophies.add(attrs['data-trophy']);
     if (attrs['data-like'] !== undefined) likes.push(attrs['data-like']);
@@ -151,10 +155,18 @@ for (const file of files) {
   if (noindex !== utility || sitemap.includes('<loc>' + origin + path + '</loc>') === utility) {
     fail(path, '検索対象の設定とサイトマップを確認してください');
   }
-  if (/^\/ja\/column\/[^/]+\/$/.test(path)) {
-    if (!bodyFound || guide || !html.includes('data-column-id="' + path.split('/')[3] + '"'))
+  if (/^\/(ja|en)\/column\/(?:[^/]+\/)?$/.test(path)) {
+    const [, lang, , slug] = path.split('/');
+    const other = lang === 'ja' ? 'en' : 'ja';
+    const list = other + '/column/';
+    const target = slug ? list + slug + '/' : list;
+    const paired = files.has(target + 'index.html');
+    if (languageLink !== '/' + (paired ? target : list) ||
+        (paired ? translations.get(other) !== '/' + target || translations.get(lang) !== path : translations.size))
+      fail(path, 'コラムの言語切替または対訳リンクを確認してください');
+    if (slug && (!bodyFound || guide || !html.includes('data-column-id="' + slug + '"')))
       fail(path, 'コラムの本文またはIDを確認してください');
-    if (!read('ja/column/index.html').includes('href="' + path + '"'))
+    if (slug && !read(lang + '/column/index.html').includes('href="' + path + '"'))
       fail(path, 'コラム一覧にリンクがありません');
   } else if (path.split('/').length === 5) {
     const [, lang, , slug] = path.split('/');

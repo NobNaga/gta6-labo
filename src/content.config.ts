@@ -26,9 +26,9 @@ const schema = z.object({
 }).refine(d => !d.updatedDate || d.updatedDate >= d.pubDate, '更新日が公開日より前です')
   .refine(d => !d.review || d.review.date.getTime() <= Date.now() + 9 * 3600000, '確認日が未来の日付です');
 
-export const collections = {
-  column: defineCollection({
-    loader: glob({ pattern: '*.md', base: './src/content/column' }),
+function columnCollection(base: string) {
+  return defineCollection({
+    loader: glob({ pattern: '*.md', base }),
     schema: z.object({
       title: z.string().trim().min(1),
       description: z.string().trim().min(1),
@@ -37,7 +37,12 @@ export const collections = {
       imageAlt: z.string().trim().min(1),
       draft: z.boolean().default(true),
     }),
-  }),
+  });
+}
+
+export const collections = {
+  column: columnCollection('./src/content/column'),
+  'column-en': columnCollection('./src/content/column-en'),
   ja: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/ja' }), schema }),
   en: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/en' }), schema }),
 };

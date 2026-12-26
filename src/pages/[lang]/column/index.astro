@@ -1,0 +1,33 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import ColumnCard from '../../../components/ColumnCard.astro';
+import { columns } from '../../../columns';
+import { languages } from '../../../guides';
+
+export function getStaticPaths() {
+  return languages.map(lang => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props;
+const ja = lang === 'ja';
+const posts = await columns(lang);
+const title = ja ? 'コラム' : 'Column';
+const description = ja
+  ? 'GTAを遊ぶ中で感じたことや、ゲームと日常のつながりを綴るGTA6 Laboのコラムです。'
+  : 'Personal essays from GTA6 Labo about playing GTA and the moments when the game meets everyday life.';
+---
+<Base {lang} {title} {description}>
+  <nav class="crumbs" aria-label={ja ? 'パンくず' : 'Breadcrumb'}>
+    <a href={`/${lang}/`}>{ja ? 'ホーム' : 'Home'}</a><Icon name="next" size={15}/>{title}
+  </nav>
+  <h1 class="heading">{title}</h1>
+  {posts.length ? <div class="column-list">
+    {posts.map(post => <ColumnCard {post} />)}
+  </div> : <div class="empty">
+    <p>{ja ? '日本語のコラムは準備中です。' : 'Our first English column is coming soon.'}</p>
+    <a href={ja ? '/en/column/' : '/ja/column/'}>{ja ? '英語のコラムを読む' : 'Browse columns in Japanese'}</a>
+  </div>}
+</Base>
+<style>
+  .column-list { display:grid; gap:18px; margin-top:20px; }
+</style>
