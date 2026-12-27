@@ -2,7 +2,7 @@
 title: "Cheat Sheet Roundup: Every Quick-Reference Page in One Place"
 description: "Hidden controls, special vehicle controls, safe codes and core settings: our quick-reference guides gathered into one index by situation, so you can open the right page mid-session."
 pubDate: 2026-12-27T08:50:00+09:00
-image: /assets/thumb-cheatsheet-roundup.webp
+image: /assets/thumb-hidden-controls.webp
 category: basics
 related: [hidden-controls, all-codes-list]
 sources: []
@@ -54,7 +54,7 @@ Small tricks that pay off around robberies, like leaving the engine running when
 | First settings to change | [Best settings roundup](/en/howto/settings-recommended/) | Blur and aim |
 | Display mode differences | [Display modes compared](/en/howto/display-mode-settings/) | Resolution by console |
 
-![Cheat sheet notebook illustration](/assets/thumb-cheatsheet-roundup.webp)
+![Cheat sheet notebook illustration](/assets/thumb-hidden-controls.webp)
 
 ## Combat has its own cheat sheets
 

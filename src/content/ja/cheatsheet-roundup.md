@@ -2,7 +2,7 @@
 title: "保存版・操作早見表まとめ｜迷ったときに開くページ集"
 description: "隠し操作、乗り物の特殊操作、暗証番号、基本設定など、当サイトの早見表系ガイドを用途別に1ページへ集約しました。プレイ中に迷ったときの入口として使えます。"
 pubDate: 2026-12-27T08:50:00+09:00
-image: /assets/thumb-cheatsheet-roundup.webp
+image: /assets/thumb-hidden-controls.webp
 category: basics
 related: [hidden-controls, all-codes-list]
 sources: []
@@ -54,7 +54,7 @@ draft: false
 | 最初に変える設定 | [おすすめ設定まとめ](/ja/howto/settings-recommended/) | ブラーと照準 |
 | 表示モードの違い | [表示モード比較](/ja/howto/display-mode-settings/) | 機種別の解像度表 |
 
-![早見表ノートのイメージ](/assets/thumb-cheatsheet-roundup.webp)
+![早見表ノートのイメージ](/assets/thumb-hidden-controls.webp)
 
 ## 戦闘まわりは個別の早見表へどうぞ
 
