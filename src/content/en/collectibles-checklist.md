@@ -2,7 +2,7 @@
 title: "Collectibles Completion Checklist | Totals, Required Counts and Rewards"
 description: "Every collectible type in one page: totals, how many the 100% checklist requires, rewards, and what can be missed. Includes collectibles that do not count toward 100%."
 pubDate: 2026-12-30T08:30:00+09:00
-image: /assets/thumb-collectibles-intro.webp
+image: /assets/thumb-collectibles-checklist.webp
 category: collectibles
 related: [collectibles-intro, completion-100-guide, underwater-discoveries-guide, candy-fish-guide]
 sources: []

@@ -2,7 +2,7 @@
 title: "乗り物の物理はどう変わったか｜全面書き換えの中身"
 description: "乗り物のシミュレーションは全車種で書き換えられました。航空機は翼やプロペラを部位ごとに計算し、損傷も操縦へ返ってきます。開発者発言と実機の観測を分けて解説します。"
 pubDate: 2026-12-30T08:45:00+09:00
-image: /assets/thumb-vehicle-customization.webp
+image: /assets/thumb-vehicle-physics-guide.webp
 category: system
 related: [vehicle-customization, vehicle-storage-system, fastest-car-and-bike, aircraft-controls]
 sources: []

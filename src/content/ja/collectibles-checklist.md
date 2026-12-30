@@ -2,7 +2,7 @@
 title: "収集物コンプリート早見表｜全種の総数・必要数・報酬"
 description: "収集物の全種について、総数、達成度100%に必要な数、報酬と取り逃しの有無を1ページにまとめます。100%に数えない収集物まで含めたコンプリート用の早見表です。"
 pubDate: 2026-12-30T08:30:00+09:00
-image: /assets/thumb-collectibles-intro.webp
+image: /assets/thumb-collectibles-checklist.webp
 category: collectibles
 related: [collectibles-intro, completion-100-guide, underwater-discoveries-guide, candy-fish-guide]
 sources: []

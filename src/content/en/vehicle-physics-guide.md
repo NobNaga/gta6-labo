@@ -2,7 +2,7 @@
 title: "How Vehicle Physics Changed | Inside the Full Rewrite"
 description: "The vehicle simulation was rewritten for every vehicle type. Aircraft calculate each wing, propeller and control surface, and damage feeds back into handling. Developer comments and hands-on observations, kept separate."
 pubDate: 2026-12-30T08:45:00+09:00
-image: /assets/thumb-vehicle-customization.webp
+image: /assets/thumb-vehicle-physics-guide.webp
 category: system
 related: [vehicle-customization, vehicle-storage-system, fastest-car-and-bike, aircraft-controls]
 sources: []

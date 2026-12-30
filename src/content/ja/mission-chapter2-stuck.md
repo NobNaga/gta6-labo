@@ -2,7 +2,7 @@
 title: "第2章の詰まりポイント集｜症状別の即答集"
 description: "チャプター2で詰まりやすい場面を、症状・原因・対処の形でまとめた即答集です。チェックアウトの15,000ドルの数え方と後戻り不可、時限の救急車を追え、像の調べ方や登録費の支払いまで扱います。"
 pubDate: 2026-12-29T08:40:00+09:00
-image: /assets/thumb-mission-chapter2-list.webp
+image: /assets/thumb-mission-chapter2-stuck.webp
 category: missions
 related: [mission-chapter2-list, mission-checking-out, mission-ambulance-chaser, mission-moses, mission-all-chapters]
 sources: []

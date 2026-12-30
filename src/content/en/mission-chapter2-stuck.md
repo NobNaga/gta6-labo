@@ -2,7 +2,7 @@
 title: "Chapter 2 Sticking Points | Quick Answers by Symptom"
 description: "Quick answers to the places players get stuck in Chapter 2, organised by symptom, cause and fix: how the $15,000 for Checking Out is counted, the timed Ambulance Chaser, flipping the statue, and paying registration fees."
 pubDate: 2026-12-29T08:40:00+09:00
-image: /assets/thumb-mission-chapter2-list.webp
+image: /assets/thumb-mission-chapter2-stuck.webp
 category: missions
 related: [mission-chapter2-list, mission-checking-out, mission-ambulance-chaser, mission-moses, mission-all-chapters]
 sources: []
