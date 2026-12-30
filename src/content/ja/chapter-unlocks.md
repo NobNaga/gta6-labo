@@ -2,7 +2,7 @@
 title: "チャプター別 解放要素一覧｜いつ何が使えるようになるか"
 description: "GTA6でチャプターごとに解放される要素を一覧にまとめます。第1章の警官スキャナーやフォーカスから、第2章の車売却と質屋強盗、第3章のキークローナーや小型銀行強盗、第4章終盤の金庫室強盗、クリア後のチートまで、解放時期と条件を表で整理します。"
 pubDate: 2026-12-20T23:07:00+09:00
-updatedDate: 2026-12-21T21:55:00+09:00
+updatedDate: 2026-12-30T10:20:00+09:00
 image: /assets/thumb-chapter-unlocks.webp
 category: basics
 related: [mission-chapter1-list, mission-chapter2-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list, mission-all-chapters, key-cloner-guide, bank-vault-robbery, cheat-codes, evergreen-cabin-guide]
@@ -94,7 +94,7 @@ GTA6の解放要素は、チャプターの進行に沿って段階的に開い�
 
 このミッションはストーリーミッション「バイスシティ国際空港テイクダウン」のクリア後にヤスマニから話が来る任意扱いで、見逃したまま進めてしまう報告もあります。分岐に進む前に済ませておくのがおすすめです。
 
-解放後は8行の大型銀行を繰り返し狙え、1回の見込み額は$65,000〜$205,000程度と報告されています。稼ぎ方全体の中での位置づけは、[おすすめ金庫ランキング](/ja/basics/best-safes-ranking/)も参考にしてください。
+解放後は8行の大型銀行を繰り返し狙え、1回の見込み額は$62,000〜$205,000程度と報告されています。稼ぎ方全体の中での位置づけは、[おすすめ金庫ランキング](/ja/basics/best-safes-ranking/)も参考にしてください。
 
 ## 第5章とクリア後
 

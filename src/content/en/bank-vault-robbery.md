@@ -1,6 +1,7 @@
 ---
 title: "Bank Vault Robbery Guide | Why You Can't Open the Door Yourself"
 description: "The vault doors of GTA 6's large banks cannot be opened with explosives, a drill, or the snap gun. Only a Gruppe 6 security guard opens them, during a cash delivery. This guide covers the unlock mission That's Where the Money Is..., the tailing and entry steps, the deposit boxes, the escape, and the expected payouts."
+updatedDate: 2026-12-30T10:20:00+09:00
 pubDate: 2026-12-20T07:55:00+09:00
 image: /assets/thumb-bank-vault-robbery.webp
 category: missions
@@ -50,7 +51,7 @@ After unlocking vaults, you can also **buy a security van tip from Yasmani for $
 
 ## Expected payouts
 
-There are reportedly **eight** large banks with vaults, paying roughly **$65,000 to $205,000** per run. Payouts vary by bank, with the top tier being the Lombank locations at **$135,000 to $205,000**.
+There are reportedly **eight** large banks with vaults, paying roughly **$62,000 to $205,000** per run. Payouts vary by bank, with the top tier being the Lombank locations at **$135,000 to $205,000**.
 
 These figures come from guide reports, not from any official announcement. Compared with the strict sell window of [DacityCoin](/en/missions/dacity-coin-sell-timing/), vault robberies are the more repeatable late-game income source.
 

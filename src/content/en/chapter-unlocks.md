@@ -2,7 +2,7 @@
 title: "Unlocks by Chapter | When Everything Opens Up"
 description: "A chapter-by-chapter list of what unlocks in GTA 6 and when. From the police scanner and Focus in Chapter 1, car selling and pawn shop robberies in Chapter 2, the Key Cloner and small bank robberies in Chapter 3, and the bank vault robbery late in Chapter 4, to cheat codes after the story."
 pubDate: 2026-12-20T23:07:00+09:00
-updatedDate: 2026-12-21T21:55:00+09:00
+updatedDate: 2026-12-30T10:20:00+09:00
 image: /assets/thumb-chapter-unlocks.webp
 category: basics
 related: [mission-chapter1-list, mission-chapter2-list, mission-chapter3-list, mission-chapter4-list, mission-chapter5-list, mission-all-chapters, key-cloner-guide, bank-vault-robbery, cheat-codes, evergreen-cabin-guide]
@@ -98,7 +98,7 @@ The biggest late-game unlock is the [large bank vault robbery](/en/missions/bank
 
 That mission is optional — Yasmani brings it to you after the story mission "VCIA Takedown" — and there are reports of players missing it entirely, so finish it before moving past the branch point.
 
-Once unlocked, you can repeatedly hit the vaults of eight large banks, with reported takes of roughly $65,000 to $205,000 per run.
+Once unlocked, you can repeatedly hit the vaults of eight large banks, with reported takes of roughly $62,000 to $205,000 per run.
 
 See the [best safes ranking](/en/basics/best-safes-ranking/) for how it fits into your overall money plan.
 

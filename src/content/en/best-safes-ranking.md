@@ -2,7 +2,7 @@
 title: "Best Safes Ranking | Where the Most Money Is Stored"
 description: "A ranking of the safes holding the most money in GTA 6: all 8 large-bank vaults (up to the $205,000 class), the 14 small-bank safes, and hidden safes that open with fixed codes, with expected payouts and the key cautions for each."
 pubDate: 2026-12-20T12:20:00+09:00
-updatedDate: 2026-12-22T02:15:00+09:00
+updatedDate: 2026-12-30T10:20:00+09:00
 image: /assets/thumb-best-safes-ranking.webp
 category: basics
 related: [bank-vault-robbery, money-ranking, money-making]
@@ -29,7 +29,7 @@ Vaults unlock after you finish the Chapter 4 optional mission "That's Where the 
 | 5 | Shorefront (Ocean Beach) | $95,000–$140,000 |
 | 6 | Fleeca (Ocean Beach) | $75,000–$135,000 |
 | 6 | Lombank (North Ocean Beach, separate branch) | $75,000–$135,000 |
-| 8 | Fleeca (Tequesta) | $65,000–$110,000 |
+| 8 | Fleeca (Tequesta) | $62,000–$98,000 |
 
 (*) For Fleeca (Downtown), some reports put the range at $95,000–$135,000 instead, so treat the figure as having some spread.
 
