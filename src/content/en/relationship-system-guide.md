@@ -63,6 +63,18 @@ Play as one of them for hours while ignoring the other's texts and calls, and th
 
 Driving off and leaving your partner during an outing or a joint crime, running them over, or botching a job together also drag the level down.
 
+## A reported nerf (December 2026)
+
+- A post-launch update reportedly made point decay stricter
+- The source is a dataminer's report; nothing has been officially confirmed
+
+On December 29, RockstarINTEL reported, based on dataminer Tex2's findings, that the relationship point decay timer had been shortened from 6 in-game hours to 3. The same reports say that skipping time by sleeping or playing missions can cost 5 points, and that the points earned from some activities were reduced.
+
+The reports also say the timer pauses while you are at a safehouse, and that checking in with your partner resets the timer. On long stretches apart, checking in regularly matters more than it did before.
+
+> [!WARNING]
+> This section is based on dataminer Tex2's reports. Rockstar has not confirmed or announced any such change, the specific patch has not been identified, and this site has not verified the change in-game. The "What lowers it" section above reflects the earlier report-based picture, so read the two separately.
+
 ## Chapter 1 preparations cannot be redone
 
 - Four house repairs and five errands set your starting level
