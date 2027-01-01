@@ -1,7 +1,7 @@
 ---
 title: "フォーカス活用術｜戦闘場面別の使い分け"
 description: "戦闘フォーカスを場面別に使い分ける実践ガイドです。多人数戦、車両戦、非致傷プレイでの赤と黄色の使い分け、ゲージが切れたときの立て直しと回復手段をまとめます。基本仕様はフォーカスの使い方の記事で扱います。"
-pubDate: 2027-01-01T08:50:00+09:00
+pubDate: 2027-01-01T10:00:00+09:00
 image: /assets/thumb-focus-combat-techniques.webp
 category: howto
 related: [focus-ability, cover-and-stealth, melee-combat, criminal-profile-guide, meditation-guide]

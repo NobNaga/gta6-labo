@@ -1,7 +1,7 @@
 ---
 title: "Focus in Combat: Techniques by Situation"
 description: "A practical guide to spending Combat Focus by situation: opening with scan mode, yellow versus red shots in group fights, vehicle weak points, and how to recover when the meter runs dry. The basics live in the Focus guide."
-pubDate: 2027-01-01T08:50:00+09:00
+pubDate: 2027-01-01T10:00:00+09:00
 image: /assets/thumb-focus-combat-techniques.webp
 category: howto
 related: [focus-ability, cover-and-stealth, melee-combat, criminal-profile-guide, meditation-guide]

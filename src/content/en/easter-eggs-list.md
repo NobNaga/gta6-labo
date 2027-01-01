@@ -1,7 +1,7 @@
 ---
 title: "Easter Eggs Roundup Vol. 1: Series and Movie Nods"
 description: "The first roundup of Easter eggs scattered across Leonida: nods to earlier games, movie references, and the uncanny kind such as UFOs and a ghost cat, sorted by location and payoff. No core story spoilers."
-pubDate: 2027-01-01T08:35:00+09:00
+pubDate: 2027-01-01T10:00:00+09:00
 image: /assets/thumb-easter-eggs-list.webp
 category: collectibles
 related: [collectibles-intro, vice-city-portal, evergreen-cabin-guide, hidden-events-guide, giant-crab-guide]

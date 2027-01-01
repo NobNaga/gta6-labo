@@ -1,7 +1,7 @@
 ---
 title: "イースターエッグまとめ第1弾｜シリーズと映画の小ネタ"
 description: "レオナイダに散らばるイースターエッグの第1弾です。過去作へのオマージュ、映画ネタ、UFOや幽霊猫などの怪異系を、場所と見どころで整理します。ストーリーの核心には触れません。"
-pubDate: 2027-01-01T08:35:00+09:00
+pubDate: 2027-01-01T10:00:00+09:00
 image: /assets/thumb-easter-eggs-list.webp
 category: collectibles
 related: [collectibles-intro, vice-city-portal, evergreen-cabin-guide, hidden-events-guide, giant-crab-guide]
