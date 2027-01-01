@@ -75,6 +75,15 @@ The reports also say the timer pauses while you are at a safehouse, and that che
 > [!WARNING]
 > This section is based on dataminer Tex2's reports. Rockstar has not confirmed or announced any such change, the specific patch has not been identified, and this site has not verified the change in-game. The "What lowers it" section above reflects the earlier report-based picture, so read the two separately.
 
+## A hands-on test by an overseas outlet (January 2027)
+
+- Following the nerf reports, a UK outlet's reporter tested the system in-game
+- A slipped level did not come back, even after 60 joint robberies
+
+A GAMINGbible reporter tested the system on a Chapter 3 save with about 200 hours played. Repeated sleep dropped the bond from 4/4 to 3/4 after roughly nine to ten in-game days, and recovery attempts failed: the same robbery repeated 60 times, several thousand dollars of clothes, gym sessions, about 15 hugs and kisses, and a run of food, dancing, and dates produced no level gain.
+
+The test has limits: points are never shown on screen, so it cannot prove that no points were earned, and there was no identical pre-update test to compare against. Details and caveats are in the news article "[60 Joint Robberies Couldn't Restore the Bond](/en/news/news-relationship-nerf-test/)".
+
 ## Chapter 1 preparations cannot be redone
 
 - Four house repairs and five errands set your starting level
