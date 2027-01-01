@@ -22,7 +22,7 @@ Combat Focus lasts longer when you pick your moments. The basics are in [how Foc
 - Switch off right after the shot and the meter goes further
 
 
-::table[quick]
+::table[normal]
 
 
 | Moment | What to do |

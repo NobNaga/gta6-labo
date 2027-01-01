@@ -22,7 +22,7 @@ draft: false
 - 撃ち終わったらすぐ切ると、ゲージが温存できます
 
 
-::table[quick]
+::table[normal]
 
 
 | 場面 | 使い方 |
