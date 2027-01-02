@@ -1,5 +1,5 @@
 ---
-title: "達成度100%ガイド｜全35項目の要件と効率のよい進め方"
+title: "達成度100%ガイド｜全35項目の要件一覧と効率のよい進め方"
 description: "GTA6の達成度100%は、ストーリークリア後に表示される全35項目のチェックリストで決まります。全項目の必要数、全件必須の11項目、ストーリー中とクリア後の進め方をまとめます。"
 pubDate: 2026-12-22T01:52:00+09:00
 image: /assets/thumb-completion-100-guide.webp
@@ -183,6 +183,7 @@ WAiNKは第1章「余計な注目」で、双眼鏡は第1章「ちょっとし�
 - [WAiNKスキャン](/ja/collectibles/waink-scans-guide/)
 - [動物の調査](/ja/collectibles/animal-study-guide/)
 - [車両のスキャン](/ja/collectibles/vehicle-scans-guide/)
+- [収集物コンプリート早見表](/ja/collectibles/collectibles-checklist/)
 
 本記事の必要数は、複数の攻略情報で一致した値を採用しています。例外として、レースチャレンジの金メダルは「10個」とする情報が多い一方、「30個」とする情報源もあります。
 

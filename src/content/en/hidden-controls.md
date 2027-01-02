@@ -1,5 +1,5 @@
 ---
-title: "Hidden Controls: Flip a Car, Auto-Drive and Leave the Engine Running [PS5/Xbox]"
+title: "Hidden Controls Cheat Sheet: Flip a Car, Auto-Drive and Leave the Engine Running [PS5/Xbox]"
 description: "GTA6 has plenty of controls the game never explains. Flip an overturned car, get out with the engine running, and use cinematic auto-drive, all in one PS5 and Xbox cheat sheet."
 pubDate: 2026-12-19T09:06:00+09:00
 image: /assets/thumb-hidden-controls.webp
@@ -101,3 +101,5 @@ The following appear in only some sources and could not be verified for this sit
 - If an input feels wrong, check your control scheme. Alternate schemes such as Classic change some bindings; this page assumes the default scheme.
 - If the auto-drive prompt never appears, check that a waypoint is set and that cinematic mode is active.
 - If a car will not budge, the vehicle's weight, the slope, or your stamina is the usual cause. Move to flatter ground and try again.
+
+For the full picture, see [controls and recommended settings](/en/howto/controls-and-settings/) and the [driving controls](/en/howto/driving-controls/) cheat sheet.

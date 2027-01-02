@@ -1,5 +1,5 @@
 ---
-title: "Collectibles Completion Checklist | Totals, Required Counts and Rewards"
+title: "Collectibles Completion Checklist | Totals, 100% Requirements and Rewards for Every Type"
 description: "Every collectible type in one page: totals, how many the 100% checklist requires, rewards, and what can be missed. Includes collectibles that do not count toward 100%."
 pubDate: 2026-12-30T08:30:00+09:00
 image: /assets/thumb-collectibles-checklist.webp
@@ -88,3 +88,5 @@ See the [collectibles overview](/en/collectibles/collectibles-intro/) for the bi
 The meditation on Jason's balcony is a Chapter 1-only moment. Guides agree that missing it does not block 100% or its trophy.
 
 Counts here come from post-launch guides that agree with each other. If a patch changes a total, this page will be updated.
+
+Collectibles required in full are worth clearing early: [underwater discoveries](/en/collectibles/underwater-discoveries-guide/) require all 33 sites, and the trophy side is covered in the [trophy list](/en/basics/trophy-list/).

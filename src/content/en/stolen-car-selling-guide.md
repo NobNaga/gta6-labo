@@ -1,5 +1,5 @@
 ---
-title: "How to sell a stolen car: tracker types (yellow and red) decide the buyer and the unlock conditions"
+title: "How to Sell a Stolen Car (and Why Some Won't Sell): Buyers and Unlocks by Tracker Type"
 description: "Whether a stolen car can be sold in GTA6 depends on its tracker. The differences between no tracker, Standard (yellow) and Advanced (red), the buyers at Moses, Pay 'n' Spray and Randy, and how to unlock red-tracker cars."
 pubDate: 2026-12-26T06:15:00+09:00
 image: /assets/thumb-stolen-car-selling-guide.webp
@@ -61,3 +61,4 @@ Stealing the cars themselves is covered in the [Key Cloner guide](/en/howto/key-
 - The tracker type decides whether a stolen car can be sold. Check the colour with WAiNK before stealing
 - Yellow (Standard) can be disabled at a Pay 'n' Spray after the Chapter 3 mission "Welcome to Vice City"
 - Red (Advanced) can only be cashed in through Randy's Wish List at first, and Pay 'n' Spray unlocks it once Randy's Chapter 4 work is done
+- For an efficiency comparison with other methods, see the [money methods ranked by dollars per minute](/en/basics/money-ranking/) and the full [guide to making money](/en/system/money-making/)

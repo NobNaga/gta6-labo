@@ -1,5 +1,5 @@
 ---
-title: "The Fastest Car and Bike in GTA 6 | Top-Speed Top 5s"
+title: "Fastest Car and Bike | Top-Speed Top 5s With Measured Results (Up to About 313 km/h)"
 description: "We compare the fastest car and bike in GTA 6 by the in-game speed rating. Stock, the Truffade Thrax and the Principe Burnished Alvino lead; fully tuned, the Fathom FR36 and the Burnished Alvino take over. Includes a measured-results table, a real tuned example, top 5s and how to get them."
 pubDate: 2026-12-21T16:15:00+09:00
 updatedDate: 2026-12-26T14:00:00+09:00
@@ -191,3 +191,4 @@ The Thrax, Emerus and SFB 1000 are not yet registered in our database, so their 
 - Fully tuned, the fastest car is the Fathom FR36 (9.9 with the kit) and the fastest bike is the Burnished Alvino (8.0 with a full build)
 - In tuned, nitrous-assisted measurements the Thrax reached about 299 km/h, and a real tuned Furia-family build reached a 9.1 speed rating
 - Tuning gains differ by vehicle, and slower vehicles gain the most
+- For the system behind the new speed behaviour, see [how vehicle physics changed](/en/system/vehicle-physics-guide/)

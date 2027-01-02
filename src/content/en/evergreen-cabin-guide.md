@@ -1,5 +1,5 @@
 ---
-title: "Evergreen Cabin Guide | Code 7304 and the $60,000+ Jewelry"
+title: "Evergreen Cabin Guide | Code 7304, the $60,000+ Jewelry and the Two-Email Requirement"
 description: "How to open the lockbox at the Evergreen Cabin on Lake Tallaloko (jewelry reported at roughly $60,000 to $67,200). Code 7304 only works after you photograph two clue emails. Covers the BURG facility and Popper's convenience store, floor-plan diagrams, the entry route, and where the code comes from."
 pubDate: 2026-12-20T12:35:00+09:00
 image: /assets/thumb-evergreen-cabin-guide.webp
@@ -113,6 +113,7 @@ Most failures reportedly come down to "read it but never photographed it." Check
 - The code is **7304**, but it only works after **photographing both clue emails** and **finishing Chapter 2**
 - Enter at night or from the lake side; guards will report you if they spot you
 - The jewelry only becomes money once you sell it to a fence. For the bigger picture, see [how to make money](/en/system/money-making/)
+- Every other fixed safe and door code is collected in the [safe and door codes list](/en/missions/all-codes-list/)
 
 ## Notes
 

@@ -1,5 +1,5 @@
 ---
-title: "100% Completion Guide: All 35 Requirements and the Efficient Order"
+title: "100% Completion Guide: All 35 Requirements Listed and the Most Efficient Order"
 description: "GTA 6 reaches 100% when you clear the 35-item checklist that appears after the story. This guide lists every requirement, the 11 rows with no buffer, and what to do during the story versus after it."
 pubDate: 2026-12-22T01:52:00+09:00
 image: /assets/thumb-completion-100-guide.webp
@@ -183,6 +183,7 @@ The nine guides by type:
 - [WAiNK scans](/en/collectibles/waink-scans-guide/)
 - [Animal study](/en/collectibles/animal-study-guide/)
 - [Vehicle scans](/en/collectibles/vehicle-scans-guide/)
+- [Collectibles completion checklist](/en/collectibles/collectibles-checklist/)
 
 The numbers in this guide are the values multiple guides agree on. One exception: race challenge gold medals are listed as 10 by most sources, while one source says 30.
 

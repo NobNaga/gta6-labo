@@ -1,5 +1,5 @@
 ---
-title: "All Codes and Safe Combinations in One List"
+title: "Safe and Door Codes: The Complete Fixed-Code List (7304, 0072, 1819 and More)"
 description: "Every fixed safe and door code in one page: 7304 for Evergreen Cabin, 0072 for the research lab, 1819 for Watson Bay, and more. Only codes confirmed by multiple sources are listed."
 pubDate: 2026-12-22T08:40:00+09:00
 image: /assets/thumb-all-codes-list.webp
@@ -56,6 +56,8 @@ PC login passwords are a separate thing from safe codes. Those are collected in 
 Memorising a code only works for the places in the table above. For regular robberies, learn the on-site routine instead.
 
 For safe contents and which to hit first, see the [best safes ranking](/en/basics/best-safes-ranking/).
+
+For the full walkthrough of the location behind code 7304, see the [Evergreen Cabin guide](/en/howto/evergreen-cabin-guide/).
 
 > [!TIP]
 > Leading zeros count. Enter 0072, 0212 and 0300 as full four-digit codes.

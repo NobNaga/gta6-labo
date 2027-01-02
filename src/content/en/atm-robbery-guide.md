@@ -1,5 +1,5 @@
 ---
-title: "ATM Robbery Guide | Getting a Winch, Ripping ATMs Out and Selling the Bills"
+title: "ATM Robbery Guide | Getting a Winch, Ripping Out ATMs and Selling the Cash Cases"
 description: "ATM robbery means pulling an outdoor ATM out of the wall with a winched vehicle. This guide covers the three ways to get a towing vehicle (tow truck, your own winched pickup, Yasmani's Rancher), the sticky bomb and Dye Pack Jammer prep, the rip-out and cash case steps, and selling the marked bills to a fence."
 pubDate: 2026-12-25T07:05:00+09:00
 image: /assets/thumb-atm-robbery-guide.webp
@@ -71,3 +71,5 @@ The amount is not fixed. Reports put a normal towable ATM at roughly $6,000 to $
 Once you have the bills, leave the red search area and lose the police before heading to sell. If your vehicle is known, a respray at a Pay 'n' Spray helps.
 
 The empty ATM casing stays where it fell. There is no drop-off point for it, so take the bills and leave the machine behind.
+
+For other robbery-style earners, see the [bank vault robbery guide](/en/missions/bank-vault-robbery/) and [how to sell a stolen car](/en/howto/stolen-car-selling-guide/).
